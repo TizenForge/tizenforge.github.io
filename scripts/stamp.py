@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://tizenforge.github.io/"
 # style.css comes first: its own hash must include the stamps of the fonts.
-FILES = ["style.css", "index.html", "setup.html"]
+FILES = ["style.css", "index.html", "android.html", "tools.html", "setup.html"]
 URL = re.compile(
     r'(?P<pre>(?:src|href|content)="|url\()(?P<site>' + re.escape(SITE) + r')?'
     r'(?P<path>(?:assets/|style\.css|site\.js)[^"?)#]*)(?:\?v=[0-9a-f]*)?'

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TizenForge</title>
-  <meta name="description" content="Run Android apps, customize the home screen and build native Rust apps for Samsung TVs. Add a firewall, SSH, retro games and add-ons.">
+  <title>TizenForge: Android TV apps on your Samsung TV</title>
+  <meta name="description" content="Install Android TV apps such as SmartTube, Jellyfin and VLC on a Samsung TV. You need a Linux PC and Developer Mode, but no root access and no new home screen.">
   <link rel="canonical" href="https://tizenforge.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tizenforge.github.io/">
   <meta property="og:title" content="TizenForge">
-  <meta property="og:description" content="Run Android apps, customize the home screen and build native Rust apps for Samsung TVs.">
+  <meta property="og:description" content="Install Android TV apps on your Samsung TV, without root access and without a new home screen.">
   <meta property="og:image" content="https://tizenforge.github.io/assets/social.jpg?v=b15f3b6f">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
   <meta name="theme-color" content="#f9f8f3">
   <link rel="icon" type="image/svg+xml" href="assets/icons/tizenforge.svg?v=47aea0e3">
   <link rel="preload" href="assets/fonts/geist.woff2?v=19f9c925" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=48a1f6c4">
+  <link rel="stylesheet" href="style.css?v=da59498f">
   <script defer src="site.js?v=bf8a2c37"></script>
 </head>
 <body id="top">
@@ -50,8 +50,8 @@
       <a class="brand" href="#top"><svg class="logo" role="img" aria-label="TizenForge"><use href="#logo"/></svg></a>
       <button type="button" class="menu" hidden aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true"><use href="#menu"/></svg></button>
       <nav id="nav" aria-label="Main">
-        <a href="#projects">Apps</a>
         <a href="#start">Get started</a>
+        <a href="#projects">Apps</a>
         <a href="#developers">Developers</a>
         <a href="#faq">FAQ</a>
         <a class="source" href="https://github.com/TizenForge"><svg aria-hidden="true"><use href="#code"/></svg>Source code<svg aria-hidden="true"><use href="#out"/></svg></a>
@@ -61,22 +61,77 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="headline">
       <div class="intro">
-        <div class="eyebrow">Independent tools for Samsung TVs</div>
-        <h1 id="headline">Your <span>TV</span>,<br>unlocked<span>.</span></h1>
-        <p>Run Android apps, customize your home screen, and build native apps in Rust for your Samsung TV.</p>
+        <div class="eyebrow">For Samsung TVs with Tizen</div>
+        <h1 id="headline">Android<br>apps for<br>your <span>TV</span><span>.</span></h1>
+        <p>Install SmartTube, Jellyfin or VLC on your Samsung TV with one command. You need no root access, and you keep Samsung Home.</p>
         <div class="actions">
-          <a class="button primary" href="#start">Get started <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="button" href="#projects">See the apps <svg aria-hidden="true" class="down"><use href="#arrow"/></svg></a>
+          <a class="button primary" href="android.html">Install an Android app <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="button" href="#start">See all options <svg aria-hidden="true" class="down"><use href="#arrow"/></svg></a>
         </div>
       </div>
       <img class="television" src="assets/television.svg?v=8a87b96f" width="760" height="480" fetchpriority="high" alt="Ferris, the orange Rust crab, waves from a TV screen.">
     </section>
 
+    <section class="start" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="eyebrow">Get started</div>
+        <h2 id="start-title">Take only what you need</h2>
+        <p>Each option works alone. Start with the first one, and add the others only if you want them.</p>
+        <ul class="paths">
+          <li class="main">
+            <h3>Android apps</h3>
+            <p>Your app appears next to your other TV apps.</p>
+            <pre><code>tizenforge install app.apk</code></pre>
+            <dl>
+              <div><dt>Root access</dt><dd>No</dd></div>
+              <div><dt>Home screen</dt><dd>Stays the same</dd></div>
+              <div><dt>Installs</dt><dd>The app and the Android runtime</dd></div>
+            </dl>
+            <a class="button primary" href="android.html">Android guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </li>
+          <li>
+            <h3>SSH or Firewall</h3>
+            <p>Open a shell on the TV, or choose which apps can use the internet.</p>
+            <pre><code>tizenforge install ssh --root</code></pre>
+            <dl>
+              <div><dt>Root access</dt><dd>Yes</dd></div>
+              <div><dt>Home screen</dt><dd>Stays the same</dd></div>
+              <div><dt>Installs</dt><dd>Only the package that you name</dd></div>
+            </dl>
+            <a class="button" href="tools.html">SSH and Firewall guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </li>
+          <li>
+            <h3>Full TizenForge</h3>
+            <p>Get a new home screen, and install and update Android apps on the TV.</p>
+            <pre><code>tizenforge setup</code></pre>
+            <dl>
+              <div><dt>Root access</dt><dd>Yes</dd></div>
+              <div><dt>Home screen</dt><dd>TizenForge Launcher</dd></div>
+              <div><dt>Installs</dt><dd>System, Launcher and your selection</dd></div>
+            </dl>
+            <a class="button" href="setup.html">Full setup guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </li>
+        </ul>
+        <p class="fine">We tested TizenForge on one TV, a Samsung S90C with Tizen 7. Other models can behave differently. You can undo each option.</p>
+      </div>
+    </section>
+
     <section class="projects wrap" id="projects" aria-labelledby="project-title">
       <div class="section-head">
-        <h2 id="project-title">Apps for your TV</h2>
+        <h2 id="project-title">What you can add</h2>
       </div>
       <div class="grid">
+        <details>
+          <summary><img alt="" src="assets/icons/android-translation-layer.svg?v=e9d78884"><span>Android apps</span>
+            <span>Install an APK file and open it like any other TV app.</span>
+          </summary>
+          <div class="info">
+            <p>Each Android app gets its own icon on the TV. Apps use the TV remote, the on-screen keyboard and the media decoders of the TV.</p>
+            <p>Jellyfin, VLC, NewPipe and SmartTube played media on the Samsung S90C. Compatibility depends on the app and firmware.</p>
+            <p>The <a href="android.html">Android guide</a> shows how to install an APK file from your PC.</p>
+            <p><a href="https://github.com/TizenForge/android-translation-layer">Source code on GitHub</a></p>
+          </div>
+        </details>
         <details>
           <summary><img alt="" src="assets/icons/launcher.svg?v=e851da62"><span>Launcher</span>
             <span>Open apps, watch live TV and switch between HDMI inputs.</span>
@@ -89,17 +144,6 @@
             <p>Pin your favorite apps and HDMI inputs to the dock. Hold OK to move a favorite or remove it from the dock. Choose one of 20 built-in illustrations or use your own photo as the wallpaper.</p>
             <p>You can open Launcher like any other app. You can also use it as your home screen.</p>
             <p><a href="https://github.com/TizenForge/launcher">Source code on GitHub</a></p>
-          </div>
-        </details>
-        <details>
-          <summary><img alt="" src="assets/icons/android-translation-layer.svg?v=e9d78884"><span>Android apps</span>
-            <span>Install an APK file and open it like any other TV app.</span>
-          </summary>
-          <div class="info">
-            <p>Each Android app gets its own icon on the TV. Apps use the TV remote, the on-screen keyboard and the media decoders of the TV.</p>
-            <p>Jellyfin, VLC, NewPipe and SmartTube played media on the Samsung S90C. Compatibility depends on the app and firmware.</p>
-            <p>You can install an APK file from your PC with the TizenForge CLI.</p>
-            <p><a href="https://github.com/TizenForge/android-translation-layer">Source code on GitHub</a></p>
           </div>
         </details>
         <details>
@@ -144,29 +188,9 @@
           </div>
         </details>
       </div>
-      <p class="note">The setup also installs the TizenForge app. In this app, you select the Home app and turn services on and off.</p>
+      <p class="note">The full setup also installs the TizenForge app. In this app, you select the Home app and turn services on and off.</p>
     </section>
 
-    <section class="start" id="start" aria-labelledby="start-title">
-      <div class="wrap split">
-        <div>
-          <div class="eyebrow">First steps</div>
-          <h2 id="start-title">Get started</h2>
-          <p>Install TizenForge from a Linux PC with one command. The guide explains each step, from Developer Mode to your first Android app.</p>
-          <div class="actions">
-            <a class="button primary" href="setup.html">Set up your TV <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-        </div>
-        <div class="steps">
-          <h3>Check your TV</h3>
-          <p>We tested TizenForge on a Samsung S90C with Tizen 7. Other models may behave differently.</p>
-          <h3>Set up your TV</h3>
-          <p>Use a Linux PC on the same network as the TV. Turn on Developer Mode, then run <code>tizenforge setup</code>. The <a href="setup.html">setup guide</a> explains each step.</p>
-          <h3>Add more</h3>
-          <p>Install Android apps with <code>tizenforge install app.apk</code>. Developers can build their own app with the Rust templates of <a href="https://github.com/TizenForge/platform">Platform</a> and Nix with flakes.</p>
-        </div>
-      </div>
-    </section>
     <section class="developers wrap split" id="developers" aria-labelledby="developers-title">
       <div>
         <h2 id="developers-title">For developers</h2>
@@ -204,15 +228,20 @@
       <div>
         <details>
           <summary>Will this replace Tizen?</summary>
-          <p>The TV still runs Tizen. Android apps appear next to your other TV apps. You can still use Samsung Home.</p>
+          <p>No. The TV still runs Tizen, and Android apps appear next to your other TV apps. Only the full setup changes the home screen, and you can go back to Samsung Home.</p>
         </details>
         <details>
           <summary>Do I need root access?</summary>
-          <p>You do not root the TV, and nothing changes the root setup of the TV permanently. Developer Mode is enough. On supported firmware, the TizenForge CLI gets temporary root access in memory, and the setup needs this access. System, Firewall, SSH and the add-ons use root access on the TV. The root methods build on <a href="https://github.com/andrearicci93/vetro">vetro</a>, <a href="https://github.com/chris-ritsen/samsung-tv-root">samsung-tv-root</a> and <a href="https://github.com/geckods/samsung-tizen-debug-root">samsung-tizen-debug-root</a>.</p>
+          <p>Not for Android apps. They need only Developer Mode, which is a setting of the TV.</p>
+          <p>SSH, Firewall, the add-ons and the full setup need root access. The TizenForge CLI gets it only when you ask for it. The access is temporary, and it works only on supported firmware. The root methods build on <a href="https://github.com/andrearicci93/vetro">vetro</a>, <a href="https://github.com/chris-ritsen/samsung-tv-root">samsung-tv-root</a> and <a href="https://github.com/geckods/samsung-tizen-debug-root">samsung-tizen-debug-root</a>.</p>
+        </details>
+        <details>
+          <summary>Can I undo it?</summary>
+          <p>Yes. One command removes an Android app, and one command removes the full setup. Each guide shows the commands.</p>
         </details>
         <details>
           <summary>Can I install any Android app?</summary>
-          <p>Compatibility varies. The runtime uses Android 12 and a 32-bit ARM environment. Apps with only 64-bit native libraries cannot run on this setup.</p>
+          <p>Compatibility varies. The runtime uses Android 12 and a 32-bit ARM environment. Apps with only 64-bit native libraries cannot run. Google Play and apps that need Google Play Services do not work.</p>
         </details>
         <details>
           <summary>Where is the source code?</summary>

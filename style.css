@@ -165,28 +165,32 @@ dialog h2 { font-size: 34px; margin: 22px 0 16px }
 .info code { overflow-wrap: anywhere }
 .info pre { white-space: pre-wrap }
 .info a { font-weight: 600 }
-.info a::after { content: " ↗" }
+.info a[href^=http]::after { content: " ↗" }
 .start, .developers, .faq { padding-block: clamp(60px, 7vw, 104px) }
 /* The band paints past its box, so it fills the window also before a resize reaches the layout. */
 .start { background: var(--ink); color: var(--paper); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax) }
 .split { display: grid; grid-template-columns: 40% 1fr; gap: 6% }
 .start h2 { margin: 20px 0 }
 .start p, .faq p { font-size: 17px; line-height: 1.65; color: #c5c6c8; max-width: 34em }
-.start .split > div:first-child p { max-width: 23em }
-.steps { counter-reset: step; padding-left: 48px }
-.steps h3 { font-weight: 580; letter-spacing: -.03em; font-size: 22px; margin-bottom: 6px }
-.steps h3:not(:first-child) { margin-top: 28px }
-.steps h3::before {
-  counter-increment: step;
-  content: counter(step, decimal-leading-zero);
-  color: var(--orange);
-  font: 500 16px/33px Plex, monospace;
-  margin-left: -48px;
-  width: 48px;
-  display: inline-block;
-}
-.steps a { color: var(--paper) }
-.steps code { font: 500 .92em Plex, monospace }
+.paths { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 18px }
+.paths li { display: flex; flex-direction: column; min-width: 0; padding: clamp(20px, 2vw, 30px); border: 1px solid #3a3d43; border-radius: 14px }
+.paths .main { background: var(--paper); border-color: var(--paper); color: var(--ink) }
+.paths h3 { font-size: clamp(22px, 1.9vw, 28px); font-weight: 660; letter-spacing: -.026em; margin-bottom: 8px }
+.paths .main p { color: var(--muted) }
+.paths pre { margin: 20px 0; padding: 12px 14px; border-radius: 8px; background: #24272d; color: var(--paper); white-space: pre-wrap; overflow-wrap: anywhere }
+.paths code { font: 500 14px/1.5 Plex, monospace }
+.paths dl { margin: 0 0 24px; flex-grow: 1 }
+.paths dl div { padding: 9px 0; border-top: 1px solid #3a3d43 }
+.paths .main dl div { border-color: var(--line) }
+.paths dt { font-size: 14px; color: #a9abb0 }
+.paths .main dt { color: var(--muted) }
+.paths dd, .facts dd { margin: 0; font-weight: 550 }
+.paths li:not(.main) .button { border-color: #5a5e66 }
+.paths li:not(.main) .button:hover { background: #24272d }
+.start .fine { margin-top: 28px; font-size: 15px; max-width: none }
+.facts { margin: 28px 0 0; border-bottom: 1px solid var(--line) }
+.facts div { display: grid; grid-template-columns: 9em 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line) }
+.facts dt { color: var(--muted) }
 .developers { border-bottom: 1px solid var(--line) }
 .developers p { color: var(--muted) }
 .developers h2 { margin-bottom: 20px }
@@ -208,8 +212,10 @@ dialog h2 { font-size: 34px; margin: 22px 0 16px }
 .guide h2 { font-size: clamp(28px, 2.4vw, 36px); margin-bottom: 14px; display: flex; align-items: baseline; gap: 14px }
 .guide h2 span { font: 500 18px Plex, monospace; color: var(--orange) }
 .guide p, .guide li { font-size: 17px; line-height: 1.65; max-width: 40em }
-.guide p + p, .guide ul { margin-top: 12px }
-.guide ul { padding-left: 22px }
+.guide p + p, .guide ul, .guide ol { margin-top: 12px }
+.guide ul, .guide ol { padding-left: 24px }
+.guide ol + p { margin-top: 12px }
+.guide li + li { margin-top: 6px }
 .guide code { font: 500 .92em Plex, monospace }
 .nowrap { white-space: nowrap }
 .guide pre { margin: 14px 0; padding: 16px 20px; border-radius: 10px; background: var(--ink); color: var(--paper); overflow-x: auto }
@@ -232,6 +238,7 @@ footer .credit a { display: inline; font: inherit; text-decoration: underline }
   .grid summary span:last-of-type { font-size: 15px }
 }
 @media (max-width: 900px) {
+  .paths { grid-template-columns: 1fr }
   .grid { grid-template-columns: repeat(2, 1fr) }
   .brand { width: 176px }
   .hero { grid-template-columns: 49% 51% }
@@ -263,8 +270,7 @@ footer .credit a { display: inline; font: inherit; text-decoration: underline }
   .projects { padding: 30px 0 52px }
   h2 { font-size: 38px }
   .split { display: block }
-  .steps { margin-top: 40px; padding-left: 38px }
-  .steps h3::before { width: 38px; margin-left: -38px }
+  .facts div { grid-template-columns: 1fr; gap: 2px }
   .faq h2 { margin-bottom: 24px }
   .developers ul { margin: 28px 0 0 }
   .faq summary { font-size: 18px }

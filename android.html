@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install Android apps on a Samsung TV</title>
+  <meta name="description" content="Install an Android app on a Samsung TV from a Linux PC, with Developer Mode and without root access.">
+  <link rel="canonical" href="https://tizenforge.github.io/android.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tizenforge.github.io/android.html">
+  <meta property="og:title" content="Install Android apps on a Samsung TV">
+  <meta property="og:description" content="Install an Android app on a Samsung TV from a Linux PC, with Developer Mode and without root access.">
+  <meta property="og:image" content="https://tizenforge.github.io/assets/social.jpg?v=b15f3b6f">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Your TV, unlocked. Ferris, the orange Rust crab, waves from a TV screen.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f9f8f3">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/tizenforge.svg?v=47aea0e3">
+  <link rel="preload" href="assets/fonts/geist.woff2?v=19f9c925" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=da59498f">
+  <script defer src="site.js?v=bf8a2c37"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 528 80">
+      <g transform="translate(-2 -15) scale(1.45)" fill="#F04B10"><path d="M9.5 14H39L27 29H31L43 14H47L35 29H39L51 14H54.5Q58 14 58 17.5V22Q58 25.5 54.5 25.5H53C42 25.5 37 36 44 43L49 48Q51 50.5 47.5 50.5H16.5Q13 50.5 15 48L20 43C27 36 22 25.5 11 25.5H9.5Q6 25.5 6 22V17.5Q6 14 9.5 14Z"/></g>
+      <g fill="currentColor" fill-rule="evenodd" transform="translate(101 5)">
+        <path transform="translate(0 0)" d="M0 4Q0 0 4 0H50V10Q50 14 46 14H33V50Q33 54 29 54H21Q17 54 17 50V14H4Q0 14 0 10Z"/>
+        <path transform="translate(53 0)" d="M0 4Q0 0 4 0H10Q14 0 14 4V8Q14 12 10 12H4Q0 12 0 8Z M0 16H14V50Q14 54 10 54H4Q0 54 0 50Z"/>
+        <path transform="translate(71 0)" d="M0 20Q0 16 4 16H35Q39 16 39 20V27L19 43H39V50Q39 54 35 54H4Q0 54 0 50V43L20 27H0Z"/>
+        <path transform="translate(114 0)" d="M13 16H28Q41 16 41 29V38H13V40Q13 44 17 44H40V50Q40 54 36 54H13Q0 54 0 41V29Q0 16 13 16Z M13 31H28V30Q28 25 24 25H17Q13 25 13 30Z"/>
+        <path transform="translate(159 0)" d="M0 20Q0 16 4 16H28Q41 16 41 29V50Q41 54 37 54H27V32Q27 28 23 28H14V54H4Q0 54 0 50Z"/>
+        <path transform="translate(206 0)" d="M0 12Q0 0 12 0H25L17 10H21L29 0H33L25 10H29L37 0H44V10Q44 14 40 14H15V22H40V31Q40 35 36 35H15V50Q15 54 11 54H4Q0 54 0 50Z"/>
+        <path transform="translate(252 0)" d="M13 16H29Q42 16 42 29V41Q42 54 29 54H13Q0 54 0 41V29Q0 16 13 16Z M14 31V39Q14 42 17 42H25Q28 42 28 39V31Q28 28 25 28H17Q14 28 14 31Z"/>
+        <path transform="translate(298 0)" d="M0 29Q0 16 13 16H29V25Q29 28 26 28H18Q14 28 14 32V54H4Q0 54 0 50Z"/>
+        <path transform="translate(330 0)" d="M13 16H38Q42 16 42 20V55Q42 69 28 69H7Q3 69 3 65V58H24Q28 58 28 54V52H13Q0 52 0 39V29Q0 16 13 16Z M14 31V38Q14 41 17 41H28V27H18Q14 27 14 31Z"/>
+        <path transform="translate(376 0)" d="M13 16H28Q41 16 41 29V38H13V40Q13 44 17 44H40V50Q40 54 36 54H13Q0 54 0 41V29Q0 16 13 16Z M13 31H28V30Q28 25 24 25H17Q13 25 13 30Z"/>
+      </g>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="./"><svg class="logo" role="img" aria-label="TizenForge"><use href="#logo"/></svg></a>
+      <button type="button" class="menu" hidden aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+      <nav id="nav" aria-label="Main">
+        <a href="./#start">Get started</a>
+        <a href="./#projects">Apps</a>
+        <a href="./#developers">Developers</a>
+        <a href="./#faq">FAQ</a>
+        <a class="source" href="https://github.com/TizenForge"><svg aria-hidden="true"><use href="#code"/></svg>Source code<svg aria-hidden="true"><use href="#out"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="guide">
+    <div class="wrap">
+      <div class="eyebrow">Guide</div>
+      <h1>Install Android apps</h1>
+      <p class="lead">Send an APK file from your Linux PC to your Samsung TV. The app then opens like any other TV app.</p>
+      <dl class="facts">
+        <div><dt>Root access</dt><dd>No</dd></div>
+        <div><dt>Changes</dt><dd>Installs your app and one shared package, the Android runtime. Samsung Home stays.</dd></div>
+        <div><dt>Undo</dt><dd>One command for each app</dd></div>
+        <div><dt>Tested on</dt><dd>Samsung S90C with Tizen 7.0</dd></div>
+      </dl>
+
+      <section aria-labelledby="dev">
+        <h2 id="dev"><span>1</span>Turn on Developer Mode</h2>
+        <p>You need a PC with Linux on x86_64 or aarch64. Windows and macOS are not supported. The PC and the TV must be on the same network. A guest network or a VPN often blocks the connection.</p>
+        <ol>
+          <li>Find the IP address of your PC with <code>ip -4 address</code>. It usually starts with 192.168 or 10.</li>
+          <li>On the TV, open Apps and enter 1, 2, 3, 4, 5 on the remote. On Tizen 10, enter the code in Apps → App Settings.</li>
+          <li>Turn on Developer Mode and enter the IP address of the PC.</li>
+          <li>Restart the TV fully. Hold the power button of the remote until the logo shows, or disconnect the TV from power for 30 seconds. Standby is not a restart.</li>
+          <li>Find the IP address of the TV under Settings → General → Network → Network Status → IP Settings.</li>
+        </ol>
+        <p>If the menu language of the TV is written from right to left, the TV can save the address in reverse order, for example 2.1.168.192. Set the menu language to English and enter the address again.</p>
+      </section>
+
+      <section aria-labelledby="get">
+        <h2 id="get"><span>2</span>Get the TizenForge CLI</h2>
+        <p>From the <a href="https://github.com/TizenForge/tizenforge/releases/latest">latest release</a>, download <code>tizenforge-x86_64-linux</code>, or <code>tizenforge-aarch64-linux</code> for an ARM PC. Rename the file and make it executable:</p>
+        <pre><code>mv tizenforge-x86_64-linux tizenforge
+chmod +x tizenforge</code></pre>
+      </section>
+
+      <section aria-labelledby="install">
+        <h2 id="install"><span>3</span>Install an app</h2>
+        <p>Download the APK file from the website or the GitHub releases of the developer, for example of SmartTube, VLC or Kodi. When there are several files, choose the armeabi-v7a file. Then install it:</p>
+        <pre><code>./tizenforge install app.apk</code></pre>
+        <p>The first time, the CLI asks for the IP address of the TV and saves it. When the TV has no Android runtime, the CLI downloads it (93 MB) and installs it. The app is then in the Apps list of Samsung Home.</p>
+        <p>The CLI signs the app with public development certificates. Our TV accepts them, but another TV can refuse them. The CLI then explains how to use your own certificate.</p>
+      </section>
+
+      <section aria-labelledby="update">
+        <h2 id="update">Update an app</h2>
+        <p>Download the new APK file and install it in the same way. The app keeps its data.</p>
+      </section>
+
+      <section aria-labelledby="limits">
+        <h2 id="limits">What does not work</h2>
+        <ul>
+          <li>Apps with only 64-bit native libraries cannot run. The runtime is Android 12 for 32-bit ARM.</li>
+          <li>Google Play and apps that need Google Play Services do not work. Google login, Google Cast, purchases and push messages fail.</li>
+          <li>Apps cannot install or update other apps, so F-Droid and built-in updaters need the <a href="setup.html">full setup</a>.</li>
+          <li>Streams with Widevine protection do not play without the <a href="setup.html">full setup</a>.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="remove">
+        <h2 id="remove">Remove an app</h2>
+        <p>Use the package ID that the CLI showed after the installation, for example for SmartTube:</p>
+        <pre><code>./tizenforge uninstall org.smarttube.stable</code></pre>
+        <p>When you removed all Android apps, you can also remove the runtime:</p>
+        <pre><code>./tizenforge uninstall io.github.tizenforge.atl</code></pre>
+      </section>
+
+      <section aria-labelledby="more">
+        <h2 id="more">More options</h2>
+        <p>You can stop here. If you want more, <a href="tools.html">SSH and Firewall</a> work without a new home screen, and the <a href="setup.html">full setup</a> adds the TizenForge Launcher.</p>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <svg class="logo" role="img" aria-label="TizenForge"><use href="#logo"/></svg>
+      <p class="credit">TizenForge is an independent project. Samsung, Google and The Linux Foundation do not make, approve or support it. Samsung is a trademark of Samsung Electronics Co., Ltd. Tizen is a trademark of The Linux Foundation. Android and Google Play are trademarks of Google LLC. Other names are trademarks of their owners.</p>
+      <a href="#top">Back to top <svg aria-hidden="true" class="up"><use href="#arrow"/></svg></a>
+      <p class="credit">The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons 3.0 Attribution License</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
