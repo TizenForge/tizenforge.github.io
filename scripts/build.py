@@ -36,18 +36,12 @@ def picture(match):
     name, alt, caption, first = match.groups()
     load = 'fetchpriority="high"' if first else 'loading="lazy"'
     text = f"<figcaption>{caption}</figcaption>" if caption else ""
-    # A full-size capture can replace the temporary library view.
-    size = 1920 if (ROOT / f"assets/tv/{name}-1920.webp").exists() else 1600
-    src = f"assets/tv/{name}-{size}.webp"
-    sources = ""
-    if size == 1600:
-        sources = (f'srcset="assets/tv/{name}-800.webp 800w, {src} 1600w" '
-                   'sizes="(min-width: 961px) 50vw, 94vw" ')
-    if alt == "ANDROID_ALT":
-        alt = "The temporary app library shows Jellyfin selected. SmartTube is in the row below."
+    src = f"assets/tv/{name}-1600.webp"
+    sources = (f'srcset="assets/tv/{name}-800.webp 800w, {src} 1600w" '
+               'sizes="(min-width: 961px) 50vw, 94vw" ')
     return (
         f'<figure class="tv"><img src="{src}" {sources}'
-        f'width="{size}" height="{size * 9 // 16}" {load} alt="{alt}">{text}</figure>'
+        f'width="1600" height="900" {load} alt="{alt}">{text}</figure>'
     )
 
 

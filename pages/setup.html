@@ -1,0 +1,53 @@
+title: Full setup for Samsung TVs | TizenForge
+description: Get Launcher, System, Startup and your choice of tools with one command. The setup checks each step, and you can undo it.
+heading: The full TizenForge setup
+first: install
+action: Set up your TV
+undo: Undo the setup
+image: system
+alt: The TizenForge app shows Launcher as Your Home app. Startup has switches for System Services, Firewall and SSH.
+root: Needs root
+changes: Launcher becomes your Home app. System and Startup run with the TV. Nothing from Samsung is removed.
+---
+<section class="wrap part" aria-labelledby="what">
+  <h2 id="what">What you get</h2>
+  <p>System starts Launcher and your services when the TV starts. The TizenForge app lets you choose your Home app and switch services and the time server on or off.</p>
+  <p>Press <kbd>Home</kbd> twice to see running apps. Hold it for three seconds to open Samsung Home.</p>
+  <p>System also lets F-Droid and Aptoide TV install and update apps on the TV. It adds uninstall to <a href="launcher.html">Launcher</a>.</p>
+</section>
+<section class="wrap part" aria-labelledby="install">
+  <h2 id="install">Set up your TV</h2>
+  <p>The setup installs Launcher, System and Startup, plus the tools you select. Root gives full access to the TV. Unsupported firmware stops the setup before it changes anything.</p>
+  <p>We tested only the Samsung S90C with Tizen 7.0 and firmware <code>T-PTMCDEUC-2000.2</code>. A TV update can change what works.</p>
+  <p><a href="connect.html">Connect your Linux PC</a>. Add <code>--root</code> to the check to test root access. Even “Ready” leaves the signing certificate untested.</p>
+  <pre tabindex="0" aria-label="Check the TV including root access"><code>./tizenforge check --root</code></pre>
+  <p>If the TV supports root, start setup to check the connection and choose your options.</p>
+  <pre tabindex="0" aria-label="Start the full setup"><code>./tizenforge setup</code></pre>
+  <p>You can add the Android runtime, <a href="firewall.html">Firewall</a> and <a href="ssh.html">SSH</a>. Review the steps before you confirm. Setup checks each step. If one fails, you can retry, continue, stop or undo all steps.</p>
+  <p>Run setup again to add options later. You can also <a href="#remove">undo everything</a>.</p>
+  <details><summary>Install apps directly on the TV</summary>
+    <p>Select the Android runtime during setup. Download <a href="https://f-droid.org">F-Droid</a> on your PC and install it on the TV.</p>
+    <pre tabindex="0" aria-label="Install F-Droid"><code>./tizenforge install F-Droid.apk</code></pre>
+    <p>System lets stores like F-Droid and Aptoide TV install and update apps on the TV itself.</p>
+  </details>
+</section>
+<section class="wrap part" aria-labelledby="limits">
+  <h2 id="limits">What does not work</h2>
+  <p>Root works only on supported firmware. A TV update can change this.</p>
+  <h3>If Launcher does not start</h3>
+  <p>Samsung Home opens if Launcher fails to start. After three early failures in a row, Samsung Home becomes your Home app again. To switch back, open Launcher from Samsung Home and go to Settings → System → Home app.</p>
+</section>
+<section class="wrap part" aria-labelledby="remove">
+  <h2 id="remove">Undo the setup</h2>
+  <p>This command restores Samsung Home and removes what setup installed.</p>
+  <pre tabindex="0" aria-label="Undo the full setup"><code>./tizenforge setup --remove</code></pre>
+  <p>If Firewall was on, restart the TV. Its rules stay active until then.</p>
+  <details><summary>Remove all TizenForge changes</summary>
+    <p>This also works for a setup from another PC. The tool asks before it removes your Android apps.</p>
+    <pre tabindex="0" aria-label="Remove every TizenForge change"><code>./tizenforge reset</code></pre>
+  </details>
+</section>
+<section class="wrap part" aria-labelledby="source">
+  <h2 id="source">Source code</h2>
+  <p>Explore <a href="https://github.com/TizenForge/system">System</a> and the <a href="https://github.com/TizenForge/tizenforge">TizenForge CLI</a>. The root methods build on <a href="https://github.com/andrearicci93/vetro">vetro</a>, <a href="https://github.com/chris-ritsen/samsung-tv-root">samsung-tv-root</a> and <a href="https://github.com/geckods/samsung-tizen-debug-root">samsung-tizen-debug-root</a>.</p>
+</section>

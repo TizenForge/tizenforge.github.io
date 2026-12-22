@@ -28,14 +28,14 @@ description: Package a retro game as a TV app or try experimental HDMI and USB E
 <section class="wrap part" aria-labelledby="hdmi">
   <h2 id="hdmi">HDMI Passthrough</h2>
   <p><span class="tag">Needs root</span> This add-on aims to send HDMI audio, including DTS, unchanged to an eARC receiver. It supports only the S90C with Tizen 7.0. We have not tested it with a receiver.</p>
-  <p>Use the <a href="launcher.html#install">full setup</a> with this option.</p>
+  <p>Use the <a href="setup.html">full setup</a> with this option.</p>
   <pre tabindex="0" aria-label="Install HDMI Passthrough"><code>./tizenforge setup --with hdmi</code></pre>
   <p>The design follows <a href="https://github.com/swiezaczek/vetro-audio-bridge">vetro-audio-bridge</a>.</p>
 </section>
 <section class="wrap part" aria-labelledby="ethernet">
   <h2 id="ethernet">USB Ethernet</h2>
   <p><span class="tag">Needs root</span> This add-on aims to connect your TV to a network through a USB adapter. We have not tested it with an adapter.</p>
-  <p>Use the <a href="launcher.html#install">full setup</a> with this option.</p>
+  <p>Use the <a href="setup.html">full setup</a> with this option.</p>
   <pre tabindex="0" aria-label="Install USB Ethernet"><code>./tizenforge setup --with usb-ethernet</code></pre>
   <p>The code builds on <a href="https://github.com/andrearicci93/vetro-plugins">vetro-plugins</a>.</p>
 </section>
@@ -49,7 +49,7 @@ description: Package a retro game as a TV app or try experimental HDMI and USB E
   <h3>USB Ethernet</h3>
   <p>Restore the usual network connection with this command.</p>
   <pre tabindex="0" aria-label="Remove USB Ethernet"><code>./tizenforge uninstall io.github.tizenforge.addons.usb-ethernet</code></pre>
-  <p>You can also <a href="launcher.html#undo-setup">undo the full setup</a>.</p>
+  <p>You can also <a href="setup.html#remove">undo the full setup</a>.</p>
 </section>
 <section class="wrap part" aria-labelledby="source">
   <h2 id="source">Source code</h2>

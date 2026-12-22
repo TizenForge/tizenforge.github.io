@@ -6,7 +6,7 @@
 
 This site uses static HTML, CSS and local assets. It runs without JavaScript.
 
-Edit the page sources in `pages/`. The shared layout is in `pages/layout.html`. The tool introductions use `pages/intro.inc`. The redirect in `setup.html` stands alone.
+Edit the page sources in `pages/`. The shared layout is in `pages/layout.html`. The tool introductions use `pages/intro.inc`.
 
 Rebuild after editing the sources, stylesheet or assets. Start a local preview with Python 3.
 

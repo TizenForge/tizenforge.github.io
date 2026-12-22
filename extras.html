@@ -10,17 +10,17 @@
 <meta property="og:url" content="https://tizenforge.github.io/extras.html">
 <meta property="og:title" content="Retro games and experimental add-ons | TizenForge">
 <meta property="og:description" content="Package a retro game as a TV app or try experimental HDMI and USB Ethernet add-ons.">
-<meta property="og:image" content="https://tizenforge.github.io/assets/social.jpg?v=b15f3b6f">
+<meta property="og:image" content="https://tizenforge.github.io/assets/social.jpg?v=9a7d30ed">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Make your Samsung TV yours. Below it is the TizenForge Launcher with a row of Android apps.">
+<meta property="og:image:alt" content="Android apps on your Samsung TV. A TV in a night landscape shows SmartTube with free Blender films.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0D0F13" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F9F8F3" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/svg+xml" href="assets/icons/tizenforge.svg?v=47aea0e3">
 <link rel="preload" href="assets/fonts/lexend-deca.woff2?v=111d465e" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4c4ee970">
+<link rel="stylesheet" href="style.css?v=d4ec0b17">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -99,14 +99,14 @@
 <section class="wrap part" aria-labelledby="hdmi">
   <h2 id="hdmi">HDMI Passthrough</h2>
   <p><span class="tag">Needs root</span> This add-on aims to send HDMI audio, including DTS, unchanged to an eARC receiver. It supports only the S90C with Tizen 7.0. We have not tested it with a receiver.</p>
-  <p>Use the <a href="launcher.html#install">full setup</a> with this option.</p>
+  <p>Use the <a href="setup.html">full setup</a> with this option.</p>
   <pre tabindex="0" aria-label="Install HDMI Passthrough"><code>./tizenforge setup --with hdmi</code></pre>
   <p>The design follows <a href="https://github.com/swiezaczek/vetro-audio-bridge">vetro-audio-bridge</a>.</p>
 </section>
 <section class="wrap part" aria-labelledby="ethernet">
   <h2 id="ethernet">USB Ethernet</h2>
   <p><span class="tag">Needs root</span> This add-on aims to connect your TV to a network through a USB adapter. We have not tested it with an adapter.</p>
-  <p>Use the <a href="launcher.html#install">full setup</a> with this option.</p>
+  <p>Use the <a href="setup.html">full setup</a> with this option.</p>
   <pre tabindex="0" aria-label="Install USB Ethernet"><code>./tizenforge setup --with usb-ethernet</code></pre>
   <p>The code builds on <a href="https://github.com/andrearicci93/vetro-plugins">vetro-plugins</a>.</p>
 </section>
@@ -120,7 +120,7 @@
   <h3>USB Ethernet</h3>
   <p>Restore the usual network connection with this command.</p>
   <pre tabindex="0" aria-label="Remove USB Ethernet"><code>./tizenforge uninstall io.github.tizenforge.addons.usb-ethernet</code></pre>
-  <p>You can also <a href="launcher.html#undo-setup">undo the full setup</a>.</p>
+  <p>You can also <a href="setup.html#remove">undo the full setup</a>.</p>
 </section>
 <section class="wrap part" aria-labelledby="source">
   <h2 id="source">Source code</h2>
