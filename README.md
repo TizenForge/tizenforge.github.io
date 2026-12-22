@@ -4,25 +4,20 @@
 
 > This document is AI-generated.
 
-The website of TizenForge. It is static HTML, CSS and JavaScript, and it has no build step. GitHub Pages serves the files of the `main` branch.
+This site uses static HTML, CSS and local assets. It runs without JavaScript.
 
-Start a local preview:
+Edit the page sources in `pages/`. The shared layout is in `pages/layout.html`. The tool introductions use `pages/intro.inc`. The redirect in `setup.html` stands alone.
 
-```sh
-python3 -m http.server 4187 --bind 127.0.0.1
-```
-
-Each local asset URL ends in `?v=` and a hash of the file, so that browsers load a changed file fresh. After you change an asset, `style.css` or `site.js`, update the hashes:
+Rebuild after editing the sources, stylesheet or assets. Start a local preview with Python 3.
 
 ```sh
-python3 scripts/stamp.py
+python3 scripts/build.py
+python3 -m http.server 4191 --bind 127.0.0.1
 ```
 
-`python3 scripts/stamp.py --check` changes nothing and fails when a hash is old.
+The build adds content hashes to local asset URLs. Run `python3 scripts/build.py --check` to detect stale pages without changing files.
 
-The project cards are `details` elements in `index.html`. `site.js` opens them in a dialog. Without JavaScript, the page shows all cards, and each card opens in place.
-
-The website is under the GNU General Public License v3.0 (GPL-3.0-only), see `LICENSE`. The icons and the logos come from the TizenForge brand files. The fonts are Geist and IBM Plex Mono, and their licenses are in `assets/fonts`.
+The website uses the GNU General Public License v3.0 (GPL-3.0-only). See `LICENSE`. The icons and logos come from the TizenForge brand files. The licenses for Lexend Deca and IBM Plex Mono are in `assets/fonts`.
 
 The Android robot in the icon of the Android Translation Layer is reproduced or modified from work created and shared by Google and used according to terms described in the [Creative Commons 3.0 Attribution License](https://creativecommons.org/licenses/by/3.0/).
 

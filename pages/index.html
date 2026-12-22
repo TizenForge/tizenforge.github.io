@@ -1,120 +1,70 @@
-title: TizenForge: Android apps and more for your Samsung TV
-description: Free software for Samsung TVs: Android apps, a new home screen, a firewall, SSH and tools for developers. Take one part, or all of them.
+title: TizenForge | Android apps on your Samsung TV
+description: Use SmartTube and other Android apps on a Samsung TV with Tizen. Install an app from a Linux PC and keep Samsung Home. TizenForge is free software.
 ---
-<section class="hero wrap">
-  <div>
-  <h1>Make your Samsung TV yours.</h1>
-  <p class="lead">TizenForge is free software, GPLv3. It brings Android apps, a new home screen, a firewall and SSH to Samsung TVs with Tizen. Take one part, or all of them.</p>
-  <p class="actions"><a class="button" href="android.html">Install an Android app</a> <a href="#compare">What needs root?</a></p>
-  </div>
-  <svg class="anvil" viewBox="6 14 52 37" fill="currentColor" aria-hidden="true"><path d="M9.5 14H39L27 29H31L43 14H47L35 29H39L51 14H54.5Q58 14 58 17.5V22Q58 25.5 54.5 25.5H53C42 25.5 37 36 44 43L49 48Q51 50.5 47.5 50.5H16.5Q13 50.5 15 48L20 43C27 36 22 25.5 11 25.5H9.5Q6 25.5 6 22V17.5Q6 14 9.5 14Z"/></svg>
-</section>
-
-<section class="tool" aria-labelledby="android">
-  <div class="wrap">
-    <div class="words">
-      <div>
-        <p class="root">No root</p>
-        <h2 id="android">Android apps, next to your other apps</h2>
-        <p>Send an APK file from your PC to the TV. The app gets its own icon, and you control it with the TV remote. Samsung Home stays as it is.</p>
-      </div>
-      <div>
-        <pre tabindex="0" aria-label="Command to install an Android app"><code>tizenforge install app.apk</code></pre>
-        <p class="more"><a href="android.html">How to install an Android app</a></p>
+<section class="scene" aria-labelledby="android">
+  <div class="wrap stage">
+    <div class="pitch">
+      <h1 id="android">Android apps<br>on your<br> Samsung TV.</h1>
+      <p class="lead">Install SmartTube from your Linux PC. Open it on Tizen with your TV remote.</p>
+      <div class="actions" id="install">
+        <a class="button" href="connect.html"><svg class="mark" aria-hidden="true"><use href="#screen"/></svg>Check your TV</a>
+        <a class="plain" href="android.html">Install an app <svg class="mark" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
-    <tv-picture name="android" alt="ANDROID_ALT">
-    <ul class="apps" aria-label="Android apps that ran on our TV">
-      <li>SmartTube</li> <li>Jellyfin</li> <li>NewPipe</li> <li>VLC</li> <li>Moonlight</li> <li>Wholphin</li> <li>Pluto TV</li> <li>BBC iPlayer</li> <li>Firefox</li> <li>F-Droid</li> <li>Aptoide TV</li>
-    </ul>
-    <p class="after">These apps ran on our Samsung S90C. Google Play and apps that need Google Play Services do not work.</p>
-  </div>
-</section>
-
-<section class="tool" aria-labelledby="launcher">
-  <div class="wrap">
-    <div class="words">
-      <div>
-        <p class="root">Needs root</p>
-        <h2 id="launcher">Launcher, a home screen without ads</h2>
-        <p>Your favorite apps are in one row on a quiet picture. The Library below has your other apps, live TV and the HDMI inputs. One command brings Samsung Home back.</p>
-      </div>
-      <div>
-        <pre tabindex="0" aria-label="Command to set up the Launcher"><code>tizenforge setup</code></pre>
-        <p class="more"><a href="launcher.html">More about the Launcher</a></p>
-      </div>
+    <div class="set">
+      <tv-picture name="android" alt="ANDROID_ALT" first>
     </div>
-    <tv-picture name="launcher" alt="The Launcher on the TV. A lake at night is the wallpaper. Above a row of five Android apps is a large clock with the date. SmartTube has a white frame, because it has the focus.">
   </div>
 </section>
-
-<section class="tool side flip" aria-labelledby="firewall">
+<div class="wrap change" id="remove">
+  <span class="tag">No root</span>
+  <p>TizenForge adds your app and a shared runtime without changing Samsung Home.</p>
+  <a class="plain" href="android.html#remove"><svg class="mark" aria-hidden="true"><use href="#undo"/></svg>How to undo it</a>
+</div>
+<section class="wrap explore" aria-labelledby="more">
+  <h2 id="more">More for your TV</h2>
+  <div class="choices">
+    <a class="choice" href="launcher.html">
+      <img src="assets/icons/launcher.svg" alt="" width="48" height="48">
+      <span><strong>Launcher</strong>Choose what you see when you press Home.</span>
+      <span class="tag">No root</span><svg class="mark" aria-hidden="true"><use href="#chevron"/></svg>
+    </a>
+    <tv-picture name="launcher" alt="Launcher shows five favorite apps below the clock on a moonlit lake. SmartTube is selected.">
+    <a class="choice" href="firewall.html">
+      <img src="assets/icons/firewall.svg" alt="" width="48" height="48">
+      <span><strong>Firewall</strong>Choose which apps can go online.</span>
+      <span class="tag">Needs root</span><svg class="mark" aria-hidden="true"><use href="#chevron"/></svg>
+    </a>
+    <tv-picture name="firewall" alt="In this Firewall example, Aptoide TV is blocked and four apps are online.">
+    <a class="choice" href="ssh.html">
+      <img src="assets/icons/sshd.svg" alt="" width="48" height="48">
+      <span><strong>SSH</strong>Open a shell or copy files from your PC.</span>
+      <span class="tag">Needs root</span><svg class="mark" aria-hidden="true"><use href="#chevron"/></svg>
+    </a>
+    <tv-picture name="ssh" alt="The SSH screen shows an example connection and a button to add a computer.">
+    <a class="choice" href="launcher.html#install">
+      <img src="assets/icons/system.svg" alt="" width="48" height="48">
+      <span><strong>Full setup</strong>Get Launcher, System, Startup and your choice of tools.</span>
+      <span class="tag">Needs root</span><svg class="mark" aria-hidden="true"><use href="#chevron"/></svg>
+    </a>
+    <tv-picture name="system" alt="Launcher is the Home app. Startup has switches for System Services, Firewall and SSH.">
+    <a class="choice" href="developers.html">
+      <img src="assets/icons/platform.svg" alt="" width="48" height="48">
+      <span><strong>Rust SDK</strong>Build an app with a window. Full logs and startup services need root.</span>
+      <span class="tag">No root</span><svg class="mark" aria-hidden="true"><use href="#chevron"/></svg>
+    </a>
+    <tv-picture name="developers" alt="The Rust starter app reports that someone pressed OK three times.">
+  </div>
+  <p class="aside">Root gives a tool full access to the TV. It works only on supported firmware.</p>
+  <a class="plain" href="extras.html">Explore retro games and add-ons <svg class="mark" aria-hidden="true"><use href="#arrow"/></svg></a>
+</section>
+<section class="prep" aria-labelledby="before">
   <div class="wrap">
-    <div class="words">
-      <div>
-        <p class="root">Needs root</p>
-        <h2 id="firewall">Firewall, you decide who is online</h2>
-        <p>The TV stays on your network, but only the apps that you allow can send data. When a new app wants to connect, the TV asks you.</p>
-        <pre tabindex="0" aria-label="Command to install Firewall"><code>tizenforge install firewall --root</code></pre>
-        <p class="more"><a href="firewall.html">More about Firewall</a></p>
-      </div>
+    <h2 id="before">Will it work on my TV?</h2>
+    <div>
+      <p>We tested only the Samsung S90C with Tizen 7.0. You need a Linux PC on the same network as the TV.</p>
+      <p>Turn on Developer Mode to connect. Run <code>./tizenforge check</code> on your PC. It takes a few seconds, installs nothing and changes no TV settings. This check skips the certificate and root.</p>
+      <a class="plain" href="connect.html#check">See how the check works <svg class="mark" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
-    <tv-picture name="firewall" alt="The Firewall app. A line goes from each app to an orange wall. The lines of Jellyfin and SmartTube go through the wall, and they are online. The line of Aptoide TV stops at the wall with the text: tried to connect.">
   </div>
-</section>
-
-<section class="tool side" aria-labelledby="ssh">
-  <div class="wrap">
-    <div class="words">
-      <div>
-        <p class="root">Needs root</p>
-        <h2 id="ssh">SSH, a shell on your TV</h2>
-        <p>Open a terminal on the TV from your PC, or copy files. To connect a PC, you type a code with six digits from the TV.</p>
-        <pre tabindex="0" aria-label="Command to install SSH"><code>tizenforge install ssh --root</code></pre>
-        <p class="more"><a href="ssh.html">More about SSH</a></p>
-      </div>
-    </div>
-    <tv-picture name="ssh" alt="The SSH app. On the left is the command that you type on your PC. On the right is a list with three example computers. The first one is connected.">
-  </div>
-</section>
-
-<section class="tool side flip" aria-labelledby="dev">
-  <div class="wrap">
-    <div class="words">
-      <div>
-        <p class="root">No root for most apps</p>
-        <h2 id="dev">Write your own TV app in Rust</h2>
-        <p>Start from a template. One command builds the app, starts it on the TV and gives you its log and a screenshot.</p>
-        <pre tabindex="0" aria-label="Command to run your own app"><code>tizenforge run .</code></pre>
-        <p class="more"><a href="developers.html">More about development</a></p>
-      </div>
-    </div>
-    <tv-picture name="developers" alt="The app of the template on the TV. The text says: Hello from TizenForge. OK pressed 3 times. Press Back to quit.">
-  </div>
-</section>
-
-<section class="tool" aria-labelledby="compare">
-  <div class="wrap">
-    <h2 id="compare">What each part needs</h2>
-    <p class="lead">Root is full access to the TV. TizenForge uses it only when you ask for it, and it works only on supported firmware.</p>
-    <table class="stack" role="table">
-      <caption>You can take each part alone.</caption>
-      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Part</th><th role="columnheader" scope="col">Root</th><th role="columnheader" scope="col">Home screen</th><th role="columnheader" scope="col">To remove it</th></tr></thead>
-      <tbody role="rowgroup">
-        <tr role="row"><th role="rowheader" scope="row"><a href="android.html">Android apps</a></th><td role="cell" data-label="Root">No</td><td role="cell" data-label="Home screen">Samsung Home stays</td><td role="cell" data-label="To remove it">One command for each app</td></tr>
-        <tr role="row"><th role="rowheader" scope="row"><a href="launcher.html">Launcher</a></th><td role="cell" data-label="Root">Yes</td><td role="cell" data-label="Home screen">The Launcher</td><td role="cell" data-label="To remove it">One command brings Samsung Home back</td></tr>
-        <tr role="row"><th role="rowheader" scope="row"><a href="firewall.html">Firewall</a></th><td role="cell" data-label="Root">Yes</td><td role="cell" data-label="Home screen">Samsung Home stays</td><td role="cell" data-label="To remove it">One command, with root</td></tr>
-        <tr role="row"><th role="rowheader" scope="row"><a href="ssh.html">SSH</a></th><td role="cell" data-label="Root">Yes</td><td role="cell" data-label="Home screen">Samsung Home stays</td><td role="cell" data-label="To remove it">One command</td></tr>
-        <tr role="row"><th role="rowheader" scope="row"><a href="developers.html">Your own app</a></th><td role="cell" data-label="Root">Only for special services</td><td role="cell" data-label="Home screen">Samsung Home stays</td><td role="cell" data-label="To remove it">One command</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="wrap part" aria-labelledby="before">
-  <h2 id="before">Before you start</h2>
-  <p>We tested TizenForge on one TV: a Samsung S90C with Tizen 7.0. Other models can behave differently.</p>
-  <p>The TV still runs Tizen. TizenForge does not replace the software of the TV, and you can remove each part.</p>
-  <p>You need a Linux PC in the same network as the TV. <a href="connect.html">Connect your PC to the TV</a> shows the preparation, which is the same for all parts.</p>
-  <p>Most of the code and the documents were written with AI tools.</p>
 </section>

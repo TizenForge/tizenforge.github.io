@@ -1,41 +1,57 @@
-title: Extras: retro games and add-ons - TizenForge
-description: Experimental parts of TizenForge for Samsung TVs: retro games as TV apps, HDMI Passthrough and USB Ethernet.
+title: Retro games and experimental add-ons | TizenForge
+description: Package a retro game as a TV app or try experimental HDMI and USB Ethernet add-ons.
 ---
-<section class="hero wrap">
-  <h1>Extras</h1>
-  <p class="lead">These parts are experiments. They are for people who like to test things and can live with faults.</p>
+<section class="intro wrap">
+  <div>
+    <h1>Retro games and add-ons</h1>
+    <p class="lead">Play a game you own with a remote or gamepad. Two experimental add-ons also change how your TV handles sound and networking.</p>
+    <div class="actions">
+      <a class="button" href="#install">Install an extra <svg class="mark" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="plain" href="#remove"><svg class="mark" aria-hidden="true"><use href="#undo"/></svg>Remove an extra</a>
+    </div>
+  </div>
+  <div class="extras-art">
+    <img src="assets/icons/retro.svg" width="216" height="216" alt="Retro uses a gamepad as its icon.">
+    <img src="assets/icons/addons.svg" width="172" height="172" alt="TizenForge add-ons">
+  </div>
 </section>
-
-<section class="wrap part" aria-labelledby="retro">
+<div class="wrap facts">
+  <p>These are experiments. We tested games only on the Samsung S90C with Tizen 7.0. Both add-ons still need hardware tests.</p>
+  <a href="connect.html">Connect your PC</a>
+</div>
+<section class="wrap part" id="install" aria-labelledby="retro">
   <h2 id="retro">Retro</h2>
-  <p class="root">No root</p>
-  <p>Retro makes a TV app from one retro game that you own. The app has its own icon, and it contains the game and a <a href="https://www.libretro.com/">libretro</a> emulator. You play with the remote or with a gamepad.</p>
-  <p>Test games for the NES, SNES, Game Boy, Mega Drive, PlayStation and nine other systems ran at full speed on our TV. The N64 is not reliable, and the Dreamcast does not start.</p>
-  <p><strong>Install.</strong> You need a Linux PC with Nix. The <a href="https://github.com/TizenForge/retro#package-a-game">Retro README</a> shows how you package a game.</p>
-  <p><strong>Remove.</strong> Hold OK on the game in the Launcher and select Uninstall, or run <code>tizenforge uninstall</code> with its package name. This also deletes the saved game.</p>
+  <p><span class="tag">No root</span> Retro makes a TV app with its own icon for each game. The package includes the game and a <a href="https://www.libretro.com/">libretro</a> emulator.</p>
+  <p>Test games ran at full speed on NES, SNES, Game Boy, Mega Drive, PlayStation and nine other systems. N64 games are unreliable. Dreamcast games do not start.</p>
+  <p>Use a Linux PC with Nix. Follow the <a href="https://github.com/TizenForge/retro#package-a-game">Retro packaging guide</a> to install your game.</p>
 </section>
-
 <section class="wrap part" aria-labelledby="hdmi">
   <h2 id="hdmi">HDMI Passthrough</h2>
-  <p class="root">Needs root</p>
-  <p>This add-on sends the sound of an HDMI input to an eARC receiver without a change, also DTS. It is only for the S90C with Tizen 7.0. We did not test it with a receiver yet. It follows <a href="https://github.com/swiezaczek/vetro-audio-bridge">vetro-audio-bridge</a>.</p>
-  <p><strong>Install.</strong> It needs the <a href="launcher.html#install">full setup</a>:</p>
-  <pre tabindex="0" aria-label="Command to install HDMI Passthrough"><code>./tizenforge setup --with hdmi</code></pre>
-  <p><strong>Remove.</strong> The TV gets its usual sound back:</p>
-  <pre tabindex="0" aria-label="Command to remove HDMI Passthrough"><code>./tizenforge uninstall io.github.tizenforge.addons.hdmi</code></pre>
+  <p><span class="tag">Needs root</span> This add-on aims to send HDMI audio, including DTS, unchanged to an eARC receiver. It supports only the S90C with Tizen 7.0. We have not tested it with a receiver.</p>
+  <p>Use the <a href="launcher.html#install">full setup</a> with this option.</p>
+  <pre tabindex="0" aria-label="Install HDMI Passthrough"><code>./tizenforge setup --with hdmi</code></pre>
+  <p>The design follows <a href="https://github.com/swiezaczek/vetro-audio-bridge">vetro-audio-bridge</a>.</p>
 </section>
-
 <section class="wrap part" aria-labelledby="ethernet">
   <h2 id="ethernet">USB Ethernet</h2>
-  <p class="root">Needs root</p>
-  <p>This add-on connects the TV to the network through a USB adapter. We did not test it with an adapter yet. It is based on <a href="https://github.com/andrearicci93/vetro-plugins">vetro-plugins</a>.</p>
-  <p><strong>Install.</strong> It needs the <a href="launcher.html#install">full setup</a>:</p>
-  <pre tabindex="0" aria-label="Command to install USB Ethernet"><code>./tizenforge setup --with usb-ethernet</code></pre>
-  <p><strong>Remove.</strong> The TV gets its usual network back:</p>
-  <pre tabindex="0" aria-label="Command to remove USB Ethernet"><code>./tizenforge uninstall io.github.tizenforge.addons.usb-ethernet</code></pre>
+  <p><span class="tag">Needs root</span> This add-on aims to connect your TV to a network through a USB adapter. We have not tested it with an adapter.</p>
+  <p>Use the <a href="launcher.html#install">full setup</a> with this option.</p>
+  <pre tabindex="0" aria-label="Install USB Ethernet"><code>./tizenforge setup --with usb-ethernet</code></pre>
+  <p>The code builds on <a href="https://github.com/andrearicci93/vetro-plugins">vetro-plugins</a>.</p>
 </section>
-
+<section class="wrap part" aria-labelledby="remove">
+  <h2 id="remove">Remove an extra</h2>
+  <h3>Retro</h3>
+  <p>Hold <kbd>OK</kbd> on the game in Launcher and select Uninstall. You can also run <code>tizenforge uninstall</code> with the package name. Both methods delete the saved game.</p>
+  <h3>HDMI Passthrough</h3>
+  <p>Restore the usual audio path with this command.</p>
+  <pre tabindex="0" aria-label="Remove HDMI Passthrough"><code>./tizenforge uninstall io.github.tizenforge.addons.hdmi</code></pre>
+  <h3>USB Ethernet</h3>
+  <p>Restore the usual network connection with this command.</p>
+  <pre tabindex="0" aria-label="Remove USB Ethernet"><code>./tizenforge uninstall io.github.tizenforge.addons.usb-ethernet</code></pre>
+  <p>You can also <a href="launcher.html#undo-setup">undo the full setup</a>.</p>
+</section>
 <section class="wrap part" aria-labelledby="source">
   <h2 id="source">Source code</h2>
-  <p><a href="https://github.com/TizenForge/retro">Retro</a> and the <a href="https://github.com/TizenForge/addons">add-ons</a>. You can also <a href="https://github.com/TizenForge/addons/blob/main/docs/make-an-add-on.md">make your own add-on</a>.</p>
+  <p>Explore <a href="https://github.com/TizenForge/retro">Retro</a> and the <a href="https://github.com/TizenForge/addons">add-ons</a>. You can also <a href="https://github.com/TizenForge/addons/blob/main/docs/make-an-add-on.md">make your own add-on</a>.</p>
 </section>

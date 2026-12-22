@@ -15,7 +15,7 @@ NAV = [
     ("launcher", "Launcher"),
     ("firewall", "Firewall"),
     ("ssh", "SSH"),
-    ("developers", "Development"),
+    ("developers", "Developers"),
     ("extras", "Extras"),
 ]
 ASSET = re.compile(r"(assets/[\w./-]+\.\w+|(?<=\")style\.css)(?:\?v=[0-9a-f]+)?")
@@ -36,19 +36,35 @@ def picture(match):
     name, alt, caption, first = match.groups()
     load = 'fetchpriority="high"' if first else 'loading="lazy"'
     text = f"<figcaption>{caption}</figcaption>" if caption else ""
+    # A full-size capture can replace the temporary library view.
+    size = 1920 if (ROOT / f"assets/tv/{name}-1920.webp").exists() else 1600
+    src = f"assets/tv/{name}-{size}.webp"
+    sources = ""
+    if size == 1600:
+        sources = (f'srcset="assets/tv/{name}-800.webp 800w, {src} 1600w" '
+                   'sizes="(min-width: 961px) 50vw, 94vw" ')
+    if alt == "ANDROID_ALT":
+        alt = "The temporary app library shows Jellyfin selected. SmartTube is in the row below."
     return (
-        f'<figure class="tv"><img src="assets/tv/{name}-1600.webp" '
-        f'srcset="assets/tv/{name}-800.webp 800w, assets/tv/{name}-1600.webp 1600w" '
-        f'sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="900" {load} alt="{alt}">{text}</figure>'
+        f'<figure class="tv"><img src="{src}" {sources}'
+        f'width="{size}" height="{size * 9 // 16}" {load} alt="{alt}">{text}</figure>'
     )
+
+
+def render(template, values):
+    return re.sub(r"\{\{(\w+)\}\}", lambda m: values[m[1]], template)
 
 
 def page(source, layout):
     head, body = source.read_text().split("\n---\n", 1)
     values = dict(line.split(": ", 1) for line in head.splitlines())
     name = source.stem
+    if "heading" in values:
+        intro = (ROOT / "pages/intro.inc").read_text()
+        body = render(intro, values) + body
+    current = ' aria-current="page"'
     links = "\n".join(
-        f'      <li><a href="{target}.html"{" aria-current=\"page\"" if target == name else ""}>{label}</a></li>'
+        f'      <li><a href="{target}.html"{current if target == name else ""}>{label}</a></li>'
         for target, label in NAV
     )
     values |= {
@@ -57,7 +73,7 @@ def page(source, layout):
         "nav": links,
         "body": PICTURE.sub(picture, body.strip()),
     }
-    return stamp(re.sub(r"\{\{(\w+)\}\}", lambda match: values[match[1]], layout))
+    return stamp(render(layout, values))
 
 
 def main():

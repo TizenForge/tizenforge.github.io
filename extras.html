@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Extras: retro games and add-ons - TizenForge</title>
-<meta name="description" content="Experimental parts of TizenForge for Samsung TVs: retro games as TV apps, HDMI Passthrough and USB Ethernet.">
+<title>Retro games and experimental add-ons | TizenForge</title>
+<meta name="description" content="Package a retro game as a TV app or try experimental HDMI and USB Ethernet add-ons.">
 <link rel="canonical" href="https://tizenforge.github.io/extras.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tizenforge.github.io/extras.html">
-<meta property="og:title" content="Extras: retro games and add-ons - TizenForge">
-<meta property="og:description" content="Experimental parts of TizenForge for Samsung TVs: retro games as TV apps, HDMI Passthrough and USB Ethernet.">
+<meta property="og:title" content="Retro games and experimental add-ons | TizenForge">
+<meta property="og:description" content="Package a retro game as a TV app or try experimental HDMI and USB Ethernet add-ons.">
 <meta property="og:image" content="https://tizenforge.github.io/assets/social.jpg?v=b15f3b6f">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#F9F8F3" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/svg+xml" href="assets/icons/tizenforge.svg?v=47aea0e3">
 <link rel="preload" href="assets/fonts/lexend-deca.woff2?v=111d465e" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=8ba417cf">
+<link rel="stylesheet" href="style.css?v=4c4ee970">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,64 +40,102 @@
     <path transform="translate(376 0)" d="M13 16H28Q41 16 41 29V38H13V40Q13 44 17 44H40V50Q40 54 36 54H13Q0 54 0 41V29Q0 16 13 16Z M13 31H28V30Q28 25 24 25H17Q13 25 13 30Z"/>
     </g>
     </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M14 5L21 12L14 19"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M9 4L3 10L9 16M3 10H15A5 5 0 0 1 15 20H11"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></symbol>
+    <symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21H16M8 11L11 14L16 8"/></symbol>
 </svg>
-<header class="wrap">
-  <a class="brand" href="./"><svg role="img" aria-label="TizenForge, home page"><use href="#logo"/></svg></a>
-  <nav aria-label="Main">
-    <ul>
-      <li><a href="android.html">Android apps</a></li>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./" aria-label="TizenForge home"><svg aria-hidden="true"><use href="#logo"/></svg></a>
+    <nav aria-label="Main">
+      <ul class="wide">      <li><a href="android.html">Android apps</a></li>
       <li><a href="launcher.html">Launcher</a></li>
       <li><a href="firewall.html">Firewall</a></li>
       <li><a href="ssh.html">SSH</a></li>
-      <li><a href="developers.html">Development</a></li>
+      <li><a href="developers.html">Developers</a></li>
+      <li><a href="extras.html" aria-current="page">Extras</a></li></ul>
+      <details class="compact">
+        <summary>Menu <svg viewBox="0 0 24 24" class="mark" aria-hidden="true"><path d="M3 6H21M3 12H21M3 18H21"/></svg></summary>
+        <ul>      <li><a href="android.html">Android apps</a></li>
+      <li><a href="launcher.html">Launcher</a></li>
+      <li><a href="firewall.html">Firewall</a></li>
+      <li><a href="ssh.html">SSH</a></li>
+      <li><a href="developers.html">Developers</a></li>
       <li><a href="extras.html" aria-current="page">Extras</a></li>
-    </ul>
-  </nav>
+          <li><a href="connect.html">Connect your PC</a></li>
+          <li><a href="https://github.com/TizenForge">GitHub</a></li>
+        </ul>
+      </details>
+    </nav>
+    <a class="github" href="https://github.com/TizenForge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.82-.26.82-.58v-2.24c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.23 1.84 1.23 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.66-.31-5.46-1.34-5.46-5.94 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18a4.62 4.62 0 0 1 1.24 3.22c0 4.61-2.81 5.63-5.48 5.93.43.37.82 1.11.82 2.24v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>GitHub</a>
+  </div>
 </header>
 <main id="main">
-<section class="hero wrap">
-  <h1>Extras</h1>
-  <p class="lead">These parts are experiments. They are for people who like to test things and can live with faults.</p>
+<section class="intro wrap">
+  <div>
+    <h1>Retro games and add-ons</h1>
+    <p class="lead">Play a game you own with a remote or gamepad. Two experimental add-ons also change how your TV handles sound and networking.</p>
+    <div class="actions">
+      <a class="button" href="#install">Install an extra <svg class="mark" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="plain" href="#remove"><svg class="mark" aria-hidden="true"><use href="#undo"/></svg>Remove an extra</a>
+    </div>
+  </div>
+  <div class="extras-art">
+    <img src="assets/icons/retro.svg?v=496c7361" width="216" height="216" alt="Retro uses a gamepad as its icon.">
+    <img src="assets/icons/addons.svg?v=8587802e" width="172" height="172" alt="TizenForge add-ons">
+  </div>
 </section>
-
-<section class="wrap part" aria-labelledby="retro">
+<div class="wrap facts">
+  <p>These are experiments. We tested games only on the Samsung S90C with Tizen 7.0. Both add-ons still need hardware tests.</p>
+  <a href="connect.html">Connect your PC</a>
+</div>
+<section class="wrap part" id="install" aria-labelledby="retro">
   <h2 id="retro">Retro</h2>
-  <p class="root">No root</p>
-  <p>Retro makes a TV app from one retro game that you own. The app has its own icon, and it contains the game and a <a href="https://www.libretro.com/">libretro</a> emulator. You play with the remote or with a gamepad.</p>
-  <p>Test games for the NES, SNES, Game Boy, Mega Drive, PlayStation and nine other systems ran at full speed on our TV. The N64 is not reliable, and the Dreamcast does not start.</p>
-  <p><strong>Install.</strong> You need a Linux PC with Nix. The <a href="https://github.com/TizenForge/retro#package-a-game">Retro README</a> shows how you package a game.</p>
-  <p><strong>Remove.</strong> Hold OK on the game in the Launcher and select Uninstall, or run <code>tizenforge uninstall</code> with its package name. This also deletes the saved game.</p>
+  <p><span class="tag">No root</span> Retro makes a TV app with its own icon for each game. The package includes the game and a <a href="https://www.libretro.com/">libretro</a> emulator.</p>
+  <p>Test games ran at full speed on NES, SNES, Game Boy, Mega Drive, PlayStation and nine other systems. N64 games are unreliable. Dreamcast games do not start.</p>
+  <p>Use a Linux PC with Nix. Follow the <a href="https://github.com/TizenForge/retro#package-a-game">Retro packaging guide</a> to install your game.</p>
 </section>
-
 <section class="wrap part" aria-labelledby="hdmi">
   <h2 id="hdmi">HDMI Passthrough</h2>
-  <p class="root">Needs root</p>
-  <p>This add-on sends the sound of an HDMI input to an eARC receiver without a change, also DTS. It is only for the S90C with Tizen 7.0. We did not test it with a receiver yet. It follows <a href="https://github.com/swiezaczek/vetro-audio-bridge">vetro-audio-bridge</a>.</p>
-  <p><strong>Install.</strong> It needs the <a href="launcher.html#install">full setup</a>:</p>
-  <pre tabindex="0" aria-label="Command to install HDMI Passthrough"><code>./tizenforge setup --with hdmi</code></pre>
-  <p><strong>Remove.</strong> The TV gets its usual sound back:</p>
-  <pre tabindex="0" aria-label="Command to remove HDMI Passthrough"><code>./tizenforge uninstall io.github.tizenforge.addons.hdmi</code></pre>
+  <p><span class="tag">Needs root</span> This add-on aims to send HDMI audio, including DTS, unchanged to an eARC receiver. It supports only the S90C with Tizen 7.0. We have not tested it with a receiver.</p>
+  <p>Use the <a href="launcher.html#install">full setup</a> with this option.</p>
+  <pre tabindex="0" aria-label="Install HDMI Passthrough"><code>./tizenforge setup --with hdmi</code></pre>
+  <p>The design follows <a href="https://github.com/swiezaczek/vetro-audio-bridge">vetro-audio-bridge</a>.</p>
 </section>
-
 <section class="wrap part" aria-labelledby="ethernet">
   <h2 id="ethernet">USB Ethernet</h2>
-  <p class="root">Needs root</p>
-  <p>This add-on connects the TV to the network through a USB adapter. We did not test it with an adapter yet. It is based on <a href="https://github.com/andrearicci93/vetro-plugins">vetro-plugins</a>.</p>
-  <p><strong>Install.</strong> It needs the <a href="launcher.html#install">full setup</a>:</p>
-  <pre tabindex="0" aria-label="Command to install USB Ethernet"><code>./tizenforge setup --with usb-ethernet</code></pre>
-  <p><strong>Remove.</strong> The TV gets its usual network back:</p>
-  <pre tabindex="0" aria-label="Command to remove USB Ethernet"><code>./tizenforge uninstall io.github.tizenforge.addons.usb-ethernet</code></pre>
+  <p><span class="tag">Needs root</span> This add-on aims to connect your TV to a network through a USB adapter. We have not tested it with an adapter.</p>
+  <p>Use the <a href="launcher.html#install">full setup</a> with this option.</p>
+  <pre tabindex="0" aria-label="Install USB Ethernet"><code>./tizenforge setup --with usb-ethernet</code></pre>
+  <p>The code builds on <a href="https://github.com/andrearicci93/vetro-plugins">vetro-plugins</a>.</p>
 </section>
-
+<section class="wrap part" aria-labelledby="remove">
+  <h2 id="remove">Remove an extra</h2>
+  <h3>Retro</h3>
+  <p>Hold <kbd>OK</kbd> on the game in Launcher and select Uninstall. You can also run <code>tizenforge uninstall</code> with the package name. Both methods delete the saved game.</p>
+  <h3>HDMI Passthrough</h3>
+  <p>Restore the usual audio path with this command.</p>
+  <pre tabindex="0" aria-label="Remove HDMI Passthrough"><code>./tizenforge uninstall io.github.tizenforge.addons.hdmi</code></pre>
+  <h3>USB Ethernet</h3>
+  <p>Restore the usual network connection with this command.</p>
+  <pre tabindex="0" aria-label="Remove USB Ethernet"><code>./tizenforge uninstall io.github.tizenforge.addons.usb-ethernet</code></pre>
+  <p>You can also <a href="launcher.html#undo-setup">undo the full setup</a>.</p>
+</section>
 <section class="wrap part" aria-labelledby="source">
   <h2 id="source">Source code</h2>
-  <p><a href="https://github.com/TizenForge/retro">Retro</a> and the <a href="https://github.com/TizenForge/addons">add-ons</a>. You can also <a href="https://github.com/TizenForge/addons/blob/main/docs/make-an-add-on.md">make your own add-on</a>.</p>
+  <p>Explore <a href="https://github.com/TizenForge/retro">Retro</a> and the <a href="https://github.com/TizenForge/addons">add-ons</a>. You can also <a href="https://github.com/TizenForge/addons/blob/main/docs/make-an-add-on.md">make your own add-on</a>.</p>
 </section>
 </main>
 <footer>
   <div class="wrap">
-    <p class="free">TizenForge is free software under the GPLv3. The source code is on <a href="https://github.com/TizenForge">GitHub</a>. To report a problem, open an <a href="https://github.com/TizenForge/tizenforge/issues">issue</a>.</p>
-    <p>TizenForge is an independent project. Samsung, Google and The Linux Foundation do not make, approve or support it. Samsung is a trademark of Samsung Electronics Co., Ltd. Tizen is a trademark of The Linux Foundation. Android and Google Play are trademarks of Google LLC. App names and icons belong to their owners.</p>
+    <div class="end"><a class="brand" href="./" aria-label="TizenForge home"><svg aria-hidden="true"><use href="#logo"/></svg></a>
+      <a href="connect.html">Connect your PC</a>
+      <a href="https://github.com/TizenForge">Source code</a>
+      <a href="https://github.com/TizenForge/tizenforge/issues">Report a problem</a>
+    </div>
+    <p>TizenForge is free software under the <a href="LICENSE">GPLv3</a>. We used AI tools to write most of the code and documentation.</p>
+    <p>TizenForge is independent. Samsung, Google and The Linux Foundation do not make, approve or support it. Samsung is a trademark of Samsung Electronics Co., Ltd. Tizen is a trademark of The Linux Foundation. Android and Google Play are trademarks of Google LLC. App names and icons belong to their owners.</p>
   </div>
 </footer>
 </body>

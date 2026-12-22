@@ -1,51 +1,43 @@
 title: Write a native app for a Samsung TV in Rust - TizenForge
-description: Templates, Rust libraries and a command line tool to write, run and debug native apps on a Samsung TV.
+description: Build a native TV app in Rust. One command starts it on the TV and returns a log, an exit code and a screenshot to your terminal.
+heading: Write your own TV app
+first: install
+action: Start an app
+undo: Remove an app
+image: developers
+alt: The example app says Hello from TizenForge. It reports three presses of OK and asks you to press Back to quit.
+root: No root for windowed apps
+changes: The Rust SDK installs only your app. Full logs and services that start with the TV need root.
 ---
-<section class="hero wrap">
-  <p class="root">No root for most apps</p>
-  <h1>Write your own TV app</h1>
-  <p class="lead">Write a native app in Rust and see it on your TV with one command. You get the log, the exit code and a screenshot back in your terminal.</p>
-  <p class="actions"><a class="button" href="#start">Start an app</a> <a href="#parts">All parts</a></p>
-</section>
-<div class="wrap">
-  <tv-picture name="developers" alt="The app of the template on the TV. The text says: Hello from TizenForge. OK pressed 3 times. Press Back to quit." first>
-  <dl class="facts">
-    <div><dt>Root</dt><dd>Not for an app with a window. You need root for its complete log and for services that start with the TV.</dd></div>
-    <div><dt>Changes on the TV</dt><dd>It installs your app. Nothing else changes.</dd></div>
-    <div><dt>To remove it</dt><dd>One command.</dd></div>
-    <div><dt>Tested on</dt><dd>Samsung S90C with Tizen 7.0.</dd></div>
-  </dl>
-</div>
-
 <section class="wrap part" aria-labelledby="what">
-  <h2 id="what">What it does</h2>
-  <p>Samsung supports web apps and .NET apps on its TVs. TizenForge adds native apps in Rust, with direct access to the graphics, the video player, the sound and the remote.</p>
-  <p>The libraries work alone, so you take only what you need. The user interface can use <a href="https://slint.dev">Slint</a>, OpenGL ES or the toolkits of the TV. The Launcher, Firewall and SSH use the same libraries.</p>
+  <h2 id="what">The Rust SDK</h2>
+  <p>Samsung supports web apps and .NET apps on its TVs. TizenForge adds native apps in Rust, with direct access to graphics, video, audio and the remote.</p>
+  <p>Choose just the libraries you need. The user interface can use <a href="https://slint.dev">Slint</a>, OpenGL ES or the toolkits of the TV. The Launcher, Firewall and SSH use the same libraries.</p>
 </section>
 
-<section class="wrap part" aria-labelledby="start">
+<section class="wrap part" id="install" aria-labelledby="start">
   <h2 id="start">Start an app</h2>
   <ol>
-    <li><a href="connect.html">Connect your PC to the TV</a>. You do this one time.</li>
+    <li><a href="connect.html">Connect your Linux PC and check the TV</a>. We tested only the Samsung S90C with Tizen 7.0.</li>
     <li>Install <a href="https://nixos.org/download/">Nix</a> with flakes. It gets the compiler and all other tools.</li>
-    <li>Make a folder for your app and start from the template:</li>
+    <li>Create a folder and use the Slint template.</li>
   </ol>
   <pre tabindex="0" aria-label="Commands to make an app from the template"><code>mkdir my-app &amp;&amp; cd my-app
 nix flake init -t git+https://github.com/TizenForge/platform.git#slint</code></pre>
   <ol start="4">
-    <li>Build the app and start it on the TV:</li>
+    <li>Build the app and start it on the TV. If the tool is outside your search path, use its full path.</li>
   </ol>
   <pre tabindex="0" aria-label="Command to run the app on the TV"><code>tizenforge run .</code></pre>
   <p>With <code>--dev</code>, the next builds are faster. With <code>--keys down,screenshot,back</code>, the tool presses keys of the remote and saves a screenshot. With <code>--root</code>, it also reads the logs of the TV.</p>
 </section>
 
 <section class="wrap part" aria-labelledby="parts">
-  <h2 id="parts">All parts</h2>
+  <h2 id="parts">SDK components</h2>
   <ul>
-    <li><a href="https://github.com/TizenForge/platform">Platform</a> has the Rust libraries and the templates: windows, graphics, pictures, sound, video, remote, gamepads and a theme for a TV screen.</li>
+    <li><a href="https://github.com/TizenForge/platform">Platform</a> provides templates and Rust libraries for graphics, sound, video, the remote and gamepads. It includes a TV theme.</li>
     <li><a href="https://github.com/TizenForge/loader">Loader</a> makes an installable TV package from a Rust library.</li>
     <li><a href="https://github.com/TizenForge/tizenforge">TizenForge CLI</a> builds, installs, starts and tests apps from your terminal.</li>
-    <li><a href="https://github.com/TizenForge/system">System</a> starts services with the TV and changes settings for other apps, after a question to the user.</li>
+    <li><a href="https://github.com/TizenForge/system">System</a> starts services with the TV and asks for permission before changing settings for other apps.</li>
     <li><a href="https://github.com/TizenForge/android-translation-layer">Android Translation Layer</a>, <a href="https://github.com/TizenForge/art-standalone">ART Standalone</a>, <a href="https://github.com/TizenForge/bionic-translation">Bionic Translation</a> and <a href="https://github.com/TizenForge/apk-wrapper">APK Wrapper</a> run Android apps.</li>
   </ul>
 </section>
@@ -54,13 +46,13 @@ nix flake init -t git+https://github.com/TizenForge/platform.git#slint</code></p
   <h2 id="limits">What does not work</h2>
   <ul>
     <li>The Samsung app store does not accept these apps. You install them from a PC.</li>
-    <li>The TV runs 32-bit ARM code, also when its processor has 64 bits.</li>
+    <li>The TV runs 32-bit ARM code even on a 64-bit processor.</li>
     <li>The build needs Linux and Nix.</li>
   </ul>
 </section>
 
 <section class="wrap part" aria-labelledby="remove">
   <h2 id="remove">Remove an app</h2>
-  <p>Use the package name of your app, for example:</p>
+  <p>Replace the example package name with the name of your app.</p>
   <pre tabindex="0" aria-label="Command to remove your app"><code>tizenforge uninstall org.example.hello</code></pre>
 </section>

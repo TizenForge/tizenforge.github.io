@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-1440 0 4320 680" preserveAspectRatio="none">
+<style>
+  svg { --star:#c9d6ff; --sky:#0d0f13; --far:#56588c; --mid:#34385f; --near:#1e2339; --tree:#121624; --land:#080a10; --lake:#3b4162; --glint:#6975a8 }
+  @media (prefers-color-scheme:light) {
+    svg { --star:#525988; --sky:#f9f8f3; --far:#c3b9df; --mid:#949ccc; --near:#656fa2; --tree:#3d4672; --land:#202841; --lake:#b2bfe3; --glint:#fff }
+  }
+</style>
+<defs>
+  <path id="fir" d="M0 0l-3 15 2-1-5 12 3-1-6 14 4-2-7 14 5-2-8 16 6-2-9 16 6-2-10 15 19-4v12h6V88l17 4-8-16 5 2-9-17 6 3-7-16 5 3-8-15 5 3-6-15 3 2-5-13 2 2Z"/>
+  <g id="wood">
+    <use xlink:href="#fir" transform="translate(0 40) scale(.6)"/>
+    <use xlink:href="#fir" transform="translate(14 7) scale(.83 .93)"/>
+    <use xlink:href="#fir" transform="translate(30 34) scale(.58 .66)"/>
+    <use xlink:href="#fir" transform="translate(44 23) scale(.72 .77)"/>
+    <use xlink:href="#fir" transform="translate(59 40) scale(.5 .6)"/>
+  </g>
+  <path id="spark" d="M0-10C1-2 2-1 8 0 2 1 1 2 0 10-1 2-2 1-8 0-2-1-1-2 0-10Z"/>
+  <g id="stars">
+    <circle r="1.6"/><circle cx="72" cy="12" r="1"/><circle cx="163" cy="-11" r="1.3"/><circle cx="267" cy="10" r="2"/><circle cx="113" cy="60" r="1.5"/><circle cx="21" cy="86" r=".9"/><circle cx="233" cy="39" r="1"/><circle cx="251" cy="86" r="1.2"/>
+  </g>
+</defs>
+<path fill="var(--mid)" d="M-1440 100H-270L-121 275 -80 344 0 519 0 680H-1440Z"/>
+<path fill="var(--far)" d="M1440 199l200-86H2880V680H1440Z"/>
+<path fill="var(--near)" d="M-1440 322H-240L0 550V680H-1440ZM1440 328l202-92 227 110 221-156H2880V680H1440Z"/>
+<path fill="var(--land)" d="M-1440 412H-254L0 583V680H-1440ZM1440 492l132-66 132 22 107-57H2880V680H1440Z"/>
+<use xlink:href="#wood" transform="translate(-152 370) scale(2.4)" fill="var(--land)"/>
+<use xlink:href="#wood" transform="translate(1455 245) scale(2.6)" fill="var(--land)"/>
+<g fill="var(--star)">
+  <use xlink:href="#spark" transform="translate(635 92) scale(1.05)"/>
+  <use xlink:href="#spark" transform="translate(1063 52) scale(.7)"/>
+  <use xlink:href="#spark" transform="translate(1381 95) scale(.87)"/>
+  <use xlink:href="#spark" transform="translate(624 343) scale(.69)"/>
+  <use xlink:href="#spark" transform="translate(971 120) scale(.5)"/>
+  <use xlink:href="#spark" transform="translate(73 530) scale(.55)"/>
+  <g opacity=".65">
+    <use xlink:href="#stars" x="601" y="41"/><use xlink:href="#stars" x="643" y="190"/><use xlink:href="#stars" x="877" y="40"/><use xlink:href="#stars" x="1260" y="54"/>
+    <use xlink:href="#stars" x="638" y="402"/><use xlink:href="#stars" x="300" y="602"/>
+    <use xlink:href="#stars" transform="translate(1350 103) scale(1.2)"/><use xlink:href="#stars" x="35" y="571"/>
+  </g>
+  <path opacity=".6" d="M741 107l131-59-125 61ZM812 94l70-30-65 32Z"/>
+</g>
+<circle fill="#ff591a" cx="1256" cy="229" r="174"/>
+<path fill="#ff753a" d="M1088 184a174 174 0 0 1 336 0Z"/>
+<path fill="#ff9352" d="M1103 146a174 174 0 0 1 306 0Z"/>
+<path fill="var(--sky)" d="M1351 154l89-5v7h-103Zm-33 33h122v9l-130-6Zm61 39 61-4v10Zm-307-96 106-3-41-3h-65Z"/>
+<path fill="var(--far)" d="M560 588L595 555 617 495 631 500 670 397l331 34 262-168 51 24 53-44 13 3 60-47v481H560Z"/>
+<path fill="var(--mid)" d="M0 519l49 49 34 12 70 48 30-7 83 21 46-3 180-35 45-7 42-49 27-75 20 4 136-79 405 85 143-129 43-18 25-32 22-4 40-27v403H0Z"/>
+<path fill="var(--near)" d="M0 550L93 601 224 649 410 624 516 611 576 572 608 502l86-47h510l236-127v352H0Z"/>
+<path fill="var(--lake)" d="M390 654L637 532h803v148H265Z"/>
+<path fill="var(--glint)" d="m590 544 140-3 17 2-115 3Zm89 11h154l-53 3Zm-55 28 245-5-131 6Zm493-36 131-2 137 2-217 3Zm48 22 230-6-75 6Zm-312 26 205-5-60 5Zm-142 12 205-5-155 6Z"/>
+<g fill="var(--tree)">
+  <use xlink:href="#wood" transform="translate(570 538) scale(.55)"/>
+  <use xlink:href="#wood" transform="translate(594 496) scale(.64)"/>
+  <use xlink:href="#wood" transform="translate(609 452) scale(.91)"/>
+  <use xlink:href="#fir" transform="translate(636 383) scale(1.7)"/>
+  <use xlink:href="#wood" transform="translate(640 449) scale(.85)"/>
+  <use xlink:href="#wood" transform="translate(1336 354) scale(1.75)"/>
+  <path d="M0 550L147 627 315 641 536 606 575 570 612 532 701 526 615 539 591 559 621 561 562 585 603 586 502 611 545 613 390 638 390 680H0Zm1440-193-118 122-114 60 136 14-50 13 146 9Z"/>
+</g>
+<g fill="var(--land)">
+  <use xlink:href="#fir" transform="translate(1419 251) scale(2.8 3.25)"/>
+  <use xlink:href="#fir" transform="translate(1369 363) scale(2.1 2.4)"/>
+  <use xlink:href="#wood" transform="translate(1309 460) scale(1.45)"/>
+  <use xlink:href="#wood" transform="translate(13 538) scale(1.48)"/>
+  <use xlink:href="#fir" transform="translate(0 452) scale(2)"/>
+  <use xlink:href="#wood" transform="translate(111 582) scale(.85)"/>
+  <use xlink:href="#wood" transform="translate(174 597) scale(.57)"/>
+  <path d="M0 583l173 48 168-2 149-22 98 1 82-22 139 4 97 14 142-18 86-4 136-30 170-60v188H0Z"/>
+</g>
+</svg>

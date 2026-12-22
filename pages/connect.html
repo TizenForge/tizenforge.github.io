@@ -1,53 +1,58 @@
-title: Connect your PC to a Samsung TV - TizenForge
-description: Turn on Developer Mode on a Samsung TV and get the TizenForge command line tool. You do this one time.
+title: Connect your Linux PC and check your TV | TizenForge
+description: Connect a Linux PC to a Samsung TV with Tizen. Check the connection without installing an app or using root.
 ---
-<section class="hero wrap">
-  <h1>Connect your PC to the TV</h1>
-  <p class="lead">You do this one time. After that, your PC can install apps on the TV. You need no root and no Samsung account for these steps.</p>
+<section class="intro wrap">
+  <div>
+    <h1>Check your TV</h1>
+    <p class="lead">First, turn on Developer Mode on your TV. You can turn it off again. The check itself takes a few seconds. It installs no app and changes no TV settings.</p>
+    <div class="actions">
+      <a class="button" href="#install">Connect your PC <svg class="mark" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="plain" href="#check">Run the check</a>
+    </div>
+  </div>
+  <img class="diagram" src="assets/connect.svg" alt="A Linux laptop and a TV are on the same local network." width="640" height="320">
 </section>
-
-<section class="wrap part" aria-labelledby="need">
-  <h2 id="need">What you need</h2>
-  <ul>
-    <li>A Samsung TV with Tizen. We tested only the S90C with Tizen 7.0.</li>
-    <li>A PC with Linux, x86_64 or ARM. Windows and macOS are not supported.</li>
-    <li>The PC and the TV in the same network. A guest network or a VPN often blocks the connection.</li>
-  </ul>
-</section>
-
-<section class="wrap part" aria-labelledby="dev">
-  <h2 id="dev">Turn on Developer Mode</h2>
+<div class="wrap facts">
+  <p><span class="tag">No root</span> You do not need a Samsung account. We tested only the Samsung S90C with Tizen 7.0.</p>
+  <a href="#remove">Undo the connection</a>
+</div>
+<section class="wrap part" aria-labelledby="install">
+  <h2 id="install">Connect your PC</h2>
+  <p id="need">Use a Linux PC with an x86_64 or ARM processor. Windows and macOS are unsupported. Connect both devices to the same network. A guest network or VPN can block the connection.</p>
+  <h3 id="dev">Turn on Developer Mode</h3>
   <ol>
-    <li>Find the IP address of your PC with <code>ip -4 address</code>. It usually starts with 192.168 or 10.</li>
-    <li>On the TV, open Apps and enter 1, 2, 3, 4, 5 on the remote. On Tizen 10, enter the code in Apps → App Settings.</li>
-    <li>Set Developer Mode to On, enter the IP address of the PC and select OK.</li>
-    <li>Restart the TV. Hold the power button of the remote until the logo shows, or disconnect the TV from power for 30 seconds. Standby is not a restart.</li>
-    <li>Find the IP address of the TV under Settings → General → Network → Network Status → IP Settings.</li>
+    <li>Run <code>ip -4 address</code> on your PC. Find its local IP address. It often starts with 192.168 or 10.</li>
+    <li>Open Apps on the TV. On Tizen 10, open App Settings inside Apps. Press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> <kbd>5</kbd> on the remote.</li>
+    <li>Set Developer Mode to On. Enter the IP address of your PC and select <kbd>OK</kbd>.</li>
+    <li>Restart the TV. Hold the power button until the logo appears or unplug the TV for 30 seconds. Standby does not restart the TV.</li>
+    <li>Find the TV address under Settings → General → Network → Network Status → IP Settings.</li>
   </ol>
-  <p>If the menu language of the TV goes from right to left, the TV can save the address in reverse order, for example 2.1.168.192. Set the menu language to English and enter the address again.</p>
+  <details><summary>Did the TV reverse the address?</summary><p>This can happen with a right-to-left menu language. Switch to English and enter the address again.</p></details>
 </section>
-
 <section class="wrap part" aria-labelledby="cli">
-  <h2 id="cli">Get the command line tool</h2>
-  <p>Download the program and make it executable:</p>
-  <pre tabindex="0" aria-label="Commands to download the tool"><code>curl -L -o tizenforge https://github.com/TizenForge/tizenforge/releases/latest/download/tizenforge-x86_64-linux
+  <h2 id="cli">Download the tool</h2>
+  <p>Run these commands in a Linux terminal on an x86_64 PC.</p>
+  <pre tabindex="0" aria-label="Download TizenForge for x86_64 Linux"><code>curl -L -o tizenforge https://github.com/TizenForge/tizenforge/releases/latest/download/tizenforge-x86_64-linux
 chmod +x tizenforge</code></pre>
-  <p>On an ARM PC, download <code>tizenforge-aarch64-linux</code>. The program needs no installation. Run it as <code>./tizenforge</code> in the folder with the file.</p>
-  <p>The first command that you run asks for the IP address of the TV and saves it.</p>
+  <details><summary>Do you use an ARM PC?</summary>
+    <p>On a 64-bit ARM PC, use these commands instead.</p>
+    <pre tabindex="0" aria-label="Download TizenForge for ARM Linux"><code>curl -L -o tizenforge https://github.com/TizenForge/tizenforge/releases/latest/download/tizenforge-aarch64-linux
+chmod +x tizenforge</code></pre>
+  </details>
+  <p>The tool needs no installation. Run it from the download folder. On first use, it asks for the TV address and saves it on your PC.</p>
 </section>
-
-<section class="wrap part" aria-labelledby="next">
-  <h2 id="next">Continue</h2>
-  <ul>
-    <li><a href="android.html#install">Install an Android app</a></li>
-    <li><a href="launcher.html#install">Set up the Launcher</a></li>
-    <li><a href="firewall.html#install">Install Firewall</a></li>
-    <li><a href="ssh.html#install">Install SSH</a></li>
-    <li><a href="developers.html#start">Write your own app</a></li>
-  </ul>
+<section class="wrap part" aria-labelledby="check">
+  <h2 id="check">Run the check</h2>
+  <p>Once you have <a href="#install">connected your PC</a> and <a href="#cli">downloaded the tool</a>, run this command. It needs no root.</p>
+  <pre tabindex="0" aria-label="Test the TV"><code>./tizenforge check</code></pre>
+  <p>The result is “Ready”, “Ready, with warnings” or “Not supported”. Read any warnings before you continue. If the connection fails, the tool suggests causes and fixes.</p>
+  <p><strong>Even “Ready” has limits.</strong> The standard check does not test the signing certificate or root. The result lists what it skipped. The TV can still refuse an app.</p>
+  <h3 id="next">Choose what to install</h3>
+  <p><a class="button" href="android.html#install">Install an Android app <svg class="mark" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+  <p>You can also <a href="index.html#more">choose another tool</a> or stop here.</p>
 </section>
-
 <section class="wrap part" aria-labelledby="remove">
-  <h2 id="remove">Undo this</h2>
-  <p>Open the same Developer Mode dialog on the TV, set Developer Mode to Off and restart the TV. Delete the file <code>tizenforge</code> and the folder <code>~/.config/tizenforge</code> on the PC.</p>
+  <h2 id="remove">Undo the connection</h2>
+  <p>If you installed apps and want to remove them, use their removal guides first.</p>
+  <p>Open the <a href="#dev">Developer Mode dialog</a> again. Set Developer Mode to Off and restart the TV. On your PC, delete the file <code>tizenforge</code> and the folder <code>~/.config/tizenforge</code>.</p>
 </section>
