@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up your TV · TizenForge</title>
+  <meta name="description" content="Use the TizenForge CLI to set up a Samsung TV, install Android apps and collect bug reports.">
+  <link rel="canonical" href="https://tizenforge.github.io/setup.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tizenforge.github.io/setup.html">
+  <meta property="og:title" content="Set up your TV · TizenForge">
+  <meta property="og:description" content="Run Android apps, customize the home screen and build native Rust apps for Samsung TVs.">
+  <meta property="og:image" content="https://tizenforge.github.io/assets/social.jpg?v=b15f3b6f">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Your TV, unlocked. Ferris, the orange Rust crab, waves from a TV screen.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f9f8f3">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/tizenforge.svg?v=47aea0e3">
+  <link rel="preload" href="assets/fonts/geist.woff2?v=19f9c925" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=48a1f6c4">
+  <script defer src="site.js?v=bf8a2c37"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 528 80">
+      <g transform="translate(-2 -15) scale(1.45)" fill="#F04B10"><path d="M9.5 14H39L27 29H31L43 14H47L35 29H39L51 14H54.5Q58 14 58 17.5V22Q58 25.5 54.5 25.5H53C42 25.5 37 36 44 43L49 48Q51 50.5 47.5 50.5H16.5Q13 50.5 15 48L20 43C27 36 22 25.5 11 25.5H9.5Q6 25.5 6 22V17.5Q6 14 9.5 14Z"/></g>
+      <g fill="currentColor" fill-rule="evenodd" transform="translate(101 5)">
+        <path transform="translate(0 0)" d="M0 4Q0 0 4 0H50V10Q50 14 46 14H33V50Q33 54 29 54H21Q17 54 17 50V14H4Q0 14 0 10Z"/>
+        <path transform="translate(53 0)" d="M0 4Q0 0 4 0H10Q14 0 14 4V8Q14 12 10 12H4Q0 12 0 8Z M0 16H14V50Q14 54 10 54H4Q0 54 0 50Z"/>
+        <path transform="translate(71 0)" d="M0 20Q0 16 4 16H35Q39 16 39 20V27L19 43H39V50Q39 54 35 54H4Q0 54 0 50V43L20 27H0Z"/>
+        <path transform="translate(114 0)" d="M13 16H28Q41 16 41 29V38H13V40Q13 44 17 44H40V50Q40 54 36 54H13Q0 54 0 41V29Q0 16 13 16Z M13 31H28V30Q28 25 24 25H17Q13 25 13 30Z"/>
+        <path transform="translate(159 0)" d="M0 20Q0 16 4 16H28Q41 16 41 29V50Q41 54 37 54H27V32Q27 28 23 28H14V54H4Q0 54 0 50Z"/>
+        <path transform="translate(206 0)" d="M0 12Q0 0 12 0H25L17 10H21L29 0H33L25 10H29L37 0H44V10Q44 14 40 14H15V22H40V31Q40 35 36 35H15V50Q15 54 11 54H4Q0 54 0 50Z"/>
+        <path transform="translate(252 0)" d="M13 16H29Q42 16 42 29V41Q42 54 29 54H13Q0 54 0 41V29Q0 16 13 16Z M14 31V39Q14 42 17 42H25Q28 42 28 39V31Q28 28 25 28H17Q14 28 14 31Z"/>
+        <path transform="translate(298 0)" d="M0 29Q0 16 13 16H29V25Q29 28 26 28H18Q14 28 14 32V54H4Q0 54 0 50Z"/>
+        <path transform="translate(330 0)" d="M13 16H38Q42 16 42 20V55Q42 69 28 69H7Q3 69 3 65V58H24Q28 58 28 54V52H13Q0 52 0 39V29Q0 16 13 16Z M14 31V38Q14 41 17 41H28V27H18Q14 27 14 31Z"/>
+        <path transform="translate(376 0)" d="M13 16H28Q41 16 41 29V38H13V40Q13 44 17 44H40V50Q40 54 36 54H13Q0 54 0 41V29Q0 16 13 16Z M13 31H28V30Q28 25 24 25H17Q13 25 13 30Z"/>
+      </g>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="./"><svg class="logo" role="img" aria-label="TizenForge"><use href="#logo"/></svg></a>
+      <button type="button" class="menu" hidden aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+      <nav id="nav" aria-label="Main">
+        <a href="./#projects">Apps</a>
+        <a href="./#start">Get started</a>
+        <a href="./#developers">Developers</a>
+        <a href="./#faq">FAQ</a>
+        <a class="source" href="https://github.com/TizenForge"><svg aria-hidden="true"><use href="#code"/></svg>Source code<svg aria-hidden="true"><use href="#out"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="guide">
+    <div class="wrap">
+      <div class="eyebrow">Guide</div>
+      <h1>Set up your TV</h1>
+      <p class="lead">Connect a Linux PC to your Samsung TV, install TizenForge with one command, and add Android apps.</p>
+
+      <section aria-labelledby="works">
+        <h2 id="works">Before you start</h2>
+        <p>We tested TizenForge on one TV: a Samsung S90C with Tizen 7.0 and firmware <span class="nowrap">T-PTMCDEUC-2000.2</span>. We did not test other models or Tizen versions. The setup checks each step, so on a TV that does not work it stops at a clear step, and you can roll back. Find your model and software version under Settings → Support → About This TV.</p>
+        <p>Newer firmware can need a different root method. The <a href="https://github.com/TizenForge/loader/blob/main/docs/root/vetro.md">root backends of the loader</a> and the <a href="https://github.com/TizenForge/loader/blob/main/docs/root/physmap.md#preview-status">physmap method</a> tell which firmware each method supports.</p>
+        <ul>
+          <li>You need a PC with Linux on x86_64 or aarch64. Windows and macOS are not supported.</li>
+          <li>The PC and the TV must be on the same network.</li>
+          <li>Android apps must include 32-bit ARM code. The runtime is Android 12 on armv7, so an app with only 64-bit native libraries cannot run.</li>
+          <li>Google Play and apps that need Google Play Services do not work. Functions such as Google login, Google Cast, purchases and push messages fail.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="dev">
+        <h2 id="dev"><span>1</span>Turn on Developer Mode</h2>
+        <p>Find the IP address of your PC with <code>ip -4 address</code>. It usually starts with 192.168 or 10. The TV and the PC must be on the same network. A guest network or a VPN often blocks the connection.</p>
+        <p>On the TV, open Apps and enter 1, 2, 3, 4, 5 on the remote. On Tizen 10, enter the code in Apps → App Settings. Turn on Developer Mode and enter the IP address of the PC.</p>
+        <p>Find the IP address of the TV under Settings → General → Network → Network Status → IP Settings. Then restart the TV fully. Hold the power button of the remote until the logo shows, or disconnect the TV from power for 30 seconds. Standby is not a restart.</p>
+        <ul>
+          <li>If the menu language of the TV is written from right to left, the TV can save the address in reverse order, for example 2.1.168.192. Set the menu language to English and enter the address again.</li>
+          <li>If another tool, for example Vetro, set the Host PC IP to 127.0.0.1, change it to the address of your PC and restart the TV.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="get">
+        <h2 id="get"><span>2</span>Get the TizenForge CLI</h2>
+        <p>From the <a href="https://github.com/TizenForge/tizenforge/releases/latest">latest TizenForge CLI release</a>, download <code>tizenforge-x86_64-linux</code>, or <code>tizenforge-aarch64-linux</code> for an ARM PC. Rename the file and make it executable:</p>
+        <pre><code>mv tizenforge-x86_64-linux tizenforge
+chmod +x tizenforge
+./tizenforge --help</code></pre>
+      </section>
+
+      <section aria-labelledby="setup">
+        <h2 id="setup"><span>3</span>Set up the TV</h2>
+        <p>Run the setup with the IP address of the TV:</p>
+        <pre><code>./tizenforge setup 192.0.2.50</code></pre>
+        <p>The setup first checks the connection. If the TV does not accept your PC, the setup shows what to change, and you can try again.</p>
+        <p>Then it offers the optional packages: Firewall, SSH with Python 3 and strace, HDMI Passthrough, USB Ethernet, the Android runtime and Retro. We did not test HDMI Passthrough with a receiver or USB Ethernet with an adapter. Type the numbers of the packages that you want. For Android apps, choose the Android runtime. The setup shows all steps and asks before it starts.</p>
+        <p>The setup installs TizenForge System and Launcher, makes the Launcher your home screen, and installs your optional packages. It checks each step on the TV. When a step fails, you can try again, continue, stop or roll back. To add packages later, run the setup again.</p>
+        <p>The CLI saves the address in <code>~/.config/tizenforge/host</code>, so the other commands do not need it. If you installed SSH, this command opens a shell on the TV:</p>
+        <pre><code>./tizenforge ssh</code></pre>
+      </section>
+
+      <section aria-labelledby="apps">
+        <h2 id="apps"><span>4</span>Add Android apps</h2>
+        <p>Android apps need the Android runtime. If you did not choose it in step 3, install it first:</p>
+        <pre><code>./tizenforge setup --with atl</code></pre>
+        <p>Download the APK file from the website or the GitHub releases of the developer, for example of Kodi, VLC or SmartTube. When there are several files, choose the armeabi-v7a file, which is for 32-bit ARM. Then install it from your PC. The CLI copies the file to the TV, TizenForge System installs it, and the command shows the package ID of the app.</p>
+        <pre><code>./tizenforge install app.apk</code></pre>
+        <p>For an app that is only on Google Play, use APKMirror, which checks the signature of the developer.</p>
+        <p>Apps that need Google Play Services do not work, as <a href="#works">Before you start</a> explains.</p>
+        <p>An app that you install this way does not update itself, unless it has its own updater. To update it, download the new file and install it again.</p>
+        <p>For open-source apps, download the F-Droid APK from <a href="https://f-droid.org/">f-droid.org</a> and install it on the TV:</p>
+        <pre><code>./tizenforge install F-Droid.apk</code></pre>
+        <p>F-Droid then installs and updates its apps from the TV.</p>
+        <p>Aptoide also works, but its files can be old.</p>
+      </section>
+
+      <section aria-labelledby="remove">
+        <h2 id="remove">Remove an Android app</h2>
+        <p>In the Library of the Launcher, hold OK on the app and choose Uninstall. The TV asks you before it removes the app. From your PC, you can also use the package ID of the app. <code>./tizenforge reset --dry-run</code> lists these IDs and changes nothing. The ID is the Android package name, for example <code>org.smarttube.stable</code> for SmartTube.</p>
+        <pre><code>./tizenforge uninstall org.smarttube.stable</code></pre>
+      </section>
+
+      <section aria-labelledby="recover">
+        <h2 id="recover">If the Launcher does not start</h2>
+        <p>The TV does not stay without a home screen. If the Launcher does not start when you turn on the TV, Samsung Home opens. If the Launcher stops three times in a row, each time in less than a minute, Samsung Home becomes the home screen.</p>
+        <p>To use the Launcher again, open it from the apps of Samsung Home. Then go to Settings → System and turn on Default Home. The TV asks you before the change.</p>
+      </section>
+
+      <section aria-labelledby="back">
+        <h2 id="back">Go back to Samsung Home</h2>
+        <p>This command makes Samsung Home your home screen again and removes what the setup installed:</p>
+        <pre><code>./tizenforge setup --remove</code></pre>
+        <p>If Firewall was on, restart the TV after this command. The firewall rules stay active until the restart.</p>
+        <p>To remove every TizenForge change, also after a setup from another PC, use <code>reset</code>. It asks before it removes your Android apps. <code>--dry-run</code> shows the list first.</p>
+        <pre><code>./tizenforge reset</code></pre>
+      </section>
+
+      <section aria-labelledby="bug">
+        <h2 id="bug">Report a bug</h2>
+        <p>This command writes a report file without your addresses and other personal values:</p>
+        <pre><code>./tizenforge report</code></pre>
+        <p>Read the file, then attach it to a <a href="https://github.com/TizenForge/tizenforge/issues">new issue</a>.</p>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <svg class="logo" role="img" aria-label="TizenForge"><use href="#logo"/></svg>
+      <p class="credit">TizenForge is an independent project. Samsung, Google and The Linux Foundation do not make, approve or support it. Samsung is a trademark of Samsung Electronics Co., Ltd. Tizen is a trademark of The Linux Foundation. Android and Google Play are trademarks of Google LLC. Other names are trademarks of their owners.</p>
+      <a href="#top">Back to top <svg aria-hidden="true" class="up"><use href="#arrow"/></svg></a>
+      <p class="credit">The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons 3.0 Attribution License</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
