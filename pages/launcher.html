@@ -14,7 +14,7 @@ changes: Launcher becomes your Home app. Samsung services still run. Samsung Hom
   <p><a href="connect.html">Connect your Linux PC and check the TV</a>. Install Launcher, then set it as your Home app.</p>
   <pre tabindex="0" aria-label="Install Launcher and select it as Home"><code>./tizenforge install launcher
 ./tizenforge home set io.github.tizenforge.launcher</code></pre>
-  <p>On our TV, the change to Launcher and back to Samsung Home worked without root. We have not yet tested a restart of a TV that has only Launcher. You can <a href="#remove">restore Samsung Home</a> from your PC.</p>
+  <p>On our TV, this works without root and without the full setup. Launcher also opens by itself after a restart of the TV. You can <a href="#remove">restore Samsung Home</a> from your PC.</p>
   <p>Pressing <kbd>Home</kbd> now opens Launcher. It removes nothing from Samsung. Only <a href="firewall.html">Firewall</a> can block network access for Samsung services.</p>
 </section>
 <section class="wrap part" aria-labelledby="what">
@@ -26,7 +26,7 @@ changes: Launcher becomes your Home app. Samsung services still run. Samsung Hom
 <section class="wrap part" aria-labelledby="limits">
   <h2 id="limits">What does not work</h2>
   <p>Launcher cannot display the Samsung source list. Open the Library to find connected HDMI inputs.</p>
-  <p>Launcher alone cannot uninstall apps, and it does not come back by itself after a failure. The <a href="setup.html">full setup</a> adds both, and it needs root.</p>
+  <p>Launcher alone cannot uninstall apps, so its menu does not show Uninstall. If Launcher stops, press <kbd>Home</kbd> to open it again. The <a href="setup.html">full setup</a> adds Uninstall and opens Launcher again by itself. It needs root.</p>
 </section>
 <section class="wrap part" aria-labelledby="remove">
   <h2 id="remove">Restore Samsung Home</h2>
