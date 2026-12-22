@@ -77,10 +77,15 @@
 
       <section aria-labelledby="ssh">
         <h2 id="ssh"><span>2</span>Install SSH</h2>
-        <p>TizenForge SSH gives you a shell and file transfer over SFTP. The CLI also copies your public key to the TV, because SSH accepts no password.</p>
+        <p>TizenForge SSH gives you a shell and file transfer over SFTP. It accepts SSH keys and no password. If your PC has no key, make one with <code>ssh-keygen</code>.</p>
         <pre><code>./tizenforge install ssh --root</code></pre>
-        <p>Then open a shell on the TV:</p>
-        <pre><code>./tizenforge ssh</code></pre>
+        <p>Then connect your PC:</p>
+        <ol>
+          <li>Open the SSH app on the TV and select <b>Add a computer</b>. The TV shows a code with six digits.</li>
+          <li>Run <code>./tizenforge ssh</code> on your PC and type the code.</li>
+          <li>Type a name for your PC. The TV saves its key, and the shell opens.</li>
+        </ol>
+        <p>The next connection needs no code. The SSH app also removes computers and turns SSH off.</p>
         <p>Each SSH session has root access. Use SSH only on a network that you trust.</p>
       </section>
 
@@ -105,9 +110,9 @@
 
       <section aria-labelledby="remove">
         <h2 id="remove">Remove SSH or Firewall</h2>
-        <pre><code>./tizenforge uninstall io.github.tizenforge.sshd --root</code></pre>
+        <pre><code>./tizenforge uninstall io.github.tizenforge.sshd</code></pre>
         <pre><code>./tizenforge uninstall io.github.tizenforge.firewall --root</code></pre>
-        <p>This deletes the settings and the SSH keys of the package on the TV. If filtering was on, restart the TV after you remove Firewall. The rules stay active until the restart.</p>
+        <p>Only Firewall needs root for this, because it can change the WiFi settings of the TV. The removal deletes the settings and the SSH keys of the package on the TV. If filtering was on, restart the TV after you remove Firewall. The rules stay active until the restart.</p>
       </section>
     </div>
   </main>
