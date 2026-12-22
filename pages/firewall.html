@@ -25,11 +25,11 @@ changes: You need root to install, run and remove Firewall. It adds one package.
   </ol>
   <pre tabindex="0" aria-label="Check the TV including root access"><code>./tizenforge check --root</code></pre>
   <ol start="3">
-    <li>If the TV supports root, install Firewall with root access.</li>
+    <li>Install Firewall only if the root check succeeds. If only root fails, you can still try <a href="android.html">Android apps</a>.</li>
   </ol>
-  <pre tabindex="0" aria-label="Command to install Firewall"><code>./tizenforge install firewall --root</code></pre>
+  <pre tabindex="0" aria-label="Command to install Firewall"><code>./tizenforge install firewall</code></pre>
   <ol start="4">
-    <li>Choose whether Firewall starts with the TV. If you choose no, it stays off after each restart.</li>
+    <li>On a new install, answer <kbd>y</kbd> to allow root and start the service with the TV. Answer <kbd>n</kbd> to cancel without installing anything.</li>
     <li>Open Firewall on the TV and select Turn on.</li>
   </ol>
 </section>

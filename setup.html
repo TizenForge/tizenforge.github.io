@@ -84,7 +84,7 @@
   <figure class="tv"><img src="assets/tv/system-1600.webp?v=229e9d56" srcset="assets/tv/system-800.webp?v=c121eb81 800w, assets/tv/system-1600.webp?v=229e9d56 1600w" sizes="(min-width: 961px) 50vw, 94vw" width="1600" height="900" fetchpriority="high" alt="The TizenForge app shows Launcher as Your Home app. Startup has switches for System Services, Firewall and SSH."></figure>
 </section>
 <div class="wrap facts">
-  <p><span class="tag">Needs root</span> Launcher becomes your Home app. System and Startup run with the TV. Nothing from Samsung is removed.</p>
+  <p><span class="tag">Needs root</span> Startup becomes the Home app and opens Launcher. System starts your services. Nothing from Samsung is removed.</p>
   <a href="#limits">What does not work</a>
 </div>
 <section class="wrap part" aria-labelledby="what">
@@ -99,7 +99,7 @@
   <p>We tested only the Samsung S90C with Tizen 7.0 and firmware <code>T-PTMCDEUC-2000.2</code>. A TV update can change what works.</p>
   <p><a href="connect.html">Connect your Linux PC</a>. Add <code>--root</code> to the check to test root access. Even “Ready” leaves the signing certificate untested.</p>
   <pre tabindex="0" aria-label="Check the TV including root access"><code>./tizenforge check --root</code></pre>
-  <p>If the TV supports root, start setup to check the connection and choose your options.</p>
+  <p>Start setup only if the root check succeeds. If only root fails, you can still try <a href="android.html">Android apps</a>.</p>
   <pre tabindex="0" aria-label="Start the full setup"><code>./tizenforge setup</code></pre>
   <p>You can add the Android runtime, <a href="firewall.html">Firewall</a> and <a href="ssh.html">SSH</a>. Review the steps before you confirm. Setup checks each step. If one fails, you can retry, continue, stop or undo all steps.</p>
   <p>Run setup again to add options later. You can also <a href="#remove">undo everything</a>.</p>
@@ -117,7 +117,7 @@
 </section>
 <section class="wrap part" aria-labelledby="remove">
   <h2 id="remove">Undo the setup</h2>
-  <p>This command restores Samsung Home and removes what setup installed.</p>
+  <p>On the PC you used for setup, restore your previous Home app and remove the packages setup added. If that Home app is gone, the TV returns to Samsung Home.</p>
   <pre tabindex="0" aria-label="Undo the full setup"><code>./tizenforge setup --remove</code></pre>
   <p>If Firewall was on, restart the TV. Its rules stay active until then.</p>
   <details><summary>Remove all TizenForge changes</summary>
@@ -127,7 +127,7 @@
 </section>
 <section class="wrap part" aria-labelledby="source">
   <h2 id="source">Source code</h2>
-  <p>Explore <a href="https://github.com/TizenForge/system">System</a> and the <a href="https://github.com/TizenForge/tizenforge">TizenForge CLI</a>. The root methods build on <a href="https://github.com/andrearicci93/vetro">vetro</a>, <a href="https://github.com/chris-ritsen/samsung-tv-root">samsung-tv-root</a> and <a href="https://github.com/geckods/samsung-tizen-debug-root">samsung-tizen-debug-root</a>.</p>
+  <p>Explore <a href="https://github.com/TizenForge/system">System</a> and the <a href="https://github.com/TizenForge/tizenforge">TizenForge CLI</a>.</p>
 </section>
 </main>
 <footer>

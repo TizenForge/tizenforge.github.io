@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Write a native app for a Samsung TV in Rust - TizenForge</title>
-<meta name="description" content="Build a native TV app in Rust. One command starts it on the TV and returns a log, an exit code and a screenshot to your terminal.">
+<meta name="description" content="Build a native TV app in Rust. Start with a window that responds to the remote. Press OK to test input and Back to quit.">
 <link rel="canonical" href="https://tizenforge.github.io/developers.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tizenforge.github.io/developers.html">
 <meta property="og:title" content="Write a native app for a Samsung TV in Rust - TizenForge">
-<meta property="og:description" content="Build a native TV app in Rust. One command starts it on the TV and returns a log, an exit code and a screenshot to your terminal.">
+<meta property="og:description" content="Build a native TV app in Rust. Start with a window that responds to the remote. Press OK to test input and Back to quit.">
 <meta property="og:image" content="https://tizenforge.github.io/assets/social.jpg?v=eaa9a59e">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -75,7 +75,7 @@
 <section class="intro wrap">
   <div>
     <h1>Write your own TV app</h1>
-    <p class="lead">Build a native TV app in Rust. One command starts it on the TV and returns a log, an exit code and a screenshot to your terminal.</p>
+    <p class="lead">Build a native TV app in Rust. Start with a window that responds to the remote. Press OK to test input and Back to quit.</p>
     <div class="actions">
       <a class="button" href="#install">Start an app <svg class="mark" aria-hidden="true"><use href="#arrow"/></svg></a>
       <a class="plain" href="#remove"><svg class="mark" aria-hidden="true"><use href="#undo"/></svg>Remove an app</a>
@@ -84,7 +84,7 @@
   <figure class="tv"><img src="assets/tv/developers-1600.webp?v=20babec8" srcset="assets/tv/developers-800.webp?v=e21258f5 800w, assets/tv/developers-1600.webp?v=20babec8 1600w" sizes="(min-width: 961px) 50vw, 94vw" width="1600" height="900" fetchpriority="high" alt="The example app says Hello from TizenForge. It reports three presses of OK and asks you to press Back to quit."></figure>
 </section>
 <div class="wrap facts">
-  <p><span class="tag">No root for windowed apps</span> The Rust SDK installs only your app. Full logs and services that start with the TV need root.</p>
+  <p><span class="tag">No root for windowed apps</span> The Rust SDK installs only your app. Logs, screenshots and services that start with the TV need root.</p>
   <a href="#limits">What does not work</a>
 </div>
 <section class="wrap part" aria-labelledby="what">
@@ -106,7 +106,7 @@ nix flake init -t git+https://github.com/TizenForge/platform.git#slint</code></p
     <li>Build the app and start it on the TV. If the tool is outside your search path, use its full path.</li>
   </ol>
   <pre tabindex="0" aria-label="Command to run the app on the TV"><code>tizenforge run .</code></pre>
-  <p>With <code>--dev</code>, the next builds are faster. With <code>--keys down,screenshot,back</code>, the tool presses keys of the remote and saves a screenshot. With <code>--root</code>, it also reads the logs of the TV.</p>
+  <p>A normal run installs and starts your app. Add <code>--dev</code> for faster builds. To read logs, get the exit code or send remote keys, you need root. For example, <code>tizenforge run --root . --keys down,screenshot,back</code> also saves a screenshot.</p>
 </section>
 
 <section class="wrap part" aria-labelledby="parts">
@@ -132,7 +132,7 @@ nix flake init -t git+https://github.com/TizenForge/platform.git#slint</code></p
 <section class="wrap part" aria-labelledby="remove">
   <h2 id="remove">Remove an app</h2>
   <p>Replace the example package name with the name of your app.</p>
-  <pre tabindex="0" aria-label="Command to remove your app"><code>tizenforge uninstall org.example.hello</code></pre>
+  <pre tabindex="0" aria-label="Command to remove your app"><code>tizenforge uninstall org.example.slint</code></pre>
 </section>
 </main>
 <footer>

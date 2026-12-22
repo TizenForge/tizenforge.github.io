@@ -102,7 +102,8 @@
 </section>
 <section class="wrap part" aria-labelledby="cli">
   <h2 id="cli">Download the tool</h2>
-  <p>Run these commands in a Linux terminal on an x86_64 PC.</p>
+  <p><strong>Check your version.</strong> The 0.1.0 release predates the check and install prompts in these guides. If <code>./tizenforge --help</code> does not list <code>check</code>, follow the <a href="https://github.com/TizenForge/tizenforge#getting-started">development build instructions</a> or use the guide for your release.</p>
+  <p>To get the latest release on an x86_64 PC, run these commands in a Linux terminal.</p>
   <pre tabindex="0" aria-label="Download TizenForge for x86_64 Linux"><code>curl -L -o tizenforge https://github.com/TizenForge/tizenforge/releases/latest/download/tizenforge-x86_64-linux
 chmod +x tizenforge</code></pre>
   <details><summary>Do you use an ARM PC?</summary>
@@ -118,6 +119,9 @@ chmod +x tizenforge</code></pre>
   <pre tabindex="0" aria-label="Test the TV"><code>./tizenforge check</code></pre>
   <p>The result is “Ready”, “Ready, with warnings” or “Not supported”. Read any warnings before you continue. If the connection fails, the tool suggests causes and fixes.</p>
   <p><strong>Even “Ready” has limits.</strong> The standard check does not test the signing certificate or root. The result lists what it skipped. The TV can still refuse an app.</p>
+  <details><summary>What if only the root check fails?</summary>
+    <p>The guides for SSH, Firewall and full setup include an extra root test. If only that test fails, the command returns exit code 1. You can still try an Android app. The extra test still cannot check the certificate.</p>
+  </details>
   <h3 id="next">Choose what to install</h3>
   <p><a class="button" href="android.html#install">Install an Android app <svg class="mark" aria-hidden="true"><use href="#arrow"/></svg></a></p>
   <p>You can also <a href="index.html#more">choose another tool</a> or stop here.</p>

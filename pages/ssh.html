@@ -24,11 +24,11 @@ changes: SSH adds one package and opens port 22 on your network. Every session h
   </ol>
   <pre tabindex="0" aria-label="Check the TV including root access"><code>./tizenforge check --root</code></pre>
   <ol start="3">
-    <li>If the TV supports root, install SSH with root access.</li>
+    <li>Install SSH only if the root check succeeds. If only root fails, you can still try <a href="android.html">Android apps</a>.</li>
   </ol>
-  <pre tabindex="0" aria-label="Command to install SSH"><code>./tizenforge install ssh --root</code></pre>
+  <pre tabindex="0" aria-label="Command to install SSH"><code>./tizenforge install ssh</code></pre>
   <ol start="4">
-    <li>Choose whether SSH starts with the TV. If you choose no, it stays off after a restart.</li>
+    <li>On a new install, answer <kbd>y</kbd> to allow root and start the service with the TV. Answer <kbd>n</kbd> to cancel without installing anything.</li>
   </ol>
   <h3>Add a computer</h3>
   <ol>

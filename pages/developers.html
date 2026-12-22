@@ -1,5 +1,5 @@
 title: Write a native app for a Samsung TV in Rust - TizenForge
-description: Build a native TV app in Rust. One command starts it on the TV and returns a log, an exit code and a screenshot to your terminal.
+description: Build a native TV app in Rust. Start with a window that responds to the remote. Press OK to test input and Back to quit.
 heading: Write your own TV app
 first: install
 action: Start an app
@@ -7,7 +7,7 @@ undo: Remove an app
 image: developers
 alt: The example app says Hello from TizenForge. It reports three presses of OK and asks you to press Back to quit.
 root: No root for windowed apps
-changes: The Rust SDK installs only your app. Full logs and services that start with the TV need root.
+changes: The Rust SDK installs only your app. Logs, screenshots and services that start with the TV need root.
 ---
 <section class="wrap part" aria-labelledby="what">
   <h2 id="what">The Rust SDK</h2>
@@ -28,7 +28,7 @@ nix flake init -t git+https://github.com/TizenForge/platform.git#slint</code></p
     <li>Build the app and start it on the TV. If the tool is outside your search path, use its full path.</li>
   </ol>
   <pre tabindex="0" aria-label="Command to run the app on the TV"><code>tizenforge run .</code></pre>
-  <p>With <code>--dev</code>, the next builds are faster. With <code>--keys down,screenshot,back</code>, the tool presses keys of the remote and saves a screenshot. With <code>--root</code>, it also reads the logs of the TV.</p>
+  <p>A normal run installs and starts your app. Add <code>--dev</code> for faster builds. To read logs, get the exit code or send remote keys, you need root. For example, <code>tizenforge run --root . --keys down,screenshot,back</code> also saves a screenshot.</p>
 </section>
 
 <section class="wrap part" aria-labelledby="parts">
@@ -54,5 +54,5 @@ nix flake init -t git+https://github.com/TizenForge/platform.git#slint</code></p
 <section class="wrap part" aria-labelledby="remove">
   <h2 id="remove">Remove an app</h2>
   <p>Replace the example package name with the name of your app.</p>
-  <pre tabindex="0" aria-label="Command to remove your app"><code>tizenforge uninstall org.example.hello</code></pre>
+  <pre tabindex="0" aria-label="Command to remove your app"><code>tizenforge uninstall org.example.slint</code></pre>
 </section>
