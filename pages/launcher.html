@@ -11,9 +11,10 @@ changes: Launcher becomes your Home app. Samsung services still run. Samsung Hom
 ---
 <section class="wrap part" aria-labelledby="install">
   <h2 id="install">Install Launcher</h2>
-  <p><a href="connect.html">Connect your Linux PC and check the TV</a>. Install Launcher, then set it as your Home app.</p>
-  <pre tabindex="0" aria-label="Install Launcher and select it as Home"><code>./tizenforge install launcher
-./tizenforge home set io.github.tizenforge.launcher</code></pre>
+  <p><a href="connect.html">Connect your Linux PC and check the TV</a>. Then install Launcher:</p>
+  <pre tabindex="0" aria-label="Install Launcher"><code>./tizenforge install launcher</code></pre>
+  <p>The tool asks if you want to use Launcher as your home screen. You can also change this later:</p>
+  <pre tabindex="0" aria-label="Select Launcher as Home later"><code>./tizenforge home set io.github.tizenforge.launcher</code></pre>
   <p>On our TV, this works without root and without the full setup. Launcher also opens by itself after a restart of the TV. You can <a href="#remove">restore Samsung Home</a> from your PC.</p>
   <p>Pressing <kbd>Home</kbd> now opens Launcher. It removes nothing from Samsung. Only <a href="firewall.html">Firewall</a> can block network access for Samsung services.</p>
 </section>
