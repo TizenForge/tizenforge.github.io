@@ -1,0 +1,67 @@
+title: SSH on a Samsung TV - TizenForge
+description: Open a shell on your Samsung TV and copy files over SFTP. To connect a PC, type the six-digit code from the TV.
+---
+<section class="hero wrap">
+  <p class="root">Needs root</p>
+  <h1>A shell on your TV</h1>
+  <p class="lead">Connect to the TV from your PC with SSH, as you do with a server. You can run commands, copy files with SFTP and add Python.</p>
+  <p class="actions"><a class="button" href="#install">Install SSH</a> <a href="#limits">What does not work</a></p>
+</section>
+<div class="wrap">
+  <tv-picture name="ssh" alt="The SSH app. On the left is the command that you type on your PC: ssh root@192.0.2.20. On the right is a list with three example computers, laptop, workstation and build-server, and the button to add a computer. A switch at the top is on." caption="The picture shows example data." first>
+  <dl class="facts">
+    <div><dt>Root</dt><dd>Yes, to install it and to run it. Each SSH session has root access.</dd></div>
+    <div><dt>Changes on the TV</dt><dd>It installs one package and opens port 22 in your network. Samsung Home stays.</dd></div>
+    <div><dt>To remove it</dt><dd>One command, without root.</dd></div>
+    <div><dt>Tested on</dt><dd>Samsung S90C with Tizen 7.0.</dd></div>
+  </dl>
+</div>
+
+<section class="wrap part" aria-labelledby="what">
+  <h2 id="what">What it does</h2>
+  <p>The SSH app on the TV shows the command for your PC and the computers that can connect. You can end a connection, remove a computer or turn SSH off.</p>
+  <p>There is no password. Each computer uses its own SSH key, and it needs a code from the TV the first time. So only a person who sees the TV can add a computer.</p>
+  <tv-picture name="ssh-code" alt="The code to add a computer: 482 917 in large orange digits. The text above says: Type this code on your computer.">
+</section>
+
+<section class="wrap part" aria-labelledby="install">
+  <h2 id="install">Install SSH</h2>
+  <ol>
+    <li><a href="connect.html">Connect your PC to the TV</a>. You do this one time.</li>
+    <li>Install the package. <code>--root</code> allows the tool to use root for this command:</li>
+  </ol>
+  <pre tabindex="0" aria-label="Command to install SSH"><code>./tizenforge install ssh --root</code></pre>
+  <ol start="3">
+    <li>The tool asks if SSH starts with the TV. Without this, SSH is off after a restart.</li>
+  </ol>
+  <h3>Add your PC</h3>
+  <ol>
+    <li>Open SSH on the TV and select Add a computer. The TV shows a code with six digits.</li>
+    <li>Connect from your PC and type the code:</li>
+  </ol>
+  <pre tabindex="0" aria-label="Command to connect to the TV"><code>./tizenforge ssh</code></pre>
+  <ol start="3">
+    <li>Type a name for your PC. The TV saves its key, and the shell opens.</li>
+  </ol>
+  <p>The next connection needs no code. If your PC has no SSH key, make one with <code>ssh-keygen</code>.</p>
+</section>
+
+<section class="wrap part" aria-labelledby="limits">
+  <h2 id="limits">What does not work</h2>
+  <ul>
+    <li>The TV refuses programs without a signature from Samsung. Put <code>unsigned</code> before the command to run your own program, for example <code>unsigned ./my-program</code>.</li>
+    <li>After a restart, SSH starts about 30 seconds later without the <a href="launcher.html#install">full setup</a>.</li>
+    <li>Root can damage the TV software. Use SSH only in a network that you trust, and change system files only when you know what they do.</li>
+  </ul>
+</section>
+
+<section class="wrap part" aria-labelledby="remove">
+  <h2 id="remove">Remove SSH</h2>
+  <pre tabindex="0" aria-label="Command to remove SSH"><code>./tizenforge uninstall io.github.tizenforge.sshd</code></pre>
+  <p>This also deletes the list of your computers.</p>
+</section>
+
+<section class="wrap part" aria-labelledby="source">
+  <h2 id="source">Source code</h2>
+  <p><a href="https://github.com/TizenForge/sshd">SSH on GitHub</a>. Its README also describes the Python and strace packages.</p>
+</section>

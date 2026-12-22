@@ -1,0 +1,59 @@
+title: Firewall for a Samsung TV - TizenForge
+description: Choose which apps on your Samsung TV can use the network. The TV stays connected, and it asks you about each new app.
+---
+<section class="hero wrap">
+  <p class="root">Needs root</p>
+  <h1>Choose which apps are online</h1>
+  <p class="lead">Your TV stays on your network, but only the apps that you allow can send data. You decide on the TV, with the remote.</p>
+  <p class="actions"><a class="button" href="#install">Install Firewall</a> <a href="#limits">What does not work</a></p>
+</section>
+<div class="wrap">
+  <tv-picture name="firewall" alt="The Firewall app. A line goes from each app to an orange wall. The lines of Jellyfin, Moonlight, NewPipe and SmartTube go through the wall, and they are online. The line of Aptoide TV stops at the wall with the text: tried to connect. Wholphin has the text: asks first." caption="The picture shows example data." first>
+  <dl class="facts">
+    <div><dt>Root</dt><dd>Yes, to install it, to run it and to remove it.</dd></div>
+    <div><dt>Changes on the TV</dt><dd>It installs one package. Firewall is off until you turn it on. Samsung Home stays.</dd></div>
+    <div><dt>To remove it</dt><dd>One command, with root.</dd></div>
+    <div><dt>Tested on</dt><dd>Samsung S90C with Tizen 7.0.</dd></div>
+  </dl>
+</div>
+
+<section class="wrap part" aria-labelledby="what">
+  <h2 id="what">What it does</h2>
+  <p>Each app is one line on the screen. The line goes through the wall when the app is online, and it stops at the wall when the app is blocked. Press OK to change it.</p>
+  <p>When a new app wants to connect, the TV asks: Block, Allow for 1 hour, or Allow. The list “Tried to connect” shows everything that tried to use the network without your permission.</p>
+  <p>Hold OK on an app for more choices. One rule can also be for a group of packages, for example all packages from Samsung.</p>
+  <tv-picture name="firewall-rule" alt="The rule for F-Droid with four choices: Allow, Allow for 1 hour, Block, and No own rule. Block has the check mark.">
+</section>
+
+<section class="wrap part" aria-labelledby="install">
+  <h2 id="install">Install Firewall</h2>
+  <ol>
+    <li><a href="connect.html">Connect your PC to the TV</a>. You do this one time.</li>
+    <li>Install the package. <code>--root</code> allows the tool to use root for this command:</li>
+  </ol>
+  <pre tabindex="0" aria-label="Command to install Firewall"><code>./tizenforge install firewall --root</code></pre>
+  <ol start="3">
+    <li>The tool asks if Firewall starts with the TV. Answer yes, or it is off after each restart.</li>
+    <li>Open Firewall on the TV and select Turn on.</li>
+  </ol>
+</section>
+
+<section class="wrap part" aria-labelledby="limits">
+  <h2 id="limits">What does not work</h2>
+  <ul>
+    <li>When Firewall is on, it blocks the packages from Samsung. The Samsung app store, the Samsung account and TV updates can then fail. You can allow them in the list “On the TV”.</li>
+    <li>It filters only data that leaves the TV. Another device in your network can still reach the TV.</li>
+    <li>After a restart, Firewall starts about 30 seconds later without the <a href="launcher.html#install">full setup</a>. It blocks nothing before that. An option in its settings keeps WiFi off until Firewall runs. This option is not for a network cable.</li>
+  </ul>
+</section>
+
+<section class="wrap part" aria-labelledby="remove">
+  <h2 id="remove">Remove Firewall</h2>
+  <pre tabindex="0" aria-label="Command to remove Firewall"><code>./tizenforge uninstall io.github.tizenforge.firewall --root</code></pre>
+  <p>This also deletes your rules. If Firewall was on, restart the TV after this. The rules stay active until the restart.</p>
+</section>
+
+<section class="wrap part" aria-labelledby="source">
+  <h2 id="source">Source code</h2>
+  <p><a href="https://github.com/TizenForge/firewall">Firewall on GitHub</a>, with all <a href="https://github.com/TizenForge/firewall/blob/main/docs/limits.md">limits</a> and the <a href="https://github.com/TizenForge/firewall/blob/main/docs/design.md">design</a>.</p>
+</section>

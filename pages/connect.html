@@ -1,0 +1,53 @@
+title: Connect your PC to a Samsung TV - TizenForge
+description: Turn on Developer Mode on a Samsung TV and get the TizenForge command line tool. You do this one time.
+---
+<section class="hero wrap">
+  <h1>Connect your PC to the TV</h1>
+  <p class="lead">You do this one time. After that, your PC can install apps on the TV. You need no root and no Samsung account for these steps.</p>
+</section>
+
+<section class="wrap part" aria-labelledby="need">
+  <h2 id="need">What you need</h2>
+  <ul>
+    <li>A Samsung TV with Tizen. We tested only the S90C with Tizen 7.0.</li>
+    <li>A PC with Linux, x86_64 or ARM. Windows and macOS are not supported.</li>
+    <li>The PC and the TV in the same network. A guest network or a VPN often blocks the connection.</li>
+  </ul>
+</section>
+
+<section class="wrap part" aria-labelledby="dev">
+  <h2 id="dev">Turn on Developer Mode</h2>
+  <ol>
+    <li>Find the IP address of your PC with <code>ip -4 address</code>. It usually starts with 192.168 or 10.</li>
+    <li>On the TV, open Apps and enter 1, 2, 3, 4, 5 on the remote. On Tizen 10, enter the code in Apps → App Settings.</li>
+    <li>Set Developer Mode to On, enter the IP address of the PC and select OK.</li>
+    <li>Restart the TV. Hold the power button of the remote until the logo shows, or disconnect the TV from power for 30 seconds. Standby is not a restart.</li>
+    <li>Find the IP address of the TV under Settings → General → Network → Network Status → IP Settings.</li>
+  </ol>
+  <p>If the menu language of the TV goes from right to left, the TV can save the address in reverse order, for example 2.1.168.192. Set the menu language to English and enter the address again.</p>
+</section>
+
+<section class="wrap part" aria-labelledby="cli">
+  <h2 id="cli">Get the command line tool</h2>
+  <p>Download the program and make it executable:</p>
+  <pre tabindex="0" aria-label="Commands to download the tool"><code>curl -L -o tizenforge https://github.com/TizenForge/tizenforge/releases/latest/download/tizenforge-x86_64-linux
+chmod +x tizenforge</code></pre>
+  <p>On an ARM PC, download <code>tizenforge-aarch64-linux</code>. The program needs no installation. Run it as <code>./tizenforge</code> in the folder with the file.</p>
+  <p>The first command that you run asks for the IP address of the TV and saves it.</p>
+</section>
+
+<section class="wrap part" aria-labelledby="next">
+  <h2 id="next">Continue</h2>
+  <ul>
+    <li><a href="android.html#install">Install an Android app</a></li>
+    <li><a href="launcher.html#install">Set up the Launcher</a></li>
+    <li><a href="firewall.html#install">Install Firewall</a></li>
+    <li><a href="ssh.html#install">Install SSH</a></li>
+    <li><a href="developers.html#start">Write your own app</a></li>
+  </ul>
+</section>
+
+<section class="wrap part" aria-labelledby="remove">
+  <h2 id="remove">Undo this</h2>
+  <p>Open the same Developer Mode dialog on the TV, set Developer Mode to Off and restart the TV. Delete the file <code>tizenforge</code> and the folder <code>~/.config/tizenforge</code> on the PC.</p>
+</section>

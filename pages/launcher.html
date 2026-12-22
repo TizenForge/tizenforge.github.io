@@ -1,0 +1,76 @@
+title: Launcher and the full setup for a Samsung TV - TizenForge
+description: A home screen for Samsung TVs with your apps, live TV and HDMI inputs, and the full TizenForge setup with one command.
+---
+<section class="hero wrap">
+  <p class="root">Needs root</p>
+  <h1>A home screen with only your apps</h1>
+  <p class="lead">The Launcher replaces Samsung Home. It shows the apps that you choose, on a picture that you choose. It has no ads and needs no internet connection.</p>
+  <p class="actions"><a class="button" href="#install">Set up the TV</a> <a href="#remove">Go back to Samsung Home</a></p>
+</section>
+<div class="wrap">
+  <tv-picture name="launcher" alt="The Launcher on the TV. A lake at night is the wallpaper. Above a row of five Android apps is a large clock with the date. SmartTube has a white frame, because it has the focus." first>
+  <dl class="facts">
+    <div><dt>Root</dt><dd>Yes, for the setup and for the service that starts the Launcher with the TV.</dd></div>
+    <div><dt>Changes on the TV</dt><dd>It installs System and Launcher, and the Launcher becomes the home screen. It also installs the options that you select.</dd></div>
+    <div><dt>To remove it</dt><dd>One command brings Samsung Home back.</dd></div>
+    <div><dt>Tested on</dt><dd>Samsung S90C with Tizen 7.0, firmware T-PTMCDEUC-2000.2.</dd></div>
+  </dl>
+</div>
+
+<section class="wrap part" aria-labelledby="what">
+  <h2 id="what">What it does</h2>
+  <p>Your favorite apps are in one row. Press Down for the Library with your other apps, live TV and the HDMI inputs with a connected device. Hold OK on an app to move it, hide it, put it in a folder or remove it from the TV.</p>
+  <p>The settings show each change at once on a small picture of your screen. You can choose one of 20 wallpapers or use your own pictures. You can also change the size of the tiles and the clock.</p>
+  <p>Press Home two times to see the apps that run. Hold Home for 3 seconds to open Samsung Home.</p>
+  <tv-picture name="launcher-settings" alt="The settings of the Launcher. On the right is the list with wallpaper, layout, favorites, tile size and clock. On the left is a small picture of the screen with the new wallpaper, a manta ray under water.">
+</section>
+
+<section class="wrap part" aria-labelledby="also">
+  <h2 id="also">What the setup adds</h2>
+  <ul>
+    <li>System starts the Launcher and your services with the TV. It also lets F-Droid, Aptoide TV and other Android apps install and update apps on the TV.</li>
+    <li>The TizenForge app selects the home screen, and it turns services and the time server on or off.</li>
+    <li>You can add the Android runtime, <a href="firewall.html">Firewall</a> and <a href="ssh.html">SSH</a> in the same setup.</li>
+  </ul>
+  <tv-picture name="system" alt="The TizenForge app. On the left are the home screen of the TV and the time server. On the right are three services that start with the TV, each with a switch.">
+</section>
+
+<section class="wrap part" aria-labelledby="install">
+  <h2 id="install">Set up the TV</h2>
+  <ol>
+    <li><a href="connect.html">Connect your PC to the TV</a>. You do this one time.</li>
+    <li>Start the setup:</li>
+  </ol>
+  <pre tabindex="0" aria-label="Command to set up the TV"><code>./tizenforge setup</code></pre>
+  <p>The setup checks the connection and asks which options you want. For Android apps, select the Android runtime. Then it shows all steps and asks before it starts.</p>
+  <p>It checks each step on the TV. When a step fails, you can try again, continue, stop or undo all steps. To add an option later, run the setup again.</p>
+  <h3>Get apps on the TV</h3>
+  <p>Install F-Droid from <a href="https://f-droid.org">f-droid.org</a> with your PC. After that, F-Droid installs and updates its apps on the TV itself.</p>
+  <pre tabindex="0" aria-label="Command to install F-Droid"><code>./tizenforge install F-Droid.apk</code></pre>
+</section>
+
+<section class="wrap part" aria-labelledby="limits">
+  <h2 id="limits">What does not work</h2>
+  <ul>
+    <li>Root works only on supported firmware. On other firmware, the setup stops before it changes the TV.</li>
+    <li>The Launcher cannot show the source list of Samsung. It shows the HDMI inputs in the Library instead.</li>
+    <li>An update of the TV software can change what works.</li>
+  </ul>
+  <h3>If the Launcher does not start</h3>
+  <p>The TV always has a home screen. If the Launcher does not start, Samsung Home opens. If the Launcher stops three times in a row soon after its start, Samsung Home becomes the home screen again.</p>
+  <p>To select the Launcher again, open it from the apps of Samsung Home, and go to Settings → System → Home app.</p>
+</section>
+
+<section class="wrap part" aria-labelledby="remove">
+  <h2 id="remove">Go back to Samsung Home</h2>
+  <p>This command selects Samsung Home and removes what the setup installed:</p>
+  <pre tabindex="0" aria-label="Command to undo the setup"><code>./tizenforge setup --remove</code></pre>
+  <p>If Firewall was on, restart the TV after this. Its rules stay active until the restart.</p>
+  <p>To remove each TizenForge change, also after a setup from another PC, use this command. It asks before it removes your Android apps.</p>
+  <pre tabindex="0" aria-label="Command to remove all TizenForge changes"><code>./tizenforge reset</code></pre>
+</section>
+
+<section class="wrap part" aria-labelledby="source">
+  <h2 id="source">Source code</h2>
+  <p><a href="https://github.com/TizenForge/launcher">Launcher</a> and <a href="https://github.com/TizenForge/system">System</a>. The root methods build on <a href="https://github.com/andrearicci93/vetro">vetro</a>, <a href="https://github.com/chris-ritsen/samsung-tv-root">samsung-tv-root</a> and <a href="https://github.com/geckods/samsung-tizen-debug-root">samsung-tizen-debug-root</a>.</p>
+</section>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSH on a Samsung TV - TizenForge</title>
+<meta name="description" content="Open a shell on your Samsung TV and copy files over SFTP. To connect a PC, type the six-digit code from the TV.">
+<link rel="canonical" href="https://tizenforge.github.io/ssh.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tizenforge.github.io/ssh.html">
+<meta property="og:title" content="SSH on a Samsung TV - TizenForge">
+<meta property="og:description" content="Open a shell on your Samsung TV and copy files over SFTP. To connect a PC, type the six-digit code from the TV.">
+<meta property="og:image" content="https://tizenforge.github.io/assets/social.jpg?v=b15f3b6f">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Make your Samsung TV yours. Below it is the TizenForge Launcher with a row of Android apps.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0D0F13" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F9F8F3" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/svg+xml" href="assets/icons/tizenforge.svg?v=47aea0e3">
+<link rel="preload" href="assets/fonts/lexend-deca.woff2?v=111d465e" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=8ba417cf">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 528 80">
+    <g transform="translate(-2 -15) scale(1.45)" fill="#FF591A"><path d="M9.5 14H39L27 29H31L43 14H47L35 29H39L51 14H54.5Q58 14 58 17.5V22Q58 25.5 54.5 25.5H53C42 25.5 37 36 44 43L49 48Q51 50.5 47.5 50.5H16.5Q13 50.5 15 48L20 43C27 36 22 25.5 11 25.5H9.5Q6 25.5 6 22V17.5Q6 14 9.5 14Z"/></g>
+    <g fill="currentColor" fill-rule="evenodd" transform="translate(101 5)">
+    <path transform="translate(0 0)" d="M0 4Q0 0 4 0H50V10Q50 14 46 14H33V50Q33 54 29 54H21Q17 54 17 50V14H4Q0 14 0 10Z"/>
+    <path transform="translate(53 0)" d="M0 4Q0 0 4 0H10Q14 0 14 4V8Q14 12 10 12H4Q0 12 0 8Z M0 16H14V50Q14 54 10 54H4Q0 54 0 50Z"/>
+    <path transform="translate(71 0)" d="M0 20Q0 16 4 16H35Q39 16 39 20V27L19 43H39V50Q39 54 35 54H4Q0 54 0 50V43L20 27H0Z"/>
+    <path transform="translate(114 0)" d="M13 16H28Q41 16 41 29V38H13V40Q13 44 17 44H40V50Q40 54 36 54H13Q0 54 0 41V29Q0 16 13 16Z M13 31H28V30Q28 25 24 25H17Q13 25 13 30Z"/>
+    <path transform="translate(159 0)" d="M0 20Q0 16 4 16H28Q41 16 41 29V50Q41 54 37 54H27V32Q27 28 23 28H14V54H4Q0 54 0 50Z"/>
+    <path transform="translate(206 0)" d="M0 12Q0 0 12 0H25L17 10H21L29 0H33L25 10H29L37 0H44V10Q44 14 40 14H15V22H40V31Q40 35 36 35H15V50Q15 54 11 54H4Q0 54 0 50Z"/>
+    <path transform="translate(252 0)" d="M13 16H29Q42 16 42 29V41Q42 54 29 54H13Q0 54 0 41V29Q0 16 13 16Z M14 31V39Q14 42 17 42H25Q28 42 28 39V31Q28 28 25 28H17Q14 28 14 31Z"/>
+    <path transform="translate(298 0)" d="M0 29Q0 16 13 16H29V25Q29 28 26 28H18Q14 28 14 32V54H4Q0 54 0 50Z"/>
+    <path transform="translate(330 0)" d="M13 16H38Q42 16 42 20V55Q42 69 28 69H7Q3 69 3 65V58H24Q28 58 28 54V52H13Q0 52 0 39V29Q0 16 13 16Z M14 31V38Q14 41 17 41H28V27H18Q14 27 14 31Z"/>
+    <path transform="translate(376 0)" d="M13 16H28Q41 16 41 29V38H13V40Q13 44 17 44H40V50Q40 54 36 54H13Q0 54 0 41V29Q0 16 13 16Z M13 31H28V30Q28 25 24 25H17Q13 25 13 30Z"/>
+    </g>
+    </symbol>
+</svg>
+<header class="wrap">
+  <a class="brand" href="./"><svg role="img" aria-label="TizenForge, home page"><use href="#logo"/></svg></a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="android.html">Android apps</a></li>
+      <li><a href="launcher.html">Launcher</a></li>
+      <li><a href="firewall.html">Firewall</a></li>
+      <li><a href="ssh.html" aria-current="page">SSH</a></li>
+      <li><a href="developers.html">Development</a></li>
+      <li><a href="extras.html">Extras</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<section class="hero wrap">
+  <p class="root">Needs root</p>
+  <h1>A shell on your TV</h1>
+  <p class="lead">Connect to the TV from your PC with SSH, as you do with a server. You can run commands, copy files with SFTP and add Python.</p>
+  <p class="actions"><a class="button" href="#install">Install SSH</a> <a href="#limits">What does not work</a></p>
+</section>
+<div class="wrap">
+  <figure class="tv"><img src="assets/tv/ssh-1600.webp?v=28951688" srcset="assets/tv/ssh-800.webp?v=774c1ab5 800w, assets/tv/ssh-1600.webp?v=28951688 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="900" fetchpriority="high" alt="The SSH app. On the left is the command that you type on your PC: ssh root@192.0.2.20. On the right is a list with three example computers, laptop, workstation and build-server, and the button to add a computer. A switch at the top is on."><figcaption>The picture shows example data.</figcaption></figure>
+  <dl class="facts">
+    <div><dt>Root</dt><dd>Yes, to install it and to run it. Each SSH session has root access.</dd></div>
+    <div><dt>Changes on the TV</dt><dd>It installs one package and opens port 22 in your network. Samsung Home stays.</dd></div>
+    <div><dt>To remove it</dt><dd>One command, without root.</dd></div>
+    <div><dt>Tested on</dt><dd>Samsung S90C with Tizen 7.0.</dd></div>
+  </dl>
+</div>
+
+<section class="wrap part" aria-labelledby="what">
+  <h2 id="what">What it does</h2>
+  <p>The SSH app on the TV shows the command for your PC and the computers that can connect. You can end a connection, remove a computer or turn SSH off.</p>
+  <p>There is no password. Each computer uses its own SSH key, and it needs a code from the TV the first time. So only a person who sees the TV can add a computer.</p>
+  <figure class="tv"><img src="assets/tv/ssh-code-1600.webp?v=e7636bea" srcset="assets/tv/ssh-code-800.webp?v=532bfff8 800w, assets/tv/ssh-code-1600.webp?v=e7636bea 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="900" loading="lazy" alt="The code to add a computer: 482 917 in large orange digits. The text above says: Type this code on your computer."></figure>
+</section>
+
+<section class="wrap part" aria-labelledby="install">
+  <h2 id="install">Install SSH</h2>
+  <ol>
+    <li><a href="connect.html">Connect your PC to the TV</a>. You do this one time.</li>
+    <li>Install the package. <code>--root</code> allows the tool to use root for this command:</li>
+  </ol>
+  <pre tabindex="0" aria-label="Command to install SSH"><code>./tizenforge install ssh --root</code></pre>
+  <ol start="3">
+    <li>The tool asks if SSH starts with the TV. Without this, SSH is off after a restart.</li>
+  </ol>
+  <h3>Add your PC</h3>
+  <ol>
+    <li>Open SSH on the TV and select Add a computer. The TV shows a code with six digits.</li>
+    <li>Connect from your PC and type the code:</li>
+  </ol>
+  <pre tabindex="0" aria-label="Command to connect to the TV"><code>./tizenforge ssh</code></pre>
+  <ol start="3">
+    <li>Type a name for your PC. The TV saves its key, and the shell opens.</li>
+  </ol>
+  <p>The next connection needs no code. If your PC has no SSH key, make one with <code>ssh-keygen</code>.</p>
+</section>
+
+<section class="wrap part" aria-labelledby="limits">
+  <h2 id="limits">What does not work</h2>
+  <ul>
+    <li>The TV refuses programs without a signature from Samsung. Put <code>unsigned</code> before the command to run your own program, for example <code>unsigned ./my-program</code>.</li>
+    <li>After a restart, SSH starts about 30 seconds later without the <a href="launcher.html#install">full setup</a>.</li>
+    <li>Root can damage the TV software. Use SSH only in a network that you trust, and change system files only when you know what they do.</li>
+  </ul>
+</section>
+
+<section class="wrap part" aria-labelledby="remove">
+  <h2 id="remove">Remove SSH</h2>
+  <pre tabindex="0" aria-label="Command to remove SSH"><code>./tizenforge uninstall io.github.tizenforge.sshd</code></pre>
+  <p>This also deletes the list of your computers.</p>
+</section>
+
+<section class="wrap part" aria-labelledby="source">
+  <h2 id="source">Source code</h2>
+  <p><a href="https://github.com/TizenForge/sshd">SSH on GitHub</a>. Its README also describes the Python and strace packages.</p>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="free">TizenForge is free software under the GPLv3. The source code is on <a href="https://github.com/TizenForge">GitHub</a>. To report a problem, open an <a href="https://github.com/TizenForge/tizenforge/issues">issue</a>.</p>
+    <p>TizenForge is an independent project. Samsung, Google and The Linux Foundation do not make, approve or support it. Samsung is a trademark of Samsung Electronics Co., Ltd. Tizen is a trademark of The Linux Foundation. Android and Google Play are trademarks of Google LLC. App names and icons belong to their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

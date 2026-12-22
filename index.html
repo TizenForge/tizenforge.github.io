@@ -1,266 +1,183 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TizenForge: Android TV apps on your Samsung TV</title>
-  <meta name="description" content="Install Android TV apps such as SmartTube, Jellyfin and VLC on a Samsung TV. You need a Linux PC and Developer Mode, but no root access and no new home screen.">
-  <link rel="canonical" href="https://tizenforge.github.io/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://tizenforge.github.io/">
-  <meta property="og:title" content="TizenForge">
-  <meta property="og:description" content="Install Android TV apps on your Samsung TV, without root access and without a new home screen.">
-  <meta property="og:image" content="https://tizenforge.github.io/assets/social.jpg?v=b15f3b6f">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Your TV, unlocked. Ferris, the orange Rust crab, waves from a TV screen.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#f9f8f3">
-  <link rel="icon" type="image/svg+xml" href="assets/icons/tizenforge.svg?v=47aea0e3">
-  <link rel="preload" href="assets/fonts/geist.woff2?v=19f9c925" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=da59498f">
-  <script defer src="site.js?v=bf8a2c37"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TizenForge: Android apps and more for your Samsung TV</title>
+<meta name="description" content="Free software for Samsung TVs: Android apps, a new home screen, a firewall, SSH and tools for developers. Take one part, or all of them.">
+<link rel="canonical" href="https://tizenforge.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tizenforge.github.io/">
+<meta property="og:title" content="TizenForge: Android apps and more for your Samsung TV">
+<meta property="og:description" content="Free software for Samsung TVs: Android apps, a new home screen, a firewall, SSH and tools for developers. Take one part, or all of them.">
+<meta property="og:image" content="https://tizenforge.github.io/assets/social.jpg?v=b15f3b6f">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Make your Samsung TV yours. Below it is the TizenForge Launcher with a row of Android apps.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0D0F13" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F9F8F3" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/svg+xml" href="assets/icons/tizenforge.svg?v=47aea0e3">
+<link rel="preload" href="assets/fonts/lexend-deca.woff2?v=111d465e" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=8ba417cf">
 </head>
-<body id="top">
-  <a class="skip" href="#main">Skip to content</a>
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="logo" viewBox="0 0 528 80">
-      <g transform="translate(-2 -15) scale(1.45)" fill="#F04B10"><path d="M9.5 14H39L27 29H31L43 14H47L35 29H39L51 14H54.5Q58 14 58 17.5V22Q58 25.5 54.5 25.5H53C42 25.5 37 36 44 43L49 48Q51 50.5 47.5 50.5H16.5Q13 50.5 15 48L20 43C27 36 22 25.5 11 25.5H9.5Q6 25.5 6 22V17.5Q6 14 9.5 14Z"/></g>
-      <g fill="currentColor" fill-rule="evenodd" transform="translate(101 5)">
-        <path transform="translate(0 0)" d="M0 4Q0 0 4 0H50V10Q50 14 46 14H33V50Q33 54 29 54H21Q17 54 17 50V14H4Q0 14 0 10Z"/>
-        <path transform="translate(53 0)" d="M0 4Q0 0 4 0H10Q14 0 14 4V8Q14 12 10 12H4Q0 12 0 8Z M0 16H14V50Q14 54 10 54H4Q0 54 0 50Z"/>
-        <path transform="translate(71 0)" d="M0 20Q0 16 4 16H35Q39 16 39 20V27L19 43H39V50Q39 54 35 54H4Q0 54 0 50V43L20 27H0Z"/>
-        <path transform="translate(114 0)" d="M13 16H28Q41 16 41 29V38H13V40Q13 44 17 44H40V50Q40 54 36 54H13Q0 54 0 41V29Q0 16 13 16Z M13 31H28V30Q28 25 24 25H17Q13 25 13 30Z"/>
-        <path transform="translate(159 0)" d="M0 20Q0 16 4 16H28Q41 16 41 29V50Q41 54 37 54H27V32Q27 28 23 28H14V54H4Q0 54 0 50Z"/>
-        <path transform="translate(206 0)" d="M0 12Q0 0 12 0H25L17 10H21L29 0H33L25 10H29L37 0H44V10Q44 14 40 14H15V22H40V31Q40 35 36 35H15V50Q15 54 11 54H4Q0 54 0 50Z"/>
-        <path transform="translate(252 0)" d="M13 16H29Q42 16 42 29V41Q42 54 29 54H13Q0 54 0 41V29Q0 16 13 16Z M14 31V39Q14 42 17 42H25Q28 42 28 39V31Q28 28 25 28H17Q14 28 14 31Z"/>
-        <path transform="translate(298 0)" d="M0 29Q0 16 13 16H29V25Q29 28 26 28H18Q14 28 14 32V54H4Q0 54 0 50Z"/>
-        <path transform="translate(330 0)" d="M13 16H38Q42 16 42 20V55Q42 69 28 69H7Q3 69 3 65V58H24Q28 58 28 54V52H13Q0 52 0 39V29Q0 16 13 16Z M14 31V38Q14 41 17 41H28V27H18Q14 27 14 31Z"/>
-        <path transform="translate(376 0)" d="M13 16H28Q41 16 41 29V38H13V40Q13 44 17 44H40V50Q40 54 36 54H13Q0 54 0 41V29Q0 16 13 16Z M13 31H28V30Q28 25 24 25H17Q13 25 13 30Z"/>
-      </g>
+    <g transform="translate(-2 -15) scale(1.45)" fill="#FF591A"><path d="M9.5 14H39L27 29H31L43 14H47L35 29H39L51 14H54.5Q58 14 58 17.5V22Q58 25.5 54.5 25.5H53C42 25.5 37 36 44 43L49 48Q51 50.5 47.5 50.5H16.5Q13 50.5 15 48L20 43C27 36 22 25.5 11 25.5H9.5Q6 25.5 6 22V17.5Q6 14 9.5 14Z"/></g>
+    <g fill="currentColor" fill-rule="evenodd" transform="translate(101 5)">
+    <path transform="translate(0 0)" d="M0 4Q0 0 4 0H50V10Q50 14 46 14H33V50Q33 54 29 54H21Q17 54 17 50V14H4Q0 14 0 10Z"/>
+    <path transform="translate(53 0)" d="M0 4Q0 0 4 0H10Q14 0 14 4V8Q14 12 10 12H4Q0 12 0 8Z M0 16H14V50Q14 54 10 54H4Q0 54 0 50Z"/>
+    <path transform="translate(71 0)" d="M0 20Q0 16 4 16H35Q39 16 39 20V27L19 43H39V50Q39 54 35 54H4Q0 54 0 50V43L20 27H0Z"/>
+    <path transform="translate(114 0)" d="M13 16H28Q41 16 41 29V38H13V40Q13 44 17 44H40V50Q40 54 36 54H13Q0 54 0 41V29Q0 16 13 16Z M13 31H28V30Q28 25 24 25H17Q13 25 13 30Z"/>
+    <path transform="translate(159 0)" d="M0 20Q0 16 4 16H28Q41 16 41 29V50Q41 54 37 54H27V32Q27 28 23 28H14V54H4Q0 54 0 50Z"/>
+    <path transform="translate(206 0)" d="M0 12Q0 0 12 0H25L17 10H21L29 0H33L25 10H29L37 0H44V10Q44 14 40 14H15V22H40V31Q40 35 36 35H15V50Q15 54 11 54H4Q0 54 0 50Z"/>
+    <path transform="translate(252 0)" d="M13 16H29Q42 16 42 29V41Q42 54 29 54H13Q0 54 0 41V29Q0 16 13 16Z M14 31V39Q14 42 17 42H25Q28 42 28 39V31Q28 28 25 28H17Q14 28 14 31Z"/>
+    <path transform="translate(298 0)" d="M0 29Q0 16 13 16H29V25Q29 28 26 28H18Q14 28 14 32V54H4Q0 54 0 50Z"/>
+    <path transform="translate(330 0)" d="M13 16H38Q42 16 42 20V55Q42 69 28 69H7Q3 69 3 65V58H24Q28 58 28 54V52H13Q0 52 0 39V29Q0 16 13 16Z M14 31V38Q14 41 17 41H28V27H18Q14 27 14 31Z"/>
+    <path transform="translate(376 0)" d="M13 16H28Q41 16 41 29V38H13V40Q13 44 17 44H40V50Q40 54 36 54H13Q0 54 0 41V29Q0 16 13 16Z M13 31H28V30Q28 25 24 25H17Q13 25 13 30Z"/>
+    </g>
     </symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-    <symbol id="code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></symbol>
-    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></symbol>
-    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-  </svg>
-  <header>
-    <div class="wrap bar">
-      <a class="brand" href="#top"><svg class="logo" role="img" aria-label="TizenForge"><use href="#logo"/></svg></a>
-      <button type="button" class="menu" hidden aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true"><use href="#menu"/></svg></button>
-      <nav id="nav" aria-label="Main">
-        <a href="#start">Get started</a>
-        <a href="#projects">Apps</a>
-        <a href="#developers">Developers</a>
-        <a href="#faq">FAQ</a>
-        <a class="source" href="https://github.com/TizenForge"><svg aria-hidden="true"><use href="#code"/></svg>Source code<svg aria-hidden="true"><use href="#out"/></svg></a>
-      </nav>
-    </div>
-  </header>
-  <main id="main">
-    <section class="hero wrap" aria-labelledby="headline">
-      <div class="intro">
-        <div class="eyebrow">For Samsung TVs with Tizen</div>
-        <h1 id="headline">Android<br>apps for<br>your <span>TV</span><span>.</span></h1>
-        <p>Install SmartTube, Jellyfin or VLC on your Samsung TV with one command. You need no root access, and you keep Samsung Home.</p>
-        <div class="actions">
-          <a class="button primary" href="android.html">Install an Android app <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="button" href="#start">See all options <svg aria-hidden="true" class="down"><use href="#arrow"/></svg></a>
-        </div>
-      </div>
-      <img class="television" src="assets/television.svg?v=8a87b96f" width="760" height="480" fetchpriority="high" alt="Ferris, the orange Rust crab, waves from a TV screen.">
-    </section>
+</svg>
+<header class="wrap">
+  <a class="brand" href="./" aria-current="page"><svg role="img" aria-label="TizenForge, home page"><use href="#logo"/></svg></a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="android.html">Android apps</a></li>
+      <li><a href="launcher.html">Launcher</a></li>
+      <li><a href="firewall.html">Firewall</a></li>
+      <li><a href="ssh.html">SSH</a></li>
+      <li><a href="developers.html">Development</a></li>
+      <li><a href="extras.html">Extras</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<section class="hero wrap">
+  <div>
+  <h1>Make your Samsung TV yours.</h1>
+  <p class="lead">TizenForge is free software, GPLv3. It brings Android apps, a new home screen, a firewall and SSH to Samsung TVs with Tizen. Take one part, or all of them.</p>
+  <p class="actions"><a class="button" href="android.html">Install an Android app</a> <a href="#compare">What needs root?</a></p>
+  </div>
+  <svg class="anvil" viewBox="6 14 52 37" fill="currentColor" aria-hidden="true"><path d="M9.5 14H39L27 29H31L43 14H47L35 29H39L51 14H54.5Q58 14 58 17.5V22Q58 25.5 54.5 25.5H53C42 25.5 37 36 44 43L49 48Q51 50.5 47.5 50.5H16.5Q13 50.5 15 48L20 43C27 36 22 25.5 11 25.5H9.5Q6 25.5 6 22V17.5Q6 14 9.5 14Z"/></svg>
+</section>
 
-    <section class="start" id="start" aria-labelledby="start-title">
-      <div class="wrap">
-        <div class="eyebrow">Get started</div>
-        <h2 id="start-title">Take only what you need</h2>
-        <p>Each option works alone. Start with the first one, and add the others only if you want them.</p>
-        <ul class="paths">
-          <li class="main">
-            <h3>Android apps</h3>
-            <p>Your app appears next to your other TV apps.</p>
-            <pre><code>tizenforge install app.apk</code></pre>
-            <dl>
-              <div><dt>Root access</dt><dd>No</dd></div>
-              <div><dt>Home screen</dt><dd>Stays the same</dd></div>
-              <div><dt>Installs</dt><dd>The app and the Android runtime</dd></div>
-            </dl>
-            <a class="button primary" href="android.html">Android guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          </li>
-          <li>
-            <h3>SSH or Firewall</h3>
-            <p>Open a shell on the TV, or choose which apps can use the internet.</p>
-            <pre><code>tizenforge install ssh --root</code></pre>
-            <dl>
-              <div><dt>Root access</dt><dd>Yes</dd></div>
-              <div><dt>Home screen</dt><dd>Stays the same</dd></div>
-              <div><dt>Installs</dt><dd>Only the package that you name</dd></div>
-            </dl>
-            <a class="button" href="tools.html">SSH and Firewall guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          </li>
-          <li>
-            <h3>Full TizenForge</h3>
-            <p>Get a new home screen, and install and update Android apps on the TV.</p>
-            <pre><code>tizenforge setup</code></pre>
-            <dl>
-              <div><dt>Root access</dt><dd>Yes</dd></div>
-              <div><dt>Home screen</dt><dd>TizenForge Launcher</dd></div>
-              <div><dt>Installs</dt><dd>System, Launcher and your selection</dd></div>
-            </dl>
-            <a class="button" href="setup.html">Full setup guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          </li>
-        </ul>
-        <p class="fine">We tested TizenForge on one TV, a Samsung S90C with Tizen 7. Other models can behave differently. You can undo each option.</p>
-      </div>
-    </section>
-
-    <section class="projects wrap" id="projects" aria-labelledby="project-title">
-      <div class="section-head">
-        <h2 id="project-title">What you can add</h2>
-      </div>
-      <div class="grid">
-        <details>
-          <summary><img alt="" src="assets/icons/android-translation-layer.svg?v=e9d78884"><span>Android apps</span>
-            <span>Install an APK file and open it like any other TV app.</span>
-          </summary>
-          <div class="info">
-            <p>Each Android app gets its own icon on the TV. Apps use the TV remote, the on-screen keyboard and the media decoders of the TV.</p>
-            <p>Jellyfin, VLC, NewPipe and SmartTube played media on the Samsung S90C. Compatibility depends on the app and firmware.</p>
-            <p>The <a href="android.html">Android guide</a> shows how to install an APK file from your PC.</p>
-            <p><a href="https://github.com/TizenForge/android-translation-layer">Source code on GitHub</a></p>
-          </div>
-        </details>
-        <details>
-          <summary><img alt="" src="assets/icons/launcher.svg?v=e851da62"><span>Launcher</span>
-            <span>Open apps, watch live TV and switch between HDMI inputs.</span>
-          </summary>
-          <div class="info">
-            <figure>
-              <img class="screen" src="assets/home.webp?v=ea04cef2" alt="TizenForge Launcher shows six favorites on a winter wallpaper, with the network icon, Settings and the clock above them." width="1280" height="720" loading="lazy">
-              <figcaption>App names and icons belong to their owners.</figcaption>
-            </figure>
-            <p>Pin your favorite apps and HDMI inputs to the dock. Hold OK to move a favorite or remove it from the dock. Choose one of 20 built-in illustrations or use your own photo as the wallpaper.</p>
-            <p>You can open Launcher like any other app. You can also use it as your home screen.</p>
-            <p><a href="https://github.com/TizenForge/launcher">Source code on GitHub</a></p>
-          </div>
-        </details>
-        <details>
-          <summary><img alt="" src="assets/icons/firewall.svg?v=b93d3f59"><span>Firewall</span>
-            <span>Choose which TV apps can connect to the internet.</span>
-          </summary>
-          <div class="info">
-            <p>The TV stays on your network. With filtering enabled, a prompt lets you decide whether a new app can connect. You can review and change the rules later.</p>
-            <p>The firewall service needs root access. Filtering starts switched off.</p>
-            <p><a href="https://github.com/TizenForge/firewall">Source code on GitHub</a></p>
-          </div>
-        </details>
-        <details>
-          <summary><img alt="" src="assets/icons/sshd.svg?v=37ecf395"><span>SSH</span>
-            <span>Open a shell on your TV or transfer files over SFTP.</span>
-          </summary>
-          <div class="info">
-            <p>SSH starts with your TV. Use the TV app to turn SSH on or off and choose which computers can connect.</p>
-            <p>SSH sessions have root access. Use SSH only on a trusted network.</p>
-            <p><a href="https://github.com/TizenForge/sshd">Source code on GitHub</a></p>
-          </div>
-        </details>
-        <details>
-          <summary><img alt="" src="assets/icons/retro.svg?v=496c7361"><span>Retro</span>
-            <span>Package a retro game as a standalone TV app with its own icon.</span>
-          </summary>
-          <div class="info">
-            <p>Choose a game you own, its console and an icon. Retro bundles the game and a libretro core in one Tizen package. Some systems also need a BIOS.</p>
-            <p>Play with the remote or a gamepad. Back on the remote saves your position and closes the game. With a gamepad connected, hold Select and Start instead.</p>
-            <p><a href="https://github.com/TizenForge/retro">Source code on GitHub</a></p>
-          </div>
-        </details>
-        <details>
-          <summary><img alt="" src="assets/icons/addons.svg?v=8587802e"><span>Add-ons</span>
-            <span>Add HDMI Passthrough or USB Ethernet.</span>
-          </summary>
-          <div class="info">
-            <p><b>HDMI Passthrough</b> sends HDMI sound such as DTS to an eARC receiver. Only for the S90C with Tizen 7. Based on <a href="https://github.com/swiezaczek/vetro-audio-bridge">vetro-audio-bridge</a>.</p>
-            <p><b>USB Ethernet</b> connects the TV through a USB network adapter. Based on <a href="https://github.com/andrearicci93/vetro-plugins">vetro-plugins</a>.</p>
-            <p>Both need root access and are not tested with real hardware yet.</p>
-            <p><a href="https://github.com/TizenForge/addons">Source code on GitHub</a></p>
-          </div>
-        </details>
-      </div>
-      <p class="note">The full setup also installs the TizenForge app. In this app, you select the Home app and turn services on and off.</p>
-    </section>
-
-    <section class="developers wrap split" id="developers" aria-labelledby="developers-title">
+<section class="tool" aria-labelledby="android">
+  <div class="wrap">
+    <div class="words">
       <div>
-        <h2 id="developers-title">For developers</h2>
-        <p>Build your own TV app in Rust, or work on the parts below the apps. Each link opens the source code on GitHub.</p>
+        <p class="root">No root</p>
+        <h2 id="android">Android apps, next to your other apps</h2>
+        <p>Send an APK file from your PC to the TV. The app gets its own icon, and you control it with the TV remote. Samsung Home stays as it is.</p>
       </div>
-      <ul>
-        <li><img alt="" src="assets/icons/cli.svg?v=d5f58fc8">
-          <div><h3><a href="https://github.com/TizenForge/tizenforge">TizenForge CLI</a></h3><p>Sets up the TV, installs apps, and builds and starts your own apps from a Linux terminal.</p></div>
-        </li>
-        <li><img alt="" src="assets/icons/system.svg?v=b7a845be">
-          <div><h3><a href="https://github.com/TizenForge/system">System</a></h3><p>Starts the Home app and the services, and installs Android apps on the TV.</p></div>
-        </li>
-        <li><img alt="" src="assets/icons/platform.svg?v=31e254c7">
-          <div><h3><a href="https://github.com/TizenForge/platform">Platform</a></h3><p>Rust libraries and templates for TV windows, graphics, audio, input and video playback.</p></div>
-        </li>
-        <li><img alt="" src="assets/icons/loader.svg?v=e3887abd">
-          <div><h3><a href="https://github.com/TizenForge/loader">Loader</a></h3><p>Turns a native Rust library into an installable Tizen app package.</p></div>
-        </li>
-        <li><img alt="" src="assets/icons/android-translation-layer.svg?v=e9d78884">
-          <div><h3><a href="https://github.com/TizenForge/android-translation-layer">Android Translation Layer</a></h3><p>Runs Android apps on Tizen. A fork of the <a href="https://gitlab.com/android_translation_layer/android_translation_layer">Android Translation Layer</a> for Linux desktops.</p></div>
-        </li>
-        <li><img alt="" src="assets/icons/apk-wrapper.svg?v=a4d1c8f2">
-          <div><h3><a href="https://github.com/TizenForge/apk-wrapper">APK Wrapper</a></h3><p>Makes a signed Tizen package from an Android APK.</p></div>
-        </li>
-        <li><img alt="" src="assets/icons/art-standalone.svg?v=cd758755">
-          <div><h3><a href="https://github.com/TizenForge/art-standalone">ART Standalone</a></h3><p>Executes Android app and framework code. A fork of <a href="https://gitlab.com/android_translation_layer/art_standalone">art_standalone</a>. The original runtime comes from the Android Open Source Project.</p></div>
-        </li>
-        <li><img alt="" src="assets/icons/bionic-translation.svg?v=f09848ba">
-          <div><h3><a href="https://github.com/TizenForge/bionic-translation">Bionic Translation</a></h3><p>Loads native Android libraries on Tizen. A fork of <a href="https://gitlab.com/android_translation_layer/bionic_translation">bionic_translation</a>. Its linker and thread wrapper come from <a href="https://github.com/Cloudef/android2gnulinux">android2gnulinux</a>.</p></div>
-        </li>
-      </ul>
-    </section>
-    <section class="faq wrap split" id="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">FAQ</h2>
       <div>
-        <details>
-          <summary>Will this replace Tizen?</summary>
-          <p>No. The TV still runs Tizen, and Android apps appear next to your other TV apps. Only the full setup changes the home screen, and you can go back to Samsung Home.</p>
-        </details>
-        <details>
-          <summary>Do I need root access?</summary>
-          <p>Not for Android apps. They need only Developer Mode, which is a setting of the TV.</p>
-          <p>SSH, Firewall, the add-ons and the full setup need root access. The TizenForge CLI gets it only when you ask for it. The access is temporary, and it works only on supported firmware. The root methods build on <a href="https://github.com/andrearicci93/vetro">vetro</a>, <a href="https://github.com/chris-ritsen/samsung-tv-root">samsung-tv-root</a> and <a href="https://github.com/geckods/samsung-tizen-debug-root">samsung-tizen-debug-root</a>.</p>
-        </details>
-        <details>
-          <summary>Can I undo it?</summary>
-          <p>Yes. One command removes an Android app, and one command removes the full setup. Each guide shows the commands.</p>
-        </details>
-        <details>
-          <summary>Can I install any Android app?</summary>
-          <p>Compatibility varies. The runtime uses Android 12 and a 32-bit ARM environment. Apps with only 64-bit native libraries cannot run. Google Play and apps that need Google Play Services do not work.</p>
-        </details>
-        <details>
-          <summary>Where is the source code?</summary>
-          <p>All repositories are in the <a href="https://github.com/TizenForge">TizenForge organization</a> on GitHub. The README of each repository explains how to build it.</p>
-        </details>
+        <pre tabindex="0" aria-label="Command to install an Android app"><code>tizenforge install app.apk</code></pre>
+        <p class="more"><a href="android.html">How to install an Android app</a></p>
       </div>
-    </section>
-  </main>
-  <footer>
-    <div class="wrap">
-      <svg class="logo" role="img" aria-label="TizenForge"><use href="#logo"/></svg>
-      <p class="credit">TizenForge is an independent project. Samsung, Google and The Linux Foundation do not make, approve or support it. Samsung is a trademark of Samsung Electronics Co., Ltd. Tizen is a trademark of The Linux Foundation. Android and Google Play are trademarks of Google LLC. Other names are trademarks of their owners.</p>
-      <a href="#top">Back to top <svg aria-hidden="true" class="up"><use href="#arrow"/></svg></a>
-      <p class="credit">The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons 3.0 Attribution License</a>.</p>
     </div>
-  </footer>
-  <dialog aria-labelledby="project-name">
-    <form method="dialog"><button type="submit" aria-label="Close"><svg aria-hidden="true"><use href="#cross"/></svg></button></form>
-    <div class="project-body"><h2 id="project-name">Project</h2></div>
-  </dialog>
+    <figure class="tv"><img src="assets/tv/android-1600.webp?v=96498e6e" srcset="assets/tv/android-800.webp?v=4bced56a 800w, assets/tv/android-1600.webp?v=96498e6e 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="900" loading="lazy" alt="ANDROID_ALT"></figure>
+    <ul class="apps" aria-label="Android apps that ran on our TV">
+      <li>SmartTube</li> <li>Jellyfin</li> <li>NewPipe</li> <li>VLC</li> <li>Moonlight</li> <li>Wholphin</li> <li>Pluto TV</li> <li>BBC iPlayer</li> <li>Firefox</li> <li>F-Droid</li> <li>Aptoide TV</li>
+    </ul>
+    <p class="after">These apps ran on our Samsung S90C. Google Play and apps that need Google Play Services do not work.</p>
+  </div>
+</section>
+
+<section class="tool" aria-labelledby="launcher">
+  <div class="wrap">
+    <div class="words">
+      <div>
+        <p class="root">Needs root</p>
+        <h2 id="launcher">Launcher, a home screen without ads</h2>
+        <p>Your favorite apps are in one row on a quiet picture. The Library below has your other apps, live TV and the HDMI inputs. One command brings Samsung Home back.</p>
+      </div>
+      <div>
+        <pre tabindex="0" aria-label="Command to set up the Launcher"><code>tizenforge setup</code></pre>
+        <p class="more"><a href="launcher.html">More about the Launcher</a></p>
+      </div>
+    </div>
+    <figure class="tv"><img src="assets/tv/launcher-1600.webp?v=f9e27784" srcset="assets/tv/launcher-800.webp?v=3aae2c4e 800w, assets/tv/launcher-1600.webp?v=f9e27784 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="900" loading="lazy" alt="The Launcher on the TV. A lake at night is the wallpaper. Above a row of five Android apps is a large clock with the date. SmartTube has a white frame, because it has the focus."></figure>
+  </div>
+</section>
+
+<section class="tool side flip" aria-labelledby="firewall">
+  <div class="wrap">
+    <div class="words">
+      <div>
+        <p class="root">Needs root</p>
+        <h2 id="firewall">Firewall, you decide who is online</h2>
+        <p>The TV stays on your network, but only the apps that you allow can send data. When a new app wants to connect, the TV asks you.</p>
+        <pre tabindex="0" aria-label="Command to install Firewall"><code>tizenforge install firewall --root</code></pre>
+        <p class="more"><a href="firewall.html">More about Firewall</a></p>
+      </div>
+    </div>
+    <figure class="tv"><img src="assets/tv/firewall-1600.webp?v=3a57ca0b" srcset="assets/tv/firewall-800.webp?v=e0ae1a67 800w, assets/tv/firewall-1600.webp?v=3a57ca0b 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="900" loading="lazy" alt="The Firewall app. A line goes from each app to an orange wall. The lines of Jellyfin and SmartTube go through the wall, and they are online. The line of Aptoide TV stops at the wall with the text: tried to connect."></figure>
+  </div>
+</section>
+
+<section class="tool side" aria-labelledby="ssh">
+  <div class="wrap">
+    <div class="words">
+      <div>
+        <p class="root">Needs root</p>
+        <h2 id="ssh">SSH, a shell on your TV</h2>
+        <p>Open a terminal on the TV from your PC, or copy files. To connect a PC, you type a code with six digits from the TV.</p>
+        <pre tabindex="0" aria-label="Command to install SSH"><code>tizenforge install ssh --root</code></pre>
+        <p class="more"><a href="ssh.html">More about SSH</a></p>
+      </div>
+    </div>
+    <figure class="tv"><img src="assets/tv/ssh-1600.webp?v=28951688" srcset="assets/tv/ssh-800.webp?v=774c1ab5 800w, assets/tv/ssh-1600.webp?v=28951688 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="900" loading="lazy" alt="The SSH app. On the left is the command that you type on your PC. On the right is a list with three example computers. The first one is connected."></figure>
+  </div>
+</section>
+
+<section class="tool side flip" aria-labelledby="dev">
+  <div class="wrap">
+    <div class="words">
+      <div>
+        <p class="root">No root for most apps</p>
+        <h2 id="dev">Write your own TV app in Rust</h2>
+        <p>Start from a template. One command builds the app, starts it on the TV and gives you its log and a screenshot.</p>
+        <pre tabindex="0" aria-label="Command to run your own app"><code>tizenforge run .</code></pre>
+        <p class="more"><a href="developers.html">More about development</a></p>
+      </div>
+    </div>
+    <figure class="tv"><img src="assets/tv/developers-1600.webp?v=20babec8" srcset="assets/tv/developers-800.webp?v=e21258f5 800w, assets/tv/developers-1600.webp?v=20babec8 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="900" loading="lazy" alt="The app of the template on the TV. The text says: Hello from TizenForge. OK pressed 3 times. Press Back to quit."></figure>
+  </div>
+</section>
+
+<section class="tool" aria-labelledby="compare">
+  <div class="wrap">
+    <h2 id="compare">What each part needs</h2>
+    <p class="lead">Root is full access to the TV. TizenForge uses it only when you ask for it, and it works only on supported firmware.</p>
+    <table class="stack" role="table">
+      <caption>You can take each part alone.</caption>
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Part</th><th role="columnheader" scope="col">Root</th><th role="columnheader" scope="col">Home screen</th><th role="columnheader" scope="col">To remove it</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th role="rowheader" scope="row"><a href="android.html">Android apps</a></th><td role="cell" data-label="Root">No</td><td role="cell" data-label="Home screen">Samsung Home stays</td><td role="cell" data-label="To remove it">One command for each app</td></tr>
+        <tr role="row"><th role="rowheader" scope="row"><a href="launcher.html">Launcher</a></th><td role="cell" data-label="Root">Yes</td><td role="cell" data-label="Home screen">The Launcher</td><td role="cell" data-label="To remove it">One command brings Samsung Home back</td></tr>
+        <tr role="row"><th role="rowheader" scope="row"><a href="firewall.html">Firewall</a></th><td role="cell" data-label="Root">Yes</td><td role="cell" data-label="Home screen">Samsung Home stays</td><td role="cell" data-label="To remove it">One command, with root</td></tr>
+        <tr role="row"><th role="rowheader" scope="row"><a href="ssh.html">SSH</a></th><td role="cell" data-label="Root">Yes</td><td role="cell" data-label="Home screen">Samsung Home stays</td><td role="cell" data-label="To remove it">One command</td></tr>
+        <tr role="row"><th role="rowheader" scope="row"><a href="developers.html">Your own app</a></th><td role="cell" data-label="Root">Only for special services</td><td role="cell" data-label="Home screen">Samsung Home stays</td><td role="cell" data-label="To remove it">One command</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap part" aria-labelledby="before">
+  <h2 id="before">Before you start</h2>
+  <p>We tested TizenForge on one TV: a Samsung S90C with Tizen 7.0. Other models can behave differently.</p>
+  <p>The TV still runs Tizen. TizenForge does not replace the software of the TV, and you can remove each part.</p>
+  <p>You need a Linux PC in the same network as the TV. <a href="connect.html">Connect your PC to the TV</a> shows the preparation, which is the same for all parts.</p>
+  <p>Most of the code and the documents were written with AI tools.</p>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="free">TizenForge is free software under the GPLv3. The source code is on <a href="https://github.com/TizenForge">GitHub</a>. To report a problem, open an <a href="https://github.com/TizenForge/tizenforge/issues">issue</a>.</p>
+    <p>TizenForge is an independent project. Samsung, Google and The Linux Foundation do not make, approve or support it. Samsung is a trademark of Samsung Electronics Co., Ltd. Tizen is a trademark of The Linux Foundation. Android and Google Play are trademarks of Google LLC. App names and icons belong to their owners.</p>
+  </div>
+</footer>
 </body>
 </html>

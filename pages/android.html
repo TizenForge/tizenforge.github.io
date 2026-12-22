@@ -1,0 +1,62 @@
+title: Android apps on a Samsung TV - TizenForge
+description: Install Android apps such as SmartTube, Jellyfin and VLC on a Samsung TV from a Linux PC. You need no root.
+---
+<section class="hero wrap">
+  <p class="root">No root</p>
+  <h1>Android apps on your Samsung TV</h1>
+  <p class="lead">Send an APK file from your PC to the TV. The app opens like each other TV app, with the remote, the keyboard and the video player of the TV.</p>
+  <p class="actions"><a class="button" href="#install">Install an app</a> <a href="#limits">What does not work</a></p>
+</section>
+<div class="wrap">
+  <tv-picture name="android" alt="ANDROID_ALT" first>
+  <dl class="facts">
+    <div><dt>Root</dt><dd>No. You need only Developer Mode, which is a setting of the TV.</dd></div>
+    <div><dt>Changes on the TV</dt><dd>It installs your app and one shared package, the Android runtime. Samsung Home stays.</dd></div>
+    <div><dt>To remove it</dt><dd>One command for each app.</dd></div>
+    <div><dt>Tested on</dt><dd>Samsung S90C with Tizen 7.0.</dd></div>
+  </dl>
+</div>
+
+<section class="wrap part" aria-labelledby="what">
+  <h2 id="what">What it does</h2>
+  <p>The TV cannot run Android apps itself. TizenForge puts the APK file in a TV package and adds a runtime that runs Android code on Tizen. There is no emulator and no second system on the TV.</p>
+  <p>These apps ran on our TV: SmartTube, Jellyfin, NewPipe, VLC, Kodi, Moonlight, Wholphin, Pluto TV, BBC iPlayer, Firefox for Fire TV, DuckDuckGo, F-Droid and Aptoide TV. We tested most of them without an account.</p>
+</section>
+
+<section class="wrap part" aria-labelledby="install">
+  <h2 id="install">Install an app</h2>
+  <ol>
+    <li><a href="connect.html">Connect your PC to the TV</a>. You do this one time.</li>
+    <li>Download the APK file from the website or the GitHub page of the developer. When there are several files, choose the one with <code>armeabi-v7a</code> in its name.</li>
+    <li>Install the file:</li>
+  </ol>
+  <pre tabindex="0" aria-label="Command to install an Android app"><code>./tizenforge install app.apk</code></pre>
+  <p>The first time, the tool also downloads the Android runtime (93 MB) and installs it. The app is then in the list of your apps on the TV.</p>
+  <p>To update an app, install the new APK file in the same way. The app keeps its data.</p>
+  <h3>If the TV refuses the app</h3>
+  <p>A TV app needs a signature. The tool signs the app with public development certificates. Our TV accepts them, but another TV can refuse them. The tool then explains how you use your own certificate.</p>
+</section>
+
+<section class="wrap part" aria-labelledby="limits">
+  <h2 id="limits">What does not work</h2>
+  <ul>
+    <li>Google Play, and apps that need Google Play Services. For example, YouTube Music closes itself. Sign-in with Google, Google Cast, purchases and push messages also fail.</li>
+    <li>Apps that have only 64-bit code. The runtime is Android 12 for 32-bit ARM.</li>
+    <li>Installs from the TV. F-Droid, Aptoide TV and the updater inside an app need the <a href="launcher.html#install">full setup</a>, which needs root.</li>
+    <li>Films with Widevine protection. They also need the <a href="launcher.html#install">full setup</a>.</li>
+    <li>DTS and Dolby TrueHD do not go to a receiver. The TV plays them as normal sound with up to 5.1 channels.</li>
+  </ul>
+</section>
+
+<section class="wrap part" aria-labelledby="remove">
+  <h2 id="remove">Remove an app</h2>
+  <p>Use the package name that the tool showed at the installation, for example for SmartTube:</p>
+  <pre tabindex="0" aria-label="Command to remove an Android app"><code>./tizenforge uninstall org.smarttube.stable</code></pre>
+  <p>When you removed all Android apps, you can also remove the runtime:</p>
+  <pre tabindex="0" aria-label="Command to remove the Android runtime"><code>./tizenforge uninstall io.github.tizenforge.atl</code></pre>
+</section>
+
+<section class="wrap part" aria-labelledby="source">
+  <h2 id="source">Source code</h2>
+  <p>The runtime is a fork of the <a href="https://github.com/TizenForge/android-translation-layer">Android Translation Layer</a>, which runs Android apps on Linux desktops. It uses <a href="https://github.com/TizenForge/art-standalone">ART</a>, the Android runtime of the Android Open Source Project, and <a href="https://github.com/TizenForge/bionic-translation">Bionic Translation</a> for the native code of the apps. <a href="https://github.com/TizenForge/apk-wrapper">APK Wrapper</a> makes the TV package.</p>
+</section>
