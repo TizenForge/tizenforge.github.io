@@ -66,8 +66,7 @@
 
       <section aria-labelledby="works">
         <h2 id="works">Before you start</h2>
-        <p>We tested TizenForge on one TV: a Samsung S90C with Tizen 7.0 and firmware <span class="nowrap">T-PTMCDEUC-2000.2</span>. We did not test other models or Tizen versions. The setup checks each step, so on a TV that does not work it stops at a clear step, and you can roll back. Find your model and software version under Settings → Support → About This TV.</p>
-        <p>Newer firmware can need a different root method. The <a href="https://github.com/TizenForge/loader/blob/main/docs/root/vetro.md">root backends of the loader</a> and the <a href="https://github.com/TizenForge/loader/blob/main/docs/root/physmap.md#preview-status">physmap method</a> tell which firmware each method supports.</p>
+        <p>We tested TizenForge on one TV: a Samsung S90C with Tizen 7.0 and firmware <span class="nowrap">T-PTMCDEUC-2000.2</span>. We did not test other models or Tizen versions. The setup checks each step, so on a TV that does not work it stops at a clear step, and you can roll back.</p>
         <ul>
           <li>You need a PC with Linux on x86_64 or aarch64. Windows and macOS are not supported.</li>
           <li>The PC and the TV must be on the same network.</li>
@@ -81,10 +80,7 @@
         <p>Find the IP address of your PC with <code>ip -4 address</code>. It usually starts with 192.168 or 10. The TV and the PC must be on the same network. A guest network or a VPN often blocks the connection.</p>
         <p>On the TV, open Apps and enter 1, 2, 3, 4, 5 on the remote. On Tizen 10, enter the code in Apps → App Settings. Turn on Developer Mode and enter the IP address of the PC.</p>
         <p>Find the IP address of the TV under Settings → General → Network → Network Status → IP Settings. Then restart the TV fully. Hold the power button of the remote until the logo shows, or disconnect the TV from power for 30 seconds. Standby is not a restart.</p>
-        <ul>
-          <li>If the menu language of the TV is written from right to left, the TV can save the address in reverse order, for example 2.1.168.192. Set the menu language to English and enter the address again.</li>
-          <li>If another tool, for example Vetro, set the Host PC IP to 127.0.0.1, change it to the address of your PC and restart the TV.</li>
-        </ul>
+        <p>If the menu language of the TV is written from right to left, the TV can save the address in reverse order, for example 2.1.168.192. Set the menu language to English and enter the address again.</p>
       </section>
 
       <section aria-labelledby="get">
@@ -100,7 +96,7 @@ chmod +x tizenforge
         <p>Run the setup with the IP address of the TV:</p>
         <pre><code>./tizenforge setup 192.0.2.50</code></pre>
         <p>The setup first checks the connection. If the TV does not accept your PC, the setup shows what to change, and you can try again.</p>
-        <p>Then it offers the optional packages: Firewall, SSH with Python 3 and strace, HDMI Passthrough, USB Ethernet, the Android runtime and Retro. We did not test HDMI Passthrough with a receiver or USB Ethernet with an adapter. Type the numbers of the packages that you want. For Android apps, choose the Android runtime. The setup shows all steps and asks before it starts.</p>
+        <p>Then it offers optional packages, for example the Android runtime, Firewall and SSH. Type the numbers of the packages that you want. For Android apps, choose the Android runtime. The setup shows all steps and asks before it starts.</p>
         <p>The setup installs TizenForge System and Launcher, makes the Launcher your home screen, and installs your optional packages. It checks each step on the TV. When a step fails, you can try again, continue, stop or roll back. To add packages later, run the setup again.</p>
         <p>The CLI saves the address in <code>~/.config/tizenforge/host</code>, so the other commands do not need it. If you installed SSH, this command opens a shell on the TV:</p>
         <pre><code>./tizenforge ssh</code></pre>
