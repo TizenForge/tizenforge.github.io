@@ -99,7 +99,7 @@
   <p>We tested only the Samsung S90C with Tizen 7.0 and firmware <code>T-PTMCDEUC-2000.2</code>. A TV update can change what works.</p>
   <p><a href="connect.html#install">Connect your Linux PC</a> and <a href="connect.html#cli">download the tool</a>. Then start the setup. You do not need to run a check first.</p>
   <pre tabindex="0" aria-label="Start the full setup"><code>./tizenforge setup</code></pre>
-  <p>Setup first checks the TV. It stops before it installs anything if the TV fails this check. When root works, it runs the full check and stops early if the TV cannot run TizenForge.</p>
+  <p>Setup first checks the TV. If the TV fails this check, setup stops before it installs a TizenForge package. When root works, it runs the full check and stops early if the TV cannot run TizenForge.</p>
   <p>Setup copies your SSH key and asks you to restart the TV once. It waits for the restart and continues by itself.</p>
   <p>You can add the Android runtime, <a href="firewall.html">Firewall</a> and <a href="ssh.html">SSH</a>. Review the steps before you confirm. Setup checks each step. If one fails, you can retry, continue, stop or undo all steps.</p>
   <p>Run setup again to add options later. You can also <a href="#remove">undo everything</a>.</p>

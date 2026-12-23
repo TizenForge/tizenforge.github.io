@@ -39,13 +39,13 @@ chmod +x tizenforge</code></pre>
     <pre tabindex="0" aria-label="Download TizenForge for ARM Linux"><code>curl -L -o tizenforge https://github.com/TizenForge/tizenforge/releases/latest/download/tizenforge-aarch64-linux
 chmod +x tizenforge</code></pre>
   </details>
-  <p>The tool needs no installation. Run it from the download folder. The check and the setup ask for the TV address and save it on your PC.</p>
+  <p>The tool needs no installation. Run it from the download folder. On first use, it asks for the TV address and saves it on your PC.</p>
 </section>
 <section class="wrap part" aria-labelledby="check">
   <h2 id="check">Run the check</h2>
   <p>Once you have <a href="#install">connected your PC</a> and <a href="#cli">downloaded the tool</a>, run this command. It only reads from the TV and needs no root.</p>
   <pre tabindex="0" aria-label="Test the TV"><code>./tizenforge check</code></pre>
-  <p>The <a href="setup.html">full setup</a> runs this check itself, so you can skip this step. To install a single app or tool, run the check once. It also saves the TV address for the other commands.</p>
+  <p>This step is optional. Use it to see if your TV is compatible before you install something. The first install and the <a href="setup.html">full setup</a> run this check themselves.</p>
   <p>The result is “Ready”, “Ready, with warnings” or “Not supported”. Read any warnings before you continue. If the connection fails, the tool suggests causes and fixes.</p>
   <p><strong>Even “Ready” has limits.</strong> The standard check does not test the signing certificate or root. The result lists what it skipped. The TV can still refuse an app.</p>
   <details><summary>What if only the root check fails?</summary>
