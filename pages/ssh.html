@@ -5,9 +5,9 @@ first: install
 action: Install SSH
 undo: Remove SSH
 image: ssh
-alt: The SSH screen shows an example login command and three computers. The laptop is connected. Add a computer is below the list.
-root: Needs root
-changes: SSH adds one package and opens port 22 on your network. Every session has root access. Samsung Home stays.
+alt: The screen of SSH (User) has the button Add a computer above a list of three computers. The laptop is connected. An example login command is on the left.
+root: No root for SSH (User)
+changes: SSH (User) adds one package and opens port 2222 on your network. SSH (Root) opens port 22, and every session has root access. Samsung Home stays.
 ---
 <section class="wrap part" aria-labelledby="what">
   <h2 id="what">Control access</h2>
@@ -16,29 +16,43 @@ changes: SSH adds one package and opens port 22 on your network. Every session h
   <tv-picture name="ssh-code" alt="An example pairing screen asks you to type the code 482 917 on your computer.">
 </section>
 
+<section class="wrap part" aria-labelledby="choose">
+  <h2 id="choose">Choose one of two packages</h2>
+  <ul>
+    <li><strong>SSH (User)</strong> needs no root and uses port 2222. Its shell has the access of a TV app. You can copy files, look at the TV and run your own programs.</li>
+    <li><strong>SSH (Root)</strong> needs root and uses port 22. Its shell has full control of the TV. Choose it to change system files.</li>
+  </ul>
+  <p>Usually you need only one. You can also install both.</p>
+</section>
+
 <section class="wrap part" aria-labelledby="install">
   <h2 id="install">Install SSH</h2>
+  <p>First <a href="connect.html">connect your Linux PC and check the TV</a>. We tested only the Samsung S90C with Tizen 7.0.</p>
+  <h3>SSH (User), without root</h3>
+  <pre tabindex="0" aria-label="Command to install SSH (User)"><code>./tizenforge install ssh-user</code></pre>
+  <p>After a restart of the TV, open the app SSH (User) one time to start it. With the <a href="setup.html">full setup</a>, it starts with the TV.</p>
+  <h3>SSH (Root)</h3>
   <ol>
-    <li><a href="connect.html">Connect your Linux PC and check the TV</a>. We tested only the Samsung S90C with Tizen 7.0.</li>
-    <li>Run the check with <code>--root</code> to test root access. Root gives full access to the TV and works only on supported firmware. Even “Ready” leaves the signing certificate untested.</li>
+    <li>Test root access. Root gives full access to the TV and works only on supported firmware. Even “Ready” leaves the signing certificate untested.</li>
   </ol>
   <pre tabindex="0" aria-label="Check the TV including root access"><code>./tizenforge check --root</code></pre>
-  <ol start="3">
-    <li>Install SSH only if the root check succeeds. If only root fails, you can still try <a href="android.html">Android apps</a>.</li>
+  <ol start="2">
+    <li>Install SSH (Root) only if the root check succeeds. If only root fails, use SSH (User).</li>
   </ol>
-  <pre tabindex="0" aria-label="Command to install SSH"><code>./tizenforge install ssh</code></pre>
-  <ol start="4">
+  <pre tabindex="0" aria-label="Command to install SSH (Root)"><code>./tizenforge install ssh-root</code></pre>
+  <ol start="3">
     <li>On a new install, answer <kbd>y</kbd> to allow root and start the service with the TV. Answer <kbd>n</kbd> to cancel without installing anything.</li>
   </ol>
   <h3>Add a computer</h3>
   <ol>
-    <li>Open SSH on the TV and select Add a computer. The TV shows a code with six digits.</li>
+    <li>Open SSH (User) or SSH (Root) on the TV and select Add a computer. The TV shows a code with six digits.</li>
     <li>Run this command on your PC and enter the code.</li>
   </ol>
   <pre tabindex="0" aria-label="Command to connect to the TV"><code>./tizenforge ssh</code></pre>
   <ol start="3">
     <li>Type a name for your PC. The TV saves its key, and the shell opens.</li>
   </ol>
+  <p>With both packages, this connects to SSH (Root). Add <code>--user</code> to connect to SSH (User).</p>
   <p>The next connection needs no code. If your PC has no SSH key, make one with <code>ssh-keygen</code>.</p>
 </section>
 
@@ -46,15 +60,18 @@ changes: SSH adds one package and opens port 22 on your network. Every session h
   <h2 id="limits">What does not work</h2>
   <ul>
     <li>The TV refuses programs without a signature from Samsung. Put <code>unsigned</code> before the command to run your own program, for example <code>unsigned ./my-program</code>.</li>
-    <li>After a restart, SSH starts about 30 seconds later without the <a href="setup.html">full setup</a>.</li>
+    <li>After a restart, SSH (Root) starts about 30 seconds later without the <a href="setup.html">full setup</a>.</li>
+    <li>SSH (User) cannot change system files or read the files of other apps.</li>
     <li>Root can damage the TV software. Use SSH only in a network that you trust, and change system files only when you know what they do.</li>
   </ul>
 </section>
 
 <section class="wrap part" aria-labelledby="remove">
   <h2 id="remove">Remove SSH</h2>
-  <pre tabindex="0" aria-label="Command to remove SSH"><code>./tizenforge uninstall ssh</code></pre>
-  <p>Removal needs no root. It also deletes the list of your computers.</p>
+  <p>Use the command for your package.</p>
+  <pre tabindex="0" aria-label="Command to remove SSH (User)"><code>./tizenforge uninstall ssh-user</code></pre>
+  <pre tabindex="0" aria-label="Command to remove SSH (Root)"><code>./tizenforge uninstall ssh-root</code></pre>
+  <p>Removal needs no root. It also deletes the list of your computers. With SSH (User), it also deletes the files in its home folder.</p>
 </section>
 
 <section class="wrap part" aria-labelledby="source">
