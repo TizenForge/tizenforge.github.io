@@ -5,7 +5,7 @@ first: install
 action: Set up your TV
 undo: Undo the setup
 image: system
-alt: The TizenForge app shows Launcher as Your Home app. Startup has switches for System Services, Firewall and SSH.
+alt: The TizenForge app shows Launcher as Your Home app. Startup lists System twice, once with the mark Root, then Firewall and SSH.
 root: Needs root
 changes: Startup becomes the Home app and opens Launcher. System starts your services. Nothing from Samsung is removed.
 ---
@@ -39,9 +39,9 @@ changes: Startup becomes the Home app and opens Launcher. System starts your ser
 </section>
 <section class="wrap part" aria-labelledby="remove">
   <h2 id="remove">Undo the setup</h2>
-  <p>On the PC you used for setup, restore your previous Home app and remove the packages setup added. If that Home app is gone, the TV returns to Samsung Home.</p>
+  <p>On the PC you used for setup, run this command. It makes Samsung Home the Home app again and removes the packages setup added.</p>
   <pre tabindex="0" aria-label="Undo the full setup"><code>./tizenforge setup --remove</code></pre>
-  <p>If Firewall was on, restart the TV. Its rules stay active until then.</p>
+  <p>This also deletes the active rules of Firewall.</p>
   <details><summary>Remove all TizenForge changes</summary>
     <p>This also works for a setup from another PC. The tool asks before it removes your Android apps.</p>
     <pre tabindex="0" aria-label="Remove every TizenForge change"><code>./tizenforge reset</code></pre>
