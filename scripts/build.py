@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 NAV = [
     ("android", "Android apps"),
     ("launcher", "Launcher"),
-    ("firewall", "Firewall"),
     ("ssh", "SSH"),
+    ("firewall", "Firewall"),
     ("developers", "Developers"),
     ("addons", "Add-ons"),
 ]
