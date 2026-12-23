@@ -1,0 +1,42 @@
+title: Add-ons for Samsung TVs | TizenForge
+description: Install optional packages that add functions to your Samsung TV, or contribute your own add-on.
+---
+<section class="intro wrap">
+  <div>
+    <h1>Add-ons</h1>
+    <p class="lead">Add-ons are optional packages that give your TV more functions. Install only the ones you need, or make your own.</p>
+    <div class="actions">
+      <a class="button" href="#install">Install an add-on <svg class="mark" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="plain" href="#contribute">Make your own <svg class="mark" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+  <div class="addons-art">
+    <img src="assets/icons/addons.svg" width="172" height="172" alt="TizenForge add-ons">
+  </div>
+</section>
+<div class="wrap facts">
+  <p>These add-ons are experiments. Both still need hardware tests.</p>
+  <a href="connect.html">Connect your PC</a>
+</div>
+<section class="wrap part" id="install" aria-labelledby="hdmi">
+  <h2 id="hdmi">HDMI Passthrough</h2>
+  <p><span class="tag">Needs root</span> This add-on aims to send HDMI audio, including DTS, unchanged to an eARC receiver. It supports only the S90C with Tizen 7.0. We have not tested it with a receiver.</p>
+  <p>Install it with the <a href="setup.html">full setup</a>.</p>
+  <pre tabindex="0" aria-label="Install HDMI Passthrough"><code>./tizenforge setup --with hdmi</code></pre>
+  <p>Remove it to restore the usual audio path.</p>
+  <pre tabindex="0" aria-label="Remove HDMI Passthrough"><code>./tizenforge uninstall hdmi</code></pre>
+  <p>It follows the method of <a href="https://github.com/swiezaczek/vetro-audio-bridge">vetro-audio-bridge</a> by swiezaczek, under the MIT license.</p>
+</section>
+<section class="wrap part" aria-labelledby="ethernet">
+  <h2 id="ethernet">USB Ethernet</h2>
+  <p><span class="tag">Needs root</span> This add-on aims to connect your TV to a network through a USB adapter. We have not tested it with an adapter.</p>
+  <p>Install it with the <a href="setup.html">full setup</a>.</p>
+  <pre tabindex="0" aria-label="Install USB Ethernet"><code>./tizenforge setup --with usb-ethernet</code></pre>
+  <p>Remove it to restore the usual network connection.</p>
+  <pre tabindex="0" aria-label="Remove USB Ethernet"><code>./tizenforge uninstall usb-ethernet</code></pre>
+  <p>It adapts the plugin <code>usb-ethernet</code> of <a href="https://github.com/andrearicci93/vetro-plugins">vetro-plugins</a> by andrearicci93, under the MIT license.</p>
+</section>
+<section class="wrap part" aria-labelledby="contribute">
+  <h2 id="contribute">Contribute an add-on</h2>
+  <p>Contributions are welcome. An add-on is a normal TV package and can stay in your own repository. Read <a href="https://github.com/TizenForge/addons/blob/main/docs/make-an-add-on.md">how to make an add-on</a>, then open a pull request in the <a href="https://github.com/TizenForge/addons">add-ons repository</a> to list it.</p>
+</section>

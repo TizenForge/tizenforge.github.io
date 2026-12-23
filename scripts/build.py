@@ -16,7 +16,7 @@ NAV = [
     ("firewall", "Firewall"),
     ("ssh", "SSH"),
     ("developers", "Developers"),
-    ("extras", "Extras"),
+    ("addons", "Add-ons"),
 ]
 ASSET = re.compile(r"(assets/[\w./-]+\.\w+|(?<=\")style\.css)(?:\?v=[0-9a-f]+)?")
 PICTURE = re.compile(r'<tv-picture name="([\w-]+)" alt="([^"]+)"(?: caption="([^"]+)")?( first)?>')
