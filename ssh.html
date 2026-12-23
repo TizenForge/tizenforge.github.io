@@ -81,7 +81,7 @@
       <a class="plain" href="#remove"><svg class="mark" aria-hidden="true"><use href="#undo"/></svg>Remove SSH</a>
     </div>
   </div>
-  <figure class="tv"><img src="assets/tv/ssh-1600.webp?v=e51b49c5" srcset="assets/tv/ssh-800.webp?v=cd3c0a2c 800w, assets/tv/ssh-1600.webp?v=e51b49c5 1600w" sizes="(min-width: 961px) 50vw, 94vw" width="1600" height="900" fetchpriority="high" alt="The screen of SSH (User) has the button Add a computer above a list of three computers. The laptop is connected. An example login command is on the left."></figure>
+  <figure class="tv"><img src="assets/tv/ssh-1600.webp?v=66f82c97" srcset="assets/tv/ssh-800.webp?v=6ac777ca 800w, assets/tv/ssh-1600.webp?v=66f82c97 1600w" sizes="(min-width: 961px) 50vw, 94vw" width="1600" height="900" fetchpriority="high" alt="The screen of SSH (User) has the button Pair a device above an example login command. On the right is a list of three paired devices. The laptop is connected."></figure>
 </section>
 <div class="wrap facts">
   <p><span class="tag">No root for SSH (User)</span> SSH (User) adds one package and opens port 2222 on your network. SSH (Root) opens port 22, and every session has root access. Samsung Home stays.</p>
@@ -89,9 +89,9 @@
 </div>
 <section class="wrap part" aria-labelledby="what">
   <h2 id="what">Control access</h2>
-  <p>The SSH app on the TV shows the command for your PC and the computers that can connect. You can end a connection, remove a computer or turn SSH off.</p>
-  <p>Each computer uses its own SSH key. The first connection requires a code from the TV. There is no password.</p>
-  <figure class="tv"><img src="assets/tv/ssh-code-1600.webp?v=9cebde9f" srcset="assets/tv/ssh-code-800.webp?v=e5322d4a 800w, assets/tv/ssh-code-1600.webp?v=9cebde9f 1600w" sizes="(min-width: 961px) 50vw, 94vw" width="1600" height="900" loading="lazy" alt="An example pairing screen asks you to type the code 482 917 on your computer."></figure>
+  <p>The SSH app on the TV shows the command for your PC and the paired devices. You can end a connection, remove a device or turn SSH off.</p>
+  <p>Each device uses its own SSH key. The first connection requires a code from the TV. There is no password.</p>
+  <figure class="tv"><img src="assets/tv/ssh-code-1600.webp?v=1907fe68" srcset="assets/tv/ssh-code-800.webp?v=5becdf75 800w, assets/tv/ssh-code-1600.webp?v=1907fe68 1600w" sizes="(min-width: 961px) 50vw, 94vw" width="1600" height="900" loading="lazy" alt="An example pairing screen asks you to type the code 482 917 on your device."></figure>
 </section>
 
 <section class="wrap part" aria-labelledby="choose">
@@ -121,9 +121,9 @@
   <ol start="3">
     <li>On a new install, answer <kbd>y</kbd> to allow root and start the service with the TV. Answer <kbd>n</kbd> to cancel without installing anything.</li>
   </ol>
-  <h3>Add a computer</h3>
+  <h3>Pair a device</h3>
   <ol>
-    <li>Open SSH (User) or SSH (Root) on the TV and select Add a computer. The TV shows a code with six digits.</li>
+    <li>Open SSH (User) or SSH (Root) on the TV and select Pair a device. The TV shows a code with six digits.</li>
     <li>Run this command on your PC and enter the code.</li>
   </ol>
   <pre tabindex="0" aria-label="Command to connect to the TV"><code>./tizenforge ssh</code></pre>
@@ -149,7 +149,7 @@
   <p>Use the command for your package.</p>
   <pre tabindex="0" aria-label="Command to remove SSH (User)"><code>./tizenforge uninstall ssh-user</code></pre>
   <pre tabindex="0" aria-label="Command to remove SSH (Root)"><code>./tizenforge uninstall ssh-root</code></pre>
-  <p>Removal needs no root. It also deletes the list of your computers. With SSH (User), it also deletes the files in its home folder.</p>
+  <p>Removal needs no root. It also deletes the list of your paired devices. With SSH (User), it also deletes the files in its home folder.</p>
 </section>
 
 <section class="wrap part" aria-labelledby="source">

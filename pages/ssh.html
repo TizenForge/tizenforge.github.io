@@ -5,15 +5,15 @@ first: install
 action: Install SSH
 undo: Remove SSH
 image: ssh
-alt: The screen of SSH (User) has the button Add a computer above a list of three computers. The laptop is connected. An example login command is on the left.
+alt: The screen of SSH (User) has the button Pair a device above an example login command. On the right is a list of three paired devices. The laptop is connected.
 root: No root for SSH (User)
 changes: SSH (User) adds one package and opens port 2222 on your network. SSH (Root) opens port 22, and every session has root access. Samsung Home stays.
 ---
 <section class="wrap part" aria-labelledby="what">
   <h2 id="what">Control access</h2>
-  <p>The SSH app on the TV shows the command for your PC and the computers that can connect. You can end a connection, remove a computer or turn SSH off.</p>
-  <p>Each computer uses its own SSH key. The first connection requires a code from the TV. There is no password.</p>
-  <tv-picture name="ssh-code" alt="An example pairing screen asks you to type the code 482 917 on your computer.">
+  <p>The SSH app on the TV shows the command for your PC and the paired devices. You can end a connection, remove a device or turn SSH off.</p>
+  <p>Each device uses its own SSH key. The first connection requires a code from the TV. There is no password.</p>
+  <tv-picture name="ssh-code" alt="An example pairing screen asks you to type the code 482 917 on your device.">
 </section>
 
 <section class="wrap part" aria-labelledby="choose">
@@ -43,9 +43,9 @@ changes: SSH (User) adds one package and opens port 2222 on your network. SSH (R
   <ol start="3">
     <li>On a new install, answer <kbd>y</kbd> to allow root and start the service with the TV. Answer <kbd>n</kbd> to cancel without installing anything.</li>
   </ol>
-  <h3>Add a computer</h3>
+  <h3>Pair a device</h3>
   <ol>
-    <li>Open SSH (User) or SSH (Root) on the TV and select Add a computer. The TV shows a code with six digits.</li>
+    <li>Open SSH (User) or SSH (Root) on the TV and select Pair a device. The TV shows a code with six digits.</li>
     <li>Run this command on your PC and enter the code.</li>
   </ol>
   <pre tabindex="0" aria-label="Command to connect to the TV"><code>./tizenforge ssh</code></pre>
@@ -71,7 +71,7 @@ changes: SSH (User) adds one package and opens port 2222 on your network. SSH (R
   <p>Use the command for your package.</p>
   <pre tabindex="0" aria-label="Command to remove SSH (User)"><code>./tizenforge uninstall ssh-user</code></pre>
   <pre tabindex="0" aria-label="Command to remove SSH (Root)"><code>./tizenforge uninstall ssh-root</code></pre>
-  <p>Removal needs no root. It also deletes the list of your computers. With SSH (User), it also deletes the files in its home folder.</p>
+  <p>Removal needs no root. It also deletes the list of your paired devices. With SSH (User), it also deletes the files in its home folder.</p>
 </section>
 
 <section class="wrap part" aria-labelledby="source">
