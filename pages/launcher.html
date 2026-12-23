@@ -32,10 +32,9 @@ changes: Launcher needs no root. To make it your Home app, you need root. Samsun
 </section>
 <section class="wrap part" aria-labelledby="remove">
   <h2 id="remove">Restore Samsung Home</h2>
-  <p>Set Samsung Home as the Home app before you uninstall Launcher.</p>
-  <pre tabindex="0" aria-label="Restore Samsung Home and remove Launcher"><code>./tizenforge home set samsung
-./tizenforge uninstall launcher</code></pre>
-  <p>Without root, use only <code>./tizenforge uninstall launcher</code>. Did you use the full setup? Then <a href="setup.html#remove">undo the full setup</a> instead.</p>
+  <p>Uninstall Launcher. If it is your Home app, this first makes Samsung Home the Home app again.</p>
+  <pre tabindex="0" aria-label="Restore Samsung Home and remove Launcher"><code>./tizenforge uninstall launcher</code></pre>
+  <p>To keep Launcher installed, run <code>./tizenforge home set samsung</code> instead. Did you use the full setup? Then <a href="setup.html#remove">undo the full setup</a> instead.</p>
 </section>
 <section class="wrap part" aria-labelledby="source">
   <h2 id="source">Source code</h2>

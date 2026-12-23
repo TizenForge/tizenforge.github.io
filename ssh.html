@@ -105,15 +105,14 @@
 
 <section class="wrap part" aria-labelledby="install">
   <h2 id="install">Install SSH</h2>
-  <p>First <a href="connect.html">connect your Linux PC and check the TV</a>. We tested only the Samsung S90C with Tizen 7.0.</p>
+  <p>First <a href="connect.html">connect your Linux PC and check the TV</a>.</p>
   <h3>SSH (User), without root</h3>
   <pre tabindex="0" aria-label="Command to install SSH (User)"><code>./tizenforge install ssh-user</code></pre>
   <p>After a restart of the TV, open the app SSH (User) one time to start it. With the <a href="setup.html">full setup</a>, it starts with the TV.</p>
   <h3>SSH (Root)</h3>
-  <p>Root gives full access to the TV and works only on supported firmware. If root fails, use SSH (User).</p>
+  <p>Root works only on supported firmware. If root fails, use SSH (User).</p>
   <pre tabindex="0" aria-label="Command to install SSH (Root)"><code>./tizenforge install ssh-root</code></pre>
-  <p>On a new install, answer <kbd>y</kbd> to allow root and start the service with the TV. Answer <kbd>n</kbd> to cancel without installing anything. If the TV has no root access yet, the tool sets it up and asks you to restart the TV. Then open SSH (Root) on the TV and run the command again.</p>
-  <p>The root setup copies your SSH key, so your PC needs no code.</p>
+  <p>On a new install, answer <kbd>y</kbd> to allow root and start the service with the TV. If the tool asks for a restart to set up root, restart the TV. Then open SSH (Root) on the TV and run the command again. The root setup copies your SSH key, so your PC needs no code.</p>
   <h3>Pair a device</h3>
   <ol>
     <li>Open SSH (User) or SSH (Root) on the TV and select Pair a device. The TV shows a code with six digits.</li>
