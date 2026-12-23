@@ -17,7 +17,7 @@ changes: Startup becomes the Home app and opens Launcher. System starts your ser
 </section>
 <section class="wrap part" aria-labelledby="install">
   <h2 id="install">Set up your TV</h2>
-  <p>The setup installs Launcher, System and Startup, plus the tools you select. Root gives full access to the TV. Unsupported firmware stops the setup before it changes anything.</p>
+  <p>The setup installs Launcher and two System packages, plus the tools you select. System has Startup and the TizenForge app. System (Root) has the parts that need root, for example the clock and protected video. Root gives full access to the TV. Unsupported firmware stops the setup before it changes anything.</p>
   <p>We tested only the Samsung S90C with Tizen 7.0 and firmware <code>T-PTMCDEUC-2000.2</code>. A TV update can change what works.</p>
   <p><a href="connect.html">Connect your Linux PC</a>. Add <code>--root</code> to the check to test root access. Even “Ready” leaves the signing certificate untested.</p>
   <pre tabindex="0" aria-label="Check the TV including root access"><code>./tizenforge check --root</code></pre>
@@ -50,5 +50,5 @@ changes: Startup becomes the Home app and opens Launcher. System starts your ser
 <section class="wrap part" aria-labelledby="source">
   <h2 id="source">Source code</h2>
   <p>Explore <a href="https://github.com/TizenForge/system">System</a> and the <a href="https://github.com/TizenForge/tizenforge">TizenForge CLI</a>.</p>
-  <p>The root methods build on <a href="https://github.com/andrearicci93/vetro">vetro</a>, <a href="https://github.com/chris-ritsen/samsung-tv-root">samsung-tv-root</a> and <a href="https://github.com/geckods/samsung-tizen-debug-root">samsung-tizen-debug-root</a>. The gamepad service of System adapts a plugin of <a href="https://github.com/andrearicci93/vetro-plugins">vetro-plugins</a>.</p>
+  <p>The root methods build on <a href="https://github.com/andrearicci93/vetro">vetro</a>, <a href="https://github.com/chris-ritsen/samsung-tv-root">samsung-tv-root</a> and <a href="https://github.com/geckods/samsung-tizen-debug-root">samsung-tizen-debug-root</a>. The gamepad service of System (Root) adapts a plugin of <a href="https://github.com/andrearicci93/vetro-plugins">vetro-plugins</a>.</p>
 </section>
