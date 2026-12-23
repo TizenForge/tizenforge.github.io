@@ -21,7 +21,7 @@ changes: With root, Startup becomes the Home app and opens Launcher. System star
   <p>We tested only the Samsung S90C with Tizen 7.0 and firmware <code>T-PTMCDEUC-2000.2</code>. A TV update can change what works.</p>
   <p><a href="connect.html">Connect your Linux PC and check the TV</a>. Then start the setup.</p>
   <pre tabindex="0" aria-label="Start the full setup"><code>./tizenforge setup</code></pre>
-  <p>The first run copies your SSH key and asks you to restart the TV once. After the restart, run the same command again.</p>
+  <p>Setup copies your SSH key and asks you to restart the TV once. It waits for the restart and continues by itself.</p>
   <p>You can add the Android runtime, <a href="firewall.html">Firewall</a> and <a href="ssh.html">SSH</a>. Review the steps before you confirm. Setup checks each step. If one fails, you can retry, continue, stop or undo all steps.</p>
   <p>Run setup again to add options later. You can also <a href="#remove">undo everything</a>.</p>
   <details><summary>Set up without root</summary>
@@ -43,11 +43,11 @@ changes: With root, Startup becomes the Home app and opens Launcher. System star
 <section class="wrap part" aria-labelledby="remove">
   <h2 id="remove">Undo the setup</h2>
   <p>On the PC you used for setup, run this command. It makes Samsung Home the Home app again and removes the packages setup added.</p>
-  <pre tabindex="0" aria-label="Undo the full setup"><code>./tizenforge setup --remove</code></pre>
+  <pre tabindex="0" aria-label="Undo the full setup"><code>./tizenforge teardown</code></pre>
   <p>This also deletes the active rules of Firewall. After a setup without root, the removal needs SSH (User) and Python 3.</p>
   <details><summary>Remove all TizenForge changes</summary>
-    <p>This also works for a setup from another PC. The tool asks before it removes your Android apps.</p>
-    <pre tabindex="0" aria-label="Remove every TizenForge change"><code>./tizenforge reset</code></pre>
+    <p>This also removes the TizenForge packages that you installed before the setup. It needs root. The tool asks before it removes your Android apps.</p>
+    <pre tabindex="0" aria-label="Remove every TizenForge change"><code>./tizenforge teardown --all</code></pre>
   </details>
 </section>
 <section class="wrap part" aria-labelledby="source">
