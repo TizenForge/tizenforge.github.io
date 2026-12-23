@@ -90,14 +90,14 @@
 <section class="wrap part" aria-labelledby="what">
   <h2 id="what">Control access</h2>
   <p>The SSH app on the TV shows the command for your PC and the paired devices. You can end a connection, remove a device or turn SSH off.</p>
-  <p>Each device uses its own SSH key. The first connection requires a code from the TV. There is no password.</p>
+  <p>Each device uses its own SSH key. A new device needs a code from the TV, unless the root setup copied its key. There is no password.</p>
   <figure class="tv"><img src="assets/tv/ssh-code-1600.webp?v=1907fe68" srcset="assets/tv/ssh-code-800.webp?v=5becdf75 800w, assets/tv/ssh-code-1600.webp?v=1907fe68 1600w" sizes="(min-width: 961px) 50vw, 94vw" width="1600" height="900" loading="lazy" alt="An example pairing screen asks you to type the code 482 917 on your device."></figure>
 </section>
 
 <section class="wrap part" aria-labelledby="choose">
   <h2 id="choose">Choose one of two packages</h2>
   <ul>
-    <li><strong>SSH (User)</strong> needs no root and uses port 2222. Its shell has the access of a TV app. You can copy files, look at the TV and run your own programs.</li>
+    <li><strong>SSH (User)</strong> needs no root and uses port 2222. Its shell can use all public functions of the TV, so pair only devices that you trust. You can copy files, look at the TV and run your own programs.</li>
     <li><strong>SSH (Root)</strong> needs root and uses port 22. Its shell has full control of the TV. Choose it to change system files.</li>
   </ul>
   <p>Usually you need only one. You can also install both.</p>
@@ -110,17 +110,10 @@
   <pre tabindex="0" aria-label="Command to install SSH (User)"><code>./tizenforge install ssh-user</code></pre>
   <p>After a restart of the TV, open the app SSH (User) one time to start it. With the <a href="setup.html">full setup</a>, it starts with the TV.</p>
   <h3>SSH (Root)</h3>
-  <ol>
-    <li>Test root access. Root gives full access to the TV and works only on supported firmware. Even “Ready” leaves the signing certificate untested.</li>
-  </ol>
-  <pre tabindex="0" aria-label="Check the TV including root access"><code>./tizenforge check --root</code></pre>
-  <ol start="2">
-    <li>Install SSH (Root) only if the root check succeeds. If only root fails, use SSH (User).</li>
-  </ol>
+  <p>Root gives full access to the TV and works only on supported firmware. If root fails, use SSH (User).</p>
   <pre tabindex="0" aria-label="Command to install SSH (Root)"><code>./tizenforge install ssh-root</code></pre>
-  <ol start="3">
-    <li>On a new install, answer <kbd>y</kbd> to allow root and start the service with the TV. Answer <kbd>n</kbd> to cancel without installing anything.</li>
-  </ol>
+  <p>On a new install, answer <kbd>y</kbd> to allow root and start the service with the TV. Answer <kbd>n</kbd> to cancel without installing anything. If the TV has no root access yet, the tool sets it up and asks you to restart the TV. Then open SSH (Root) on the TV and run the command again.</p>
+  <p>The root setup copies your SSH key, so your PC needs no code.</p>
   <h3>Pair a device</h3>
   <ol>
     <li>Open SSH (User) or SSH (Root) on the TV and select Pair a device. The TV shows a code with six digits.</li>

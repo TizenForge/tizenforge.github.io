@@ -84,7 +84,7 @@
   <figure class="tv"><img src="assets/tv/system-1600.webp?v=db9dfb47" srcset="assets/tv/system-800.webp?v=f96c9a76 800w, assets/tv/system-1600.webp?v=db9dfb47 1600w" sizes="(min-width: 961px) 50vw, 94vw" width="1600" height="900" fetchpriority="high" alt="The TizenForge app shows Launcher as Your Home app. Startup lists the services of System, Firewall and SSH. A mark shows which of them use root."></figure>
 </section>
 <div class="wrap facts">
-  <p><span class="tag">Needs root</span> Startup becomes the Home app and opens Launcher. System starts your services. Nothing from Samsung is removed.</p>
+  <p><span class="tag">Root optional</span> With root, Startup becomes the Home app and opens Launcher. System starts your services. Nothing from Samsung is removed.</p>
   <a href="#limits">What does not work</a>
 </div>
 <section class="wrap part" aria-labelledby="what">
@@ -95,17 +95,20 @@
 </section>
 <section class="wrap part" aria-labelledby="install">
   <h2 id="install">Set up your TV</h2>
-  <p>The setup installs Launcher and two System packages, plus the tools you select. System has Startup and the TizenForge app. System (Root) has the parts that need root, for example the clock and protected video. Root gives full access to the TV. Unsupported firmware stops the setup before it changes anything.</p>
+  <p>The setup installs Launcher and two System packages, plus the tools you select. System has Startup and the TizenForge app. System (Root) has the parts that need root, for example the clock and protected video. The setup also installs TizenForge Root, SSH (Root) and Python 3. Root gives full access to the TV and works only on supported firmware.</p>
   <p>We tested only the Samsung S90C with Tizen 7.0 and firmware <code>T-PTMCDEUC-2000.2</code>. A TV update can change what works.</p>
-  <p><a href="connect.html">Connect your Linux PC</a>. Add <code>--root</code> to the check to test root access. Even “Ready” leaves the signing certificate untested.</p>
-  <pre tabindex="0" aria-label="Check the TV including root access"><code>./tizenforge check --root</code></pre>
-  <p>Start setup only if the root check succeeds. If only root fails, you can still try <a href="android.html">Android apps</a>.</p>
+  <p><a href="connect.html">Connect your Linux PC and check the TV</a>. Then start the setup.</p>
   <pre tabindex="0" aria-label="Start the full setup"><code>./tizenforge setup</code></pre>
+  <p>The first run copies your SSH key and asks you to restart the TV once. After the restart, run the same command again.</p>
   <p>You can add the Android runtime, <a href="firewall.html">Firewall</a> and <a href="ssh.html">SSH</a>. Review the steps before you confirm. Setup checks each step. If one fails, you can retry, continue, stop or undo all steps.</p>
   <p>Run setup again to add options later. You can also <a href="#remove">undo everything</a>.</p>
+  <details><summary>Set up without root</summary>
+    <p>This installs System and Launcher. Samsung Home stays your Home app, and Firewall is not available. We have not tested this setup on a TV yet.</p>
+    <pre tabindex="0" aria-label="Start the setup without root"><code>./tizenforge setup --no-root --with ssh-user,python3</code></pre>
+  </details>
   <details><summary>Install apps directly on the TV</summary>
     <p>Select the Android runtime during setup. Download <a href="https://f-droid.org">F-Droid</a> on your PC and install it on the TV.</p>
-    <pre tabindex="0" aria-label="Install F-Droid"><code>./tizenforge install F-Droid.apk</code></pre>
+    <pre tabindex="0" aria-label="Install F-Droid"><code>./tizenforge install --root F-Droid.apk</code></pre>
     <p>System lets stores like F-Droid and Aptoide TV install and update apps on the TV itself.</p>
   </details>
 </section>
@@ -119,7 +122,7 @@
   <h2 id="remove">Undo the setup</h2>
   <p>On the PC you used for setup, run this command. It makes Samsung Home the Home app again and removes the packages setup added.</p>
   <pre tabindex="0" aria-label="Undo the full setup"><code>./tizenforge setup --remove</code></pre>
-  <p>This also deletes the active rules of Firewall.</p>
+  <p>This also deletes the active rules of Firewall. After a setup without root, the removal needs SSH (User) and Python 3.</p>
   <details><summary>Remove all TizenForge changes</summary>
     <p>This also works for a setup from another PC. The tool asks before it removes your Android apps.</p>
     <pre tabindex="0" aria-label="Remove every TizenForge change"><code>./tizenforge reset</code></pre>

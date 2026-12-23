@@ -21,15 +21,11 @@ changes: You need root to install, run and remove Firewall. It adds one package.
   <h2 id="install">Install Firewall</h2>
   <ol>
     <li><a href="connect.html">Connect your Linux PC and check the TV</a>. We tested only the Samsung S90C with Tizen 7.0.</li>
-    <li>Run the check with <code>--root</code> to test root access. Root gives full access to the TV and works only on supported firmware. Even “Ready” leaves the signing certificate untested.</li>
-  </ol>
-  <pre tabindex="0" aria-label="Check the TV including root access"><code>./tizenforge check --root</code></pre>
-  <ol start="3">
-    <li>Install Firewall only if the root check succeeds. If only root fails, you can still try <a href="android.html">Android apps</a>.</li>
+    <li>Install Firewall. Root gives full access to the TV and works only on supported firmware.</li>
   </ol>
   <pre tabindex="0" aria-label="Command to install Firewall"><code>./tizenforge install firewall</code></pre>
-  <ol start="4">
-    <li>On a new install, answer <kbd>y</kbd> to allow root and start the service with the TV. Answer <kbd>n</kbd> to cancel without installing anything.</li>
+  <ol start="3">
+    <li>On a new install, answer <kbd>y</kbd> to allow root and start the service with the TV. Answer <kbd>n</kbd> to cancel without installing anything. If the TV has no root access yet, the tool sets it up and asks you to restart the TV. Then open SSH (Root) on the TV and run the command again.</li>
     <li>Open Firewall on the TV and select Turn on.</li>
   </ol>
 </section>

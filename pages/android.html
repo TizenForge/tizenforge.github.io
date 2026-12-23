@@ -6,7 +6,7 @@ action: Install an app
 undo: Remove an app
 image: android
 alt: The Library of Launcher on the TV, with three rows of apps. Jellyfin is selected. SmartTube, NewPipe, Moonlight, F-Droid and Wholphin are also there.
-root: No root
+root: Needs root
 changes: You keep Samsung Home. The first app also installs a shared Android runtime. The picture shows our optional Launcher.
 ---
 <section class="wrap part" aria-labelledby="install">
@@ -14,10 +14,11 @@ changes: You keep Samsung Home. The first app also installs a shared Android run
   <p>We ran SmartTube on a Samsung S90C with Tizen 7.0. Other TVs may behave differently. Apps that need Google Play Services will not work.</p>
   <ol>
     <li><a href="connect.html">Connect your Linux PC and check the TV</a>. You only need to set up the connection once.</li>
+    <li>Set up root once with <a href="ssh.html#install">SSH (Root)</a> or the <a href="setup.html">full setup</a>.</li>
     <li>Download the APK file from the app developer’s website or GitHub releases. If there are several builds, choose <code>armeabi-v7a</code>.</li>
     <li>Put the file next to the TizenForge tool. Replace <code>app.apk</code> with the file name and run this command.</li>
   </ol>
-  <pre tabindex="0" aria-label="Install an Android app"><code>./tizenforge install app.apk</code></pre>
+  <pre tabindex="0" aria-label="Install an Android app"><code>./tizenforge install --root app.apk</code></pre>
   <p>Save the package name that the tool prints. You will need it to <a href="#remove">remove the app</a>.</p>
   <p>Open the app list on your TV. Select the app with your remote and press <kbd>OK</kbd>. To update it, install the new APK the same way. Your app data stays in place.</p>
   <details id="what"><summary>What does TizenForge install?</summary>
@@ -43,7 +44,7 @@ changes: You keep Samsung Home. The first app also installs a shared Android run
   <pre tabindex="0" aria-label="Remove SmartTube"><code>./tizenforge uninstall org.smarttube.stable</code></pre>
   <p>Once you remove all Android apps, you can also remove the runtime.</p>
   <pre tabindex="0" aria-label="Remove the shared runtime"><code>./tizenforge uninstall atl</code></pre>
-  <p>You can now <a href="connect.html#remove">turn off Developer Mode</a>.</p>
+  <p>To also remove root access and all other TizenForge changes, use <code>./tizenforge reset</code>. You can then <a href="connect.html#remove">turn off Developer Mode</a>.</p>
 </section>
 <section class="wrap part" aria-labelledby="source">
   <h2 id="source">Source code</h2>

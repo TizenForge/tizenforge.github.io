@@ -48,7 +48,7 @@ chmod +x tizenforge</code></pre>
   <p>The result is “Ready”, “Ready, with warnings” or “Not supported”. Read any warnings before you continue. If the connection fails, the tool suggests causes and fixes.</p>
   <p><strong>Even “Ready” has limits.</strong> The standard check does not test the signing certificate or root. The result lists what it skipped. The TV can still refuse an app.</p>
   <details><summary>What if only the root check fails?</summary>
-    <p>The guides for SSH (Root), Firewall and full setup include an extra root test. If only that test fails, the command returns exit code 1. You can still try an Android app. The extra test still cannot check the certificate.</p>
+    <p>The command <code>./tizenforge check --root</code> also tests SSH (Root). It fails until root is set up. Without root, you can still use SSH (User), Launcher and your own apps.</p>
   </details>
   <h3 id="next">Choose what to install</h3>
   <p><a class="button" href="android.html#install">Install an Android app <svg class="mark" aria-hidden="true"><use href="#arrow"/></svg></a></p>
