@@ -49,11 +49,12 @@ img { display:block; max-width:100%; height:auto }
 .skip:focus { display:block; padding: 1rem }
 .mark { width: 1.34em; height: 1.34em; flex: none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; fill:none }
 header { border-bottom:1px solid var(--fill); position:relative; z-index:2 }
-.bar,.end,.wide,.github,.compact summary,.actions,.button,.plain,.change,.choice { display:flex; align-items:center }
+.bar,.end,.wide,.links,.github,.compact summary,.actions,.button,.plain,.change,.choice { display:flex; align-items:center }
 .bar { justify-content:space-between; min-height:5.5rem; gap:1rem }
 .brand { display:block; color:var(--text); width:clamp(10rem,13.4vw,12rem) }
 .brand svg { display:block; width:100%; aspect-ratio:6.6; height:auto }
 nav ul { padding:0; list-style:none }
+.links { gap:.5rem }
 .wide { gap:clamp(.15rem,1.1vw,1.5rem) }
 nav a,.github,.compact summary { padding:.65rem .68rem; font-size:.96rem; color:var(--soft); border-radius:2rem; text-decoration:none }
 .github,.compact summary { color:var(--text); gap:.55rem; padding:.62rem 1rem; background:var(--fill); font-weight:600 }
@@ -113,7 +114,7 @@ footer { padding-block:3.5rem; border-top:1px solid var(--fill); font-size:.875r
 footer p { margin-top:.6rem; max-width:95ch }
 @media (max-width:70rem) {
   .wrap { width:90% }
-  .wide,.github { display:none }
+  .wide,.links { display:none }
   .compact { display:block }
   .bar { position:relative }
   .compact[open] { padding-block:1rem }
